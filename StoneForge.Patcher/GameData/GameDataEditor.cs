@@ -12,6 +12,9 @@ namespace StoneForge.Patcher;
 internal sealed class GameDataEditor
 {
     public UndertaleData Data { get; }
+    // Each game data's global functions, when UndertaleModLib can't read them itself (Functions): read here instead.
+    private sealed class Read { public GlobalFunctions? Functions; }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<UndertaleData, Read> Functions = new();
 
     public GameDataEditor(UndertaleData data)
     {
@@ -20,6 +23,65 @@ internal sealed class GameDataEditor
         if (!data.IsYYC() && (data.Code == null || data.Code.Count == 0))
             throw new InvalidOperationException("Stoneshard's game data has no code entries and isn't the native build - restore it (Steam: Verify integrity of game files).");
         Data = data;
+    }
+
+    /// <summary>A context to compile or decompile GML with - its global functions above all: a call to one compiles as a
+    /// direct call. UndertaleModLib reads those functions all or nothing, in parallel: one global script it can't read (an
+    /// MSL package's - Firearms' scr_ffa_match_tick, with a duplicate child entry: "An item with the same key has already
+    /// been added") leaves it with only some, and every call to a function it missed - ours included - compiled as a
+    /// variable read: the game stopped on "Variable &lt;unknown_object&gt;.scr_stonemod_draw_gui not set before reading
+    /// it" (#26). When that whole read fails, the functions are read here a script at a time instead (skipping only the
+    /// scripts that can't be read), kept up to date as we add our own (Import), and given to each context.</summary>
+    private GlobalDecompileContext NewContext()
+    {
+        var context = new GlobalDecompileContext(Data);
+        if (Functions.GetValue(Data, ReadFunctions).Functions is { } functions)
+        {
+            ContextFunctions.SetValue(context, functions);
+            Data.GlobalFunctions = functions;
+        }
+        return context;
+    }
+
+    // (A context has no setter for its functions: its backing field.)
+    private static readonly System.Reflection.FieldInfo ContextFunctions = typeof(GlobalDecompileContext).GetField(
+        "<GlobalFunctions>k__BackingField", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+        ?? throw new InvalidOperationException("This UndertaleModLib's decompile context can't be given its global functions.");
+
+    // The game's global functions read a script at a time - only if UndertaleModLib's own read of them all fails (null:
+    // it doesn't, and its own are used).
+    private static Read ReadFunctions(UndertaleData data)
+    {
+        var options = new ParallelOptions();
+        var scripts = (data.GlobalInitScripts ?? Enumerable.Empty<UndertaleGlobalInit>()).Where(s => s.Code != null).Select(s => s.Code).ToList();
+        try
+        {
+            _ = new GlobalFunctions(scripts, options);
+            return new Read();
+        }
+        catch (Exception) { }
+        var functions = new GlobalFunctions();
+        var skipped = new List<string>();
+        foreach (var script in scripts)
+            if (!Define(functions, script))
+                skipped.Add(script.Name?.Content ?? "?");
+        PatcherConsole.Log($"  global functions read a script at a time (skipped, unreadable: {string.Join(", ", skipped)})");
+        return new Read { Functions = functions };
+    }
+
+    // A global script's functions added to these (not one already there). Whether it could be read.
+    private static bool Define(GlobalFunctions functions, UndertaleCode script)
+    {
+        try
+        {
+            var one = new GlobalFunctions(new Underanalyzer.IGMCode[] { script }, new ParallelOptions());
+            foreach (string name in one.GetFunctionNames().ToList())
+                if (one.TryGetFunction(name, out var function) && !functions.FunctionNameExists(name)
+                    && !functions.FunctionExists(function))
+                    functions.DefineFunction(name, function);
+            return true;
+        }
+        catch (Exception) { return false; }
     }
 
     public UndertaleGameObject GetObject(string name) => Data.GameObjects.ByName(name)
@@ -41,7 +103,7 @@ internal sealed class GameDataEditor
     }
 
     public string ReadGml(string name)
-        => new DecompileContext(new GlobalDecompileContext(Data), GetCode(name), new DecompileSettings()).DecompileToString();
+        => new DecompileContext(NewContext(), GetCode(name), new DecompileSettings()).DecompileToString();
 
     public void ReplaceGml(string name, string source)
     {
@@ -101,7 +163,7 @@ internal sealed class GameDataEditor
             try
             {
                 Data.ShortCircuit = true;
-                var group = new CodeImportGroup(Data) { AutoCreateAssets = true };
+                var group = new CodeImportGroup(Data, NewContext()) { AutoCreateAssets = true };
                 group.QueueReplace(code, source);
                 var result = group.Import(throwOnFailedCompile: false);
                 if (!result.Successful)
@@ -133,11 +195,14 @@ internal sealed class GameDataEditor
         try
         {
             Data.ShortCircuit = true;
-            var group = new CodeImportGroup(Data) { AutoCreateAssets = true };
+            var group = new CodeImportGroup(Data, NewContext()) { AutoCreateAssets = true };
             group.QueueReplace(entry, source);
             var result = group.Import(throwOnFailedCompile: false);
             if (!result.Successful)
                 throw new InvalidOperationException($"GML compilation failed for '{entry}': {result.PrintAllErrors(false)}");
+            // (Read here: a script's new functions, for what's compiled next.)
+            if (Functions.GetValue(Data, ReadFunctions).Functions is { } functions && entry.StartsWith("gml_GlobalScript_"))
+                Define(functions, GetCode(entry));
         }
         finally { Data.ShortCircuit = shortCircuit; }
     }

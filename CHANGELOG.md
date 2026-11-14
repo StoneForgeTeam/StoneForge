@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Fixed: the game stopped at start with some MSL mods** ("Variable <unknown_object>.scr_stonemod_draw_gui not set
+  before reading it", in `o_stonemod_gui`, #26 - with Firearms). One script in such a mod couldn't be read by the
+  patcher's GML compiler, which then lost track of the game's functions, so StoneForge's own calls compiled as
+  variable reads. The patcher now reads the functions a script at a time when that happens, skipping only the
+  unreadable script (named in the patch log).
+
 ## 0.9.16 — Units.At fixed
 
 - **Fixed: `Units.At` never found anyone** (StoneshardMP #48). It checked the position grid was a grid with
