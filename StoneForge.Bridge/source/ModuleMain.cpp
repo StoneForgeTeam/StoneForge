@@ -28,6 +28,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
+#include <vector>
 using namespace Aurie;
 using namespace YYTK;
 
@@ -136,8 +137,15 @@ static CInstance* GlobalInstance()
 // passes it in again, and rooted in the global struct __stoneforge_refs - GameMaker's garbage collector only keeps
 // what the game can reach, and a copy in native memory isn't that. C# lets go of it (ReleaseRefs) when it's done.
 // (Through the game's own built-ins: YYToolkit's array and struct access needs layouts this GameMaker version lacks.)
+// Each is kept in the root under a slot's name ("s0", "s1"...), and a slot let go of is used again: GameMaker keeps every
+// struct member name it's ever seen in a table of its own, never freed, so a new name for each reference - several every
+// frame, the GUI passes' matrices alone - grew it all session, and everything slowed down the longer the game ran, in
+// single player too (StoneshardMP #38). The root has as many slots as were ever held at once.
 static std::unordered_map<int64_t, RValue> g_Refs;
+static std::unordered_map<int64_t, int64_t> g_RefSlots;
+static std::vector<int64_t> g_FreeSlots;
 static int64_t g_NextRef = 1;
+static int64_t g_NextSlot = 0;
 static RValue g_RefRoot;
 // A reference C# passed in that isn't held here (let go of, or dropped with an old root) - the call it was for is
 // refused: handed to the game as undefined, a built-in raised an error inside our call ("array_get :: Index [1] out of
@@ -167,18 +175,30 @@ static bool RefRoot()
 			+ " - a new root made, " + std::to_string(g_Refs.size()) + " array/struct reference(s) C# held dropped");
 	g_RefRoot = root;
 	g_Refs.clear();
+	g_RefSlots.clear();
+	g_FreeSlots.clear();
+	g_NextSlot = 0;
 	return true;
 }
 
-static std::string RefKey(int64_t Id) { return "r" + std::to_string(Id); }
+static std::string SlotKey(int64_t Slot) { return "s" + std::to_string(Slot); }
 
 static int64_t KeepRef(const RValue& Value)
 {
 	if (!RefRoot())
 		return 0;
+	int64_t slot;
+	if (!g_FreeSlots.empty())
+	{
+		slot = g_FreeSlots.back();
+		g_FreeSlots.pop_back();
+	}
+	else
+		slot = g_NextSlot++;
 	int64_t id = g_NextRef++;
-	CallGame("variable_struct_set", { g_RefRoot, RValue(std::string_view(RefKey(id))), Value });
+	CallGame("variable_struct_set", { g_RefRoot, RValue(std::string_view(SlotKey(slot))), Value });
 	g_Refs.emplace(id, Value);
+	g_RefSlots.emplace(id, slot);
 	return id;
 }
 
@@ -188,8 +208,16 @@ static void ApiReleaseRefs(const int64_t* Ids, int Count)
 		return;
 	for (int i = 0; i < Count; i++)
 	{
-		if (g_Refs.erase(Ids[i]) > 0 && g_RefRoot.m_Kind == VALUE_OBJECT)
-			CallGame("variable_struct_remove", { g_RefRoot, RValue(std::string_view(RefKey(Ids[i]))) });
+		if (g_Refs.erase(Ids[i]) == 0)
+			continue;
+		auto slot = g_RefSlots.find(Ids[i]);
+		if (slot == g_RefSlots.end())
+			continue;
+		// (Emptied, not removed: the name stays for the next reference to use.)
+		if (g_RefRoot.m_Kind == VALUE_OBJECT)
+			CallGame("variable_struct_set", { g_RefRoot, RValue(std::string_view(SlotKey(slot->second))), RValue() });
+		g_FreeSlots.push_back(slot->second);
+		g_RefSlots.erase(slot);
 	}
 }
 

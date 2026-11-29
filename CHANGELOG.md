@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Fixed: the game got slower and slower the longer it ran** (StoneshardMP #38), in single player too. Every game
+  array or struct handed to C# was kept for the game under a name never used before. StoneForge's own UI passes do
+  that several times a frame, and GameMaker keeps every struct member name it has ever seen, so its table of names
+  grew all session and slowed everything that used it. Names are now reused as references are let go of.
+
 - **Fixed: the game stopped at start with some MSL mods** ("Variable <unknown_object>.scr_stonemod_draw_gui not set
   before reading it", in `o_stonemod_gui`, #26 - with Firearms). One script in such a mod couldn't be read by the
   patcher's GML compiler, which then lost track of the game's functions, so StoneForge's own calls compiled as
