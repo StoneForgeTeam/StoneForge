@@ -34,6 +34,13 @@ jobs:
               throw "Tag ${{ github.ref_name }} doesn't match Version $version in Directory.Build.props."
           }
           "version=$version" >> $env:GITHUB_OUTPUT
+          # Latest (what the updater installs from) only if it's a final release and no other release tag is higher:
+          # a hotfix of an older line (0.9.19 after 1.0.0) must not become it.
+          git fetch --tags --force --quiet
+          $mine = [version]($version -replace '-.*$', '')
+          $higher = git tag --list 'v*' | Where-Object { $_ -match '^v(\d+\.\d+\.\d+)$' -and [version]$Matches[1] -gt $mine }
+          $latest = if ($version.Contains('-') -or $higher) { 'false' } else { 'true' }
+          "latest=$latest" >> $env:GITHUB_OUTPUT
 
       # The integration tests skip themselves without unpatched game data; a release must not.
       - name: Check the integration tests have game data
@@ -91,4 +98,5 @@ jobs:
           body_path: artifacts/release-notes.md
           files: artifacts/StoneForge-${{ steps.version.outputs.version }}.zip
           prerelease: ${{ contains(steps.version.outputs.version, '-') }}
+          make_latest: ${{ steps.version.outputs.latest }}
           fail_on_unmatched_files: true

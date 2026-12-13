@@ -90,8 +90,10 @@ Get-ChildItem -LiteralPath $enhanced -Recurse -File -Filter '*.dll' | ForEach-Ob
 }
 
 # The release's own files (Windows line endings for the .cmd files), the version in the README, the licences.
-if (-not (Test-Path "$files\dotnet\patcher\msl\StoneForge.MslHost.exe")) {
-    throw "MSL helper missing from patcher output. Rebuild the patcher before packaging."
+foreach ($helper in 'StoneForge.MslHost.exe', 'ModShardLauncher.dll') {
+    if (-not (Test-Path "$files\dotnet\patcher\msl\$helper")) {
+        throw "MSL helper file $helper missing from patcher output. Rebuild the patcher before packaging."
+    }
 }
 Get-ChildItem "$PSScriptRoot\release" -Recurse -File | ForEach-Object {
     $target = Join-Path $out $_.FullName.Substring("$PSScriptRoot\release".Length + 1)
