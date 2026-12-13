@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Saves holding a removed mod's consumables load cleanly.** Before, each stack popped up the game's "no stats" box
+  and had no weight or price, unless the mod was switched off while the game was running. Now, at start, every
+  consumable the game data has an object for whose mod isn't loaded gets a stand-in row (a copy of the game consumable
+  it's based on), and is then removed where it turns up, like weapons and armour already were.
 - **Uninstall can't lose the game's own data.win.** It used to delete the game's copy (`dotnet\data_base.win`) whenever
   data.win's size or time had changed since StoneForge wrote it, even if data.win was still StoneForge's. Now it reads
   data.win to tell, puts the copy back whole (copy beside, then rename), and deletes it only after that. data.win goes

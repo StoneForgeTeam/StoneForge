@@ -91,8 +91,13 @@ internal static class Consumables
             if (step == 25)
                 DefinePending();
             else if (step == 1)
+            {
                 foreach (var entry in ByKey.Values.Where(e => e.Defined))
                     SetNames(entry);
+                foreach (var (key, basedOn) in StandIns)
+                    if (!ByKey.ContainsKey(key))
+                        SetNamesLike(key, basedOn);
+            }
         });
         loader.Frame += () =>
         {
@@ -128,6 +133,92 @@ internal static class Consumables
     {
         foreach (var entry in ByKey.Values.Where(e => !e.Defined).ToList())
             Define(entry);
+        DefineOrphans();
+    }
+
+    // The consumables the game data has objects for (dotnet\stoneforge-consumables.txt, the patcher's: "key|kind|based
+    // on" each), by key.
+    private static string KnownPath => Path.Combine(Path.GetDirectoryName(typeof(Consumables).Assembly.Location)!, "stoneforge-consumables.txt");
+
+    internal static List<string> KnownKeys(string file)
+    {
+        var keys = new List<string>();
+        if (!File.Exists(file))
+            return keys;
+        foreach (string line in File.ReadAllLines(file))
+        {
+            string key = line.Split('|')[0].Trim();
+            if (key.Length > 0)
+                keys.Add(key);
+        }
+        return keys;
+    }
+
+    private static bool _orphansDefined;
+    // The stand-ins defined, with what they stand in as (named again when the game loads its text).
+    private static readonly Dictionary<string, string> StandIns = new();
+
+    // Stand-ins for the consumables of mods that aren't loaded: a save holding them loads (each gets its stats row - a
+    // copy of the game consumable its object's a child of - so the game's Create finds one), and they're then removed
+    // where they turn up, as a mod's are when it's switched off. Once, as the game has its table.
+    private static void DefineOrphans()
+    {
+        if (_orphansDefined)
+            return;
+        _orphansDefined = true;
+        List<string> keys;
+        try { keys = KnownKeys(KnownPath); }
+        catch (Exception e)
+        {
+            Game.Log("couldn't read stoneforge-consumables.txt: " + e.Message);
+            return;
+        }
+        var orphaned = new List<string>();
+        foreach (string key in keys)
+        {
+            if (ByKey.ContainsKey(key))
+                continue;
+            try
+            {
+                int obj = Gm.AssetGetIndex("o_inv_" + key);
+                if (obj < 0)
+                    continue;
+                int parent = Game.CallBuiltinTrusted("object_get_parent", default, default, obj).AsInt;
+                string parentName = parent >= 0 ? Game.CallBuiltinTrusted("object_get_name", default, default, parent).AsString ?? "" : "";
+                if (!parentName.StartsWith("o_inv_", StringComparison.Ordinal))
+                    continue;
+                string basedOn = parentName.Substring("o_inv_".Length);
+                if (!ItemData.DefineConsumable(key, basedOn, ""))
+                {
+                    Game.Log($"consumable \"{key}\" (its mod isn't loaded): no {basedOn} to stand in for it");
+                    continue;
+                }
+                SetNamesLike(key, basedOn);
+                StandIns[key] = basedOn;
+                Orphans[obj] = (key, false);
+                int loot = Gm.AssetGetIndex("o_loot_" + key);
+                if (loot >= 0)
+                    Orphans[loot] = (key, true);
+                orphaned.Add(key);
+            }
+            catch (Exception e) { Game.Log($"consumable \"{key}\" (its mod isn't loaded): {e.Message}"); }
+        }
+        if (orphaned.Count > 0)
+            Game.Log($"Consumables of mods that aren't loaded will be removed where they turn up: {string.Join(", ", orphaned)}");
+    }
+
+    // A stand-in's name, description and tooltip line: the game consumable's it's based on.
+    private static void SetNamesLike(string key, string basedOn)
+    {
+        foreach (string map in new[] { "consum_name", "consum_mid", "consum_desc" })
+        {
+            GmValue texts = Game.Global[map];
+            if (texts.Kind != GmKind.Real)
+                continue;
+            GmValue text = Game.CallBuiltinTrusted("ds_map_find_value", default, default, texts, basedOn);
+            if (text.Kind != GmKind.Undefined)
+                Game.CallBuiltinTrusted("ds_map_set", default, default, texts, key, text);
+        }
     }
 
     private static void Define(Entry entry)
