@@ -1,85 +1,41 @@
 # StoneForge changes
 
-## Unreleased
+## 1.0.0 — A settled API, new enemies and traders, safer installs
 
-- **Breaking: the API settled for 1.0.**
-  - **Every registration can be undone.** `OnX` handlers, hooks (`Script.Before`/`After`/`Replace`, `CodeEvent`,
-    `OnCode`, `OnScript`), `ContextMenus.Add`, `Traders.Sell`, `Localization.Bind` and dialogue topics return an
-    `IDisposable`: disposing it removes just that one. `UIScreen` (from `UI.When`) is disposable too. A mod's are still
-    all removed when it's switched off.
-  - **Handlers with several values take one event object**, so values can be added later without breaking mods:
-    `Traders.OnBought`/`OnSold` (`TradeEvent`), `Traders.Buys` (`TradeOffer`), `Units.OnDied` (`DeathEvent`),
-    `Inventory.OnEquipped` (`EquipEvent`), `Quests.OnProgress` (`QuestProgressEvent`), `Containers.OnItemAdded`/
-    `OnItemRemoved` (`ContainerItemEvent`), `Doors.OnChanged` (`DoorEvent`) and `SaveSlots.OnInfoSaving`
-    (`SaveInfoEvent`). `DialogueDefinition.OnClosed` takes the conversation alone: the reason is its `CloseReason`.
-  - **Menu buttons are handles.** `MainMenu` and `EscMenu`'s `AddButton`/`AddBefore`/`AddAfter` return a `MenuButton`
-    (`EscButton`): set its `Text`, anchor other buttons to it, dispose it to take it out. Anchoring to a button by its
-    text and `RemoveButton(context, string)` are gone; the game's own buttons are still named by `VanillaButton`.
-    `EscMenu.AddBefore`/`AddAfter` take translated (`Func<string>`) text too.
-  - **`Add` returns what it added** (`var blade = context.Items.Add(new Blade())`) for items, consumables, buffs, skills
-    and objects. `Dialogues`, `Quests` and `Contracts` have `Add` in place of `Register`. `UnitTypes.Add(context, unit)`
-    is gone: use `context.UnitTypes.Add`.
-  - **`context.X` has everything `X` has** for mods' own content: `context.Traders.Open` and `Of`,
-    `context.UnitTypes.Get<T>()` and `All`, `context.Items.Get<T>()`, `context.Skills.OnUsed` and the quest events.
+StoneForge 1.0 follows semantic versioning: a mod written for 1.0 keeps compiling and working on every 1.x. Minor
+releases add things and patch releases fix them; only a major release (2.0) can change the API, and the auto-updater
+announces those instead of installing them. Newer parts of the API are marked experimental (`SF0001`) and can still
+change in a minor release. See *Compatibility and versions* in the docs for what's covered.
 
-- **MSL Enhanced packages that replace textures work again.** MSL Enhanced 1.18 ships Magick.NET 15 with an
-  UndertaleModLib built for an older one, so patching stopped at the first texture replacement with "Method not found".
-  StoneForge now replaces textures without going through Magick.NET.
+### Breaking changes for mods
 
-- **Mods' consumables, skills and objects stay known.** The patcher keeps an object for every one it has ever made, so
-  saves holding them load once their mod is gone. One whose game base was missing for a build (after a game update)
-  dropped out of that list for good, and uninstalling deleted the list. Both keep it now.
+- **Every registration can be undone.** `OnX` handlers, hooks (`Script.Before` / `After` / `Replace`, `CodeEvent`,
+  `OnCode`, `OnScript`), `ContextMenus.Add`, `Traders.Sell`, `Localization.Bind` and dialogue topics return an
+  `IDisposable`: disposing it removes just that one. `UIScreen` (from `UI.When`) is disposable too. A mod's are still
+  all removed when it's switched off.
+- **Handlers with several values take one event object**, so values can be added later without breaking mods:
+  `Traders.OnBought` / `OnSold` (`TradeEvent`), `Traders.Buys` (`TradeOffer`), `Units.OnDied` (`DeathEvent`),
+  `Inventory.OnEquipped` (`EquipEvent`), `Quests.OnProgress` (`QuestProgressEvent`), `Containers.OnItemAdded` /
+  `OnItemRemoved` (`ContainerItemEvent`), `Doors.OnChanged` (`DoorEvent`) and `SaveSlots.OnInfoSaving`
+  (`SaveInfoEvent`). `DialogueDefinition.OnClosed` takes the conversation alone: the reason is its `CloseReason`.
+- **Menu buttons are handles.** `MainMenu` and `EscMenu`'s `AddButton` / `AddBefore` / `AddAfter` return a
+  `MenuButton`: set its `Text`, anchor other buttons to it, dispose it to take it out. Anchoring to a button by its text
+  and `RemoveButton(context, string)` are gone; the game's own buttons are still named by `VanillaButton`.
+  `EscMenu.AddBefore` / `AddAfter` take translated (`Func<string>`) text too.
+- **`Add` returns what it added** (`var blade = context.Items.Add(new Blade())`) for items, consumables, buffs, skills
+  and objects. `Dialogues`, `Quests` and `Contracts` have `Add` in place of `Register`. `UnitTypes.Add(context, unit)`
+  is gone: use `context.UnitTypes.Add`.
+- **`context.X` has everything `X` has** for a mod's own content: `context.Traders.Open` and `Of`,
+  `context.UnitTypes.Get<T>()` and `All`, `context.Items.Get<T>()`, `context.Skills.OnUsed` and the quest events.
+- **`ModSkill.Cooldown`, `EnergyCost` and `Range` are `int?` with a protected setter.** The skill sets them in its
+  constructor, as before; anyone can read them, and `null` means the game skill's value.
+- **Experimental APIs** (`SF0001`): dialogue, your own units, traders, your own quests and contracts, `Units`' turn
+  and grid helpers, `UnitEffects`, `CharacterLook` / `CharacterSprites`, `ContextMenus`, `Localization.Bind`, `Fx` /
+  `Visual` / `Blackout` / `GameDialogs`, the larger UI controls, `Profiler`, `GmlScripts`, `context.Web` / `Clipboard`
+  / `OpenUrl`, instance culling and `Steam`. In an editor, using one is an error until the mod's project has
+  `<NoWarn>$(NoWarn);SF0001</NoWarn>`. The game compiles mods with them allowed, so no mod stops loading.
 
-- **A game folder with non-English characters in its path no longer stops StoneForge at start.** The bridge's log lines
-  converted paths to the system code page, which throws on characters it can't show; they're UTF-8 now.
-
-- **Patching StoneShard.exe can't leave it half-written.** It's now patched as a copy and put in place once patched, and
-  its backup (`StoneShard.exe.vanilla`) is written whole. Before, a stop part way could leave a broken exe that the next
-  run backed up over the good copy.
-
-- **The MSL sandbox no longer turns itself off.** If Windows won't run MSL's helper at low integrity, patching stops
-  and says why, instead of running the packages with your full rights. `"Sandbox": false` in `msl-runtime.json` still
-  runs them without it.
-
-- **A pre-release updates to its release.** The updater dropped `-rc` and other suffixes, so a 1.0.0-rc.1 install never
-  got 1.0.0. Uninstall now also removes `msl-patch.log`, the update-check file and MSL's scratch folder.
-
-- **`UnitTypes.Spawn` no longer overwrites whoever is on the cell.** It now uses the game's own check of the cell, and
-  makes nothing if the cell is taken, as its docs said. `Units.Create` still takes the cell as it is, and now says so.
-
-- **From 1.0, auto-updates install within the same major version** (1.0.0 to 1.2.1). Before 1.0 it was the same minor
-  version. A new major version is only announced.
-
-- **A switched-off mod is let go.** Its context stayed registered by its ID, so its web replies still ran after it was
-  switched off (or went to its reloaded copy), and its code and data stayed in memory. Now it's forgotten when it's
-  switched off or fails to load, and a web reply only reaches the copy of the mod that sent the request.
-
-- **Breaking: `ModSkill.Cooldown`, `EnergyCost` and `Range` are now `int?` with a protected setter.** They could be
-  set by anyone and read by no one. Now the skill sets them (in its constructor, as before), anyone can read them, and
-  `null` means the game skill's value.
-
-- **A mod's skill, consumable and object can share a key.** Before, the patcher merged them by key alone, so one of a
-  `ModSkill("fireball")` and a `Consumable("fireball")` got no game object. Items, units, buffs and UI windows no longer
-  take part at all (they never get an object), so they can't knock one out either.
-- **Saves holding a removed mod's consumables load cleanly.** Before, each stack popped up the game's "no stats" box
-  and had no weight or price, unless the mod was switched off while the game was running. Now, at start, every
-  consumable the game data has an object for whose mod isn't loaded gets a stand-in row (a copy of the game consumable
-  it's based on), and is then removed where it turns up, like weapons and armour already were.
-- **Uninstall can't lose the game's own data.win.** It used to delete the game's copy (`dotnet\data_base.win`) whenever
-  data.win's size or time had changed since StoneForge wrote it, even if data.win was still StoneForge's. Now it reads
-  data.win to tell, puts the copy back whole (copy beside, then rename), and deletes it only after that. data.win goes
-  back before StoneShard.exe, so a failure leaves StoneForge working.
-- **A stopped update can't leave StoneForge half installed.** The installer backs up every file it replaces or
-  removes (`dotnet\stoneforge-backup\`), replaces each one whole (copy beside, then rename), and puts the backup back if
-  anything fails. If the install is killed or the power goes, the next start puts it back. During an auto-update there's
-  now always a patcher at Steam's launch option path.
-- **Security: auto-updates are checked before they're installed.** The patcher compares the downloaded release zip
-  with the SHA-256 GitHub lists for it, and doesn't install it if they differ or GitHub lists none.
-- **Security: a mod can no longer give itself permissions or full access.** Before, a sandboxed mod could rewrite its own
-  `mod.json` (for example to `"trusted": true`) and get that on its next load without being asked, because the allow
-  list only recorded the mod's ID. Now mods can't write or delete their own `mod.json`, code (`.cs`, `.gml`) or
-  libraries (`.dll`). `mods.json` also records what each mod was allowed with (`Granted`), and a mod asking for more
-  than that needs allowing again. Mods allowed by an older StoneForge keep what they ask for now.
+### New
 
 - **New enemies and NPCs.** Mods can add their own kinds of unit: `ModEnemy` (enemies and animals) and `ModNpc`
   (people to talk to), each starting as one of the game's mob records under its own name, with its own stats
@@ -88,32 +44,61 @@
   and `OnSpawned` / `OnLoaded` / `OnDied` react to them. An enemy's `SpawnChance` lets the game's own spawns of its
   base be one of these. They're saved with their place and load as themselves; with their mod gone they load as the
   game's, and become the mod's again when it's back.
-- **Faster MSL patching.** Standard MSL now shares one decompile context per mod, as MSL Enhanced does. Before, it
-  made a new one for every function, which decompiled again every script that function calls: 10-25 seconds each.
-  With katana and StealthMode, a full re-patch took 14 min 32 s and now takes 3 min 15 s; the MSL step itself went from
-  about 13 min 40 s to 2 min, with identical bytecode. MSL's result is also kept in `dotnet\msl-cache`
-  and reused while the MSL packages and the game are unchanged, so a C# mod's new hooks or a StoneForge update no longer
-  run MSL again: that rebuild takes about 1 min. (MSL's DLL is unchanged on disk: the helper rewrites it in memory as it loads. Set
-  `STONEFORGE_MSL_FRESH_CONTEXTS=1` to patch as before.)
-- **Faster StoneForge rebuilds.** Mods' objects' events, and the hook stubs for all hooked scripts, now compile in one
-  compile group each instead of one per event or script; each group has its own setup cost. With StoneshardMP's 5
-  objects and 121 hooked scripts, those steps went from 19 s and 11 s to about 1 s each, and a StoneForge-side rebuild
-  from 51 s to about 21 s. `STONEFORGE_PATCH_TIMES=<file>` writes the patcher's console lines to a file with the seconds
-  since it started, to see where a rebuild's time goes.
 - **Traders.** `context.Traders.Sell(item, count, at: trader => ...)` puts a mod's (or the game's) items in traders'
-  stock each time they restock - saved, priced and sold as the game's own. `OnPrices` changes a trader's selling and
+  stock each time they restock: saved, priced and sold as the game's own. `OnPrices` changes a trader's selling and
   buying prices as the game works them out, `Buys` decides what a trader will buy, and `OnBought` / `OnSold` report
-  the player's trades with the gold that changed hands. `Trader` gives its name, its stock and gold while its window
-  is open; `OpenTrade(npc)` / `CloseTrade()` open and close trading, and a mod's `ModNpc` can be a trader too.
-- `Rooms.LoadSave` and `Rooms.StartNew` called before the title screen's "press any key" no longer crash the game.
+  the player's trades with the gold that changed hands. `Trader` gives its name, its stock and its gold while its
+  window is open; `OpenTrade(npc)` / `CloseTrade()` open and close trading, and a mod's `ModNpc` can be a trader too.
 - **StoneForge in every language the game has.** The Mods window, settings, warnings and loading status are translated
   into Russian, Chinese, German, Spanish, French, Italian, Portuguese, Polish, Turkish, Japanese and Korean. These are
   machine translations for now: corrections are welcome.
 - **Translated mod names and descriptions.** The Mods window shows `mod.name` and `mod.description` from a mod's
   `Localization\<language>.json` when it has them (even while it's switched off), and mod.json's otherwise.
-- **Translated settings that follow the language.** A setting's label, tooltip and a choice's options can be keys in the
-  mod's translation files: the settings page looks them up as it's shown, so changing the game's language changes them
-  at once, with no reload. Plain text is shown as it is.
+- **Translated settings that follow the language.** A setting's label, tooltip and a choice's options can be keys in
+  the mod's translation files. The settings page looks them up as it's shown, so changing the game's language changes
+  them at once.
+- **Much faster MSL patching.** Standard MSL now shares one decompile context per mod, as MSL Enhanced does: a full
+  re-patch with a couple of MSL mods goes from about a quarter of an hour to a few minutes. MSL's result is kept in
+  `dotnet\msl-cache` and reused while the MSL packages and the game are unchanged, so a C# mod's new hooks or a
+  StoneForge update don't run MSL again.
+- **Faster StoneForge rebuilds.** Mods' object events and the hook stubs now compile in one group each instead of one
+  per event or script, which more than halves a rebuild for a mod with many hooks.
+
+### Security and safety
+
+- **A mod can no longer give itself permissions or full access.** A sandboxed mod could rewrite its own `mod.json`
+  (to `"trusted": true`, say) and get that on its next load without being asked. Now mods can't write or delete their
+  own `mod.json`, code or libraries, and `mods.json` records what each mod was allowed with (`Granted`): a mod asking
+  for more needs allowing again. Mods allowed by an older StoneForge keep what they ask for now.
+- **Auto-updates are checked before they're installed**, against the SHA-256 GitHub lists for the release zip.
+  Without a match, or with none listed, the update isn't installed.
+- **The MSL sandbox no longer turns itself off.** If Windows won't run MSL's helper at low integrity, patching stops
+  and says why, instead of running the packages with your full rights. `"Sandbox": false` in `msl-runtime.json` still
+  runs them without it.
+- **A stopped update can't leave StoneForge half installed.** Every file it replaces is backed up first and replaced
+  whole, and the backup is put back if anything fails, or on the next start if the install was killed.
+- **Uninstall can't lose the game's own data.win.** It reads data.win to tell whether it's StoneForge's, puts the
+  game's copy back whole, and deletes that copy only afterwards. It also leaves less behind.
+- **Patching StoneShard.exe can't leave it half-written.** It's patched as a copy and put in place once patched, and
+  its backup is written whole.
+- **From 1.0, auto-updates install within the same major version** (1.0.0 to 1.2.1). A new major version is only
+  announced. A pre-release (1.0.0-rc.1) now updates to its release.
+
+### Fixes
+
+- **Saves holding a removed mod's consumables load cleanly.** Before, each stack popped up the game's "no stats" box and
+  had no weight or price. Now each is removed where it turns up, as weapons and armour already were.
+- **Mods' consumables, skills and objects stay known** through a game update and through uninstalling, so saves holding
+  them keep loading.
+- **A mod's skill, consumable and object can share a key.** Before, one of them got no game object.
+- **A switched-off mod is let go.** Its web replies no longer run after it's switched off (or reach its reloaded
+  copy), and its code and data no longer stay in memory.
+- **`UnitTypes.Spawn` no longer overwrites whoever is on the cell.** It uses the game's own check of the cell and makes
+  nothing if it's taken. `Units.Create` still takes the cell as it is.
+- **MSL Enhanced packages that replace textures work again.** MSL Enhanced 1.18 ships an UndertaleModLib that doesn't
+  match its Magick.NET, so patching stopped at the first texture replacement. StoneForge now replaces textures itself.
+- **A game folder with non-English characters in its path** no longer stops StoneForge at start.
+- `Rooms.LoadSave` and `Rooms.StartNew` called before the title screen's "press any key" no longer crash the game.
 
 ## 0.9.18 — Hot reload, mod permissions, safer saves and asset replacement
 
