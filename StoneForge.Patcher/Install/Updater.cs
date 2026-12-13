@@ -9,7 +9,8 @@ namespace StoneForge.Patcher;
 
 /// <summary>run --update: before the game starts, StoneForge's latest release on GitHub installed over this one, if it's
 /// newer. Only within the same minor version (0.9.x to a later 0.9.x): a new minor version can change the API mods are
-/// built against, so it's only announced. Asked at most once an hour. Whatever goes wrong - offline, GitHub slow, a
+/// built against, so it's only announced. The download is checked against the SHA-256 GitHub lists for it, and not
+/// installed without one. Asked at most once an hour. Whatever goes wrong - offline, GitHub slow, a
 /// failed install - the game starts with what's installed.</summary>
 internal static class Updater
 {
@@ -69,12 +70,22 @@ internal static class Updater
         }
 
         string asset = $"StoneForge-{tag.TrimStart('v', 'V')}.zip";
-        string? download = null;
+        string? download = null, digest = null;
         foreach (var file in release.RootElement.GetProperty("assets").EnumerateArray())
             if (string.Equals(file.GetProperty("name").GetString(), asset, StringComparison.OrdinalIgnoreCase))
+            {
                 download = file.GetProperty("browser_download_url").GetString();
+                digest = file.TryGetProperty("digest", out var d) && d.ValueKind == JsonValueKind.String ? d.GetString() : null;
+            }
         if (download == null)
             throw new InvalidOperationException($"release {tag} has no {asset}");
+        // (What GitHub says the file is - its SHA-256. Without one, nothing to check the download against: not installed.)
+        if (ExpectedSha256(digest) is not { } expected)
+        {
+            PatcherConsole.Log($"StoneForge {Short(latest)} is out (you have {Short(installed)}), but GitHub gives no checksum for it,");
+            PatcherConsole.Log($"so it isn't installed automatically - get it from {page}");
+            return;
+        }
 
         PatcherConsole.Log($"Updating StoneForge {Short(installed)} to {Short(latest)}...");
         string work = Path.Combine(Path.GetTempPath(), "StoneForge-update", Short(latest));
@@ -88,6 +99,9 @@ internal static class Updater
             using var to = File.Create(zip);
             response.Content.ReadAsStream().CopyTo(to);
         }
+        string actual = Sha256Of(zip);
+        if (!string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException($"the download of {asset} isn't the file GitHub lists (SHA-256 {actual}, expected {expected}) - not installed");
         string extracted = Path.Combine(work, "release");
         ZipFile.ExtractToDirectory(zip, extracted);
         string patcher = Path.Combine(extracted, "files", "dotnet", "patcher", "StoneForge.Patcher.exe");
@@ -106,6 +120,22 @@ internal static class Updater
         PatcherConsole.Log($"StoneForge {Short(latest)} installed.");
         try { Directory.Delete(work, recursive: true); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+    }
+
+    /// <summary>The SHA-256 (hex, lower case) in a GitHub asset digest ("sha256:&lt;64 hex&gt;"), or null.</summary>
+    internal static string? ExpectedSha256(string? digest)
+    {
+        const string prefix = "sha256:";
+        if (digest == null || !digest.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            return null;
+        string hex = digest[prefix.Length..].Trim();
+        return hex.Length == 64 && hex.All(Uri.IsHexDigit) ? hex.ToLowerInvariant() : null;
+    }
+
+    internal static string Sha256Of(string file)
+    {
+        using var stream = File.OpenRead(file);
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant();
     }
 
     private static Version Installed()

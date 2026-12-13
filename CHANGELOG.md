@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Security: auto-updates are checked before they're installed.** The patcher compares the downloaded release zip
+  with the SHA-256 GitHub lists for it, and doesn't install it if they differ or GitHub lists none.
 - **Security: a mod can no longer give itself permissions or full access.** Before, a sandboxed mod could rewrite its own
   `mod.json` (for example to `"trusted": true`) and get that on its next load without being asked, because the allow
   list only recorded the mod's ID. Now mods can't write or delete their own `mod.json`, code (`.cs`, `.gml`) or
