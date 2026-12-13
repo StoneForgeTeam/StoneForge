@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Saves remember their mods.** Every save keeps which mods it was made with (C# mods and MSL packages, with their
+  versions). Loading one made with a mod that isn't running now keeps a backup of it (never deleted with the other
+  backups), logs how many of that mod's things are in the save, and asks whether to go back to the main menu without
+  saving, since saving without the mod can lose them for good. A mod at another version is noted in the log and the
+  action log. Mods can read the same: `SaveMods.Loaded`, `SaveMods.Running`, `SaveMods.Compare`. (Taking a missing
+  mod's things out of a save isn't done yet.)
+
 - **Hot reload for mod developers.** With `"hotReload": true` in `dotnet\stoneforge.json`, a running mod whose files
   change - its C#, `mod.json`, `Assets` or `Localization` - is compiled again in the background and, if it compiles,
   switched off and on with the new code while you play (the mods that require it come back with it). If it doesn't

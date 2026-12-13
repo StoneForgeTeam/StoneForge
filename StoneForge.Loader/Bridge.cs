@@ -58,6 +58,9 @@ public static unsafe class Bridge
             // player asked whether to leave without saving.)
             SaveBackups.Install(loader);
             SaveGuard.Install(loader);
+            // (Which mods each save was made with: kept with it, and checked as one's loaded - one missing, the player asked.)
+            SaveMods.Install(loader, () => loader.Mods.All.Select(m => new SaveMods.Entry(m.Id, m.Name, m.Version))
+                .Concat(ModRegistry.All.Where(m => m.IsSml && m.Enabled).Select(m => new SaveMods.Entry(m.Id, m.Name, m.Version))));
             UIWindow.Install(loader);
             ReportWindow.Install(loader);
             // (Mods' changed settings saved each frame.)
