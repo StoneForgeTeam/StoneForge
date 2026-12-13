@@ -39,3 +39,14 @@ public class UpdaterPolicyTests
     public void Installs_within_the_major_version_from_1_0(string installed, string latest, bool installs)
         => Assert.Equal(installs, Updater.AutoInstalls(Version.Parse(installed), Version.Parse(latest)));
 }
+
+public class UpdaterPreReleaseTests
+{
+    [Theory]
+    [InlineData("1.0.0", true, "1.0.0", true)]
+    [InlineData("1.0.0", false, "1.0.0", false)]
+    [InlineData("1.0.0", true, "1.0.1", true)]
+    [InlineData("1.0.1", true, "1.0.0", false)]
+    public void A_pre_release_updates_to_its_release(string installed, bool pre, string latest, bool newer)
+        => Assert.Equal(newer, Updater.IsNewer(Version.Parse(installed), pre, Version.Parse(latest)));
+}

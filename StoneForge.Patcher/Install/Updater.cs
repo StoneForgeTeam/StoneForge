@@ -51,18 +51,18 @@ internal static class Updater
             return;
         File.WriteAllText(checkedAt, DateTime.UtcNow.ToString("o"));
 
-        Version installed = Installed();
+        (Version installed, bool preRelease) = Installed();
         using var http = new HttpClient();
         http.DefaultRequestHeaders.UserAgent.ParseAdd("StoneForge-Patcher/" + installed);
         http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         using var release = JsonDocument.Parse(Ask(http, LatestRelease, AskTimeout));
         string tag = release.RootElement.GetProperty("tag_name").GetString() ?? "";
-        if (!Version.TryParse(tag.TrimStart('v', 'V'), out Version? latest) || latest <= installed)
+        if (!Version.TryParse(tag.TrimStart('v', 'V'), out Version? latest) || !IsNewer(installed, preRelease, latest))
             return;
 
         PatcherConsole.Show();
         string page = release.RootElement.TryGetProperty("html_url", out var url) ? url.GetString() ?? "" : "";
-        if (!AutoInstalls(installed, latest))
+        if (!AutoInstalls(installed, latest, preRelease))
         {
             PatcherConsole.Log($"StoneForge {Short(latest)} is out (you have {Short(installed)}). It may need your mods updated too,");
             PatcherConsole.Log($"so it isn't installed automatically - get it from {page}");
@@ -141,13 +141,21 @@ internal static class Updater
     /// <summary>Whether an update is installed by itself: within the same major version from 1.0 on (1.0.0 to 1.4.2 -
     /// StoneForge keeps mods built against 1.x working through 1.x); before 1.0, within the same minor version (0.9.12
     /// to 0.9.13). Anything else can need mods updated, so it's only announced.</summary>
-    internal static bool AutoInstalls(Version installed, Version latest)
-        => latest > installed && latest.Major == installed.Major && (installed.Major >= 1 || latest.Minor == installed.Minor);
+    internal static bool AutoInstalls(Version installed, Version latest, bool installedIsPreRelease = false)
+        => IsNewer(installed, installedIsPreRelease, latest) && latest.Major == installed.Major
+            && (installed.Major >= 1 || latest.Minor == installed.Minor);
 
-    private static Version Installed()
+    /// <summary>Whether a release (never a pre-release: GitHub's latest isn't one) is newer than what's installed: a
+    /// higher version, or the same one when a pre-release of it is installed (1.0.0-rc.1 to 1.0.0).</summary>
+    internal static bool IsNewer(Version installed, bool installedIsPreRelease, Version latest)
+        => latest > installed || (latest == installed && installedIsPreRelease);
+
+    // This patcher's version, and whether it's a pre-release (a suffix: 1.0.0-rc.1).
+    private static (Version Version, bool PreRelease) Installed()
     {
         string version = typeof(Updater).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? "";
-        return Version.TryParse(version.Split('-')[0], out Version? parsed) ? parsed : new Version(0, 0);
+        string[] parts = version.Split('-', 2);
+        return (Version.TryParse(parts[0], out Version? parsed) ? parsed : new Version(0, 0), parts.Length > 1);
     }
 
     private static string Short(Version version) => version.ToString(3);

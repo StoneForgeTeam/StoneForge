@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **A pre-release updates to its release.** The updater dropped `-rc` and other suffixes, so a 1.0.0-rc.1 install never
+  got 1.0.0. Uninstall now also removes `msl-patch.log`, the update-check file and MSL's scratch folder.
+
 - **`UnitTypes.Spawn` no longer overwrites whoever is on the cell.** It now uses the game's own check of the cell, and
   makes nothing if the cell is taken, as its docs said. `Units.Create` still takes the cell as it is, and now says so.
 

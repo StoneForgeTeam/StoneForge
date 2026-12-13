@@ -11,7 +11,8 @@ internal static class Payload
 {
     // Made by StoneForge as it runs (not shipped): removed on uninstall too.
     // (bridge-2.log... are the logs of more games running at once.)
-    private static readonly string[] Generated = new[] { @"dotnet\bridge.log", "aurie.log", "YYToolkit.log" }
+    private static readonly string[] Generated = new[] { @"dotnet\bridge.log", "aurie.log", "YYToolkit.log", @"dotnet\msl-patch.log",
+            @"dotnet\stoneforge-update-check.txt" }
         .Concat(Enumerable.Range(2, 7).Select(n => $@"dotnet\bridge-{n}.log")).ToArray();
 
     /// <summary>The release's files\ folder, when this patcher is a release's copy (not installed in a game).</summary>
@@ -180,6 +181,11 @@ internal static class Payload
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { inUse.Add(path); }
         }
         DeleteBackup(game);
+        // (MSL's scratch folders: what a run was working in. Its preserved audio, msl-audio-base, stays - the game's own
+        // sounds, if a restore didn't finish.)
+        string work = Path.Combine(game.Dotnet, "msl-work");
+        try { if (Directory.Exists(work)) Directory.Delete(work, recursive: true); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         RemoveEmptyFolders(game);
         if (inUse.Count > 0)
             DeleteAfterExit(inUse, game);
