@@ -95,6 +95,7 @@ public static class Draw
     /// <summary>Text wrapped at <paramref name="width"/>, as <see cref="Text"/>.</summary>
     public static void TextWrapped(double x, double y, string text, double width, int? colour = null)
     {
+        text = Wrapped(text, width);
         GmValue font = Game.Global["f_dmg"];
         GmValue previous = Game.CallBuiltin("draw_get_font");
         Game.CallBuiltin("draw_set_font", font);
@@ -106,6 +107,33 @@ public static class Draw
         Game.CallBuiltin("draw_text_ext_transformed", x, y, text, -1, width * 2, 0.5, 0.5, 0);
         Game.CallBuiltin("draw_set_colour", White);
         Game.CallBuiltin("draw_set_font", previous);
+    }
+
+    // Text as the game wraps it for a language written without spaces (#28). The game's own wrapping
+    // (draw_text_ext, string_height_ext) breaks lines at spaces only, so a Chinese or Japanese sentence - one
+    // unbroken word to it - ran off past its width, tooltips the worst. The game wraps its own hover texts in those
+    // languages with scr_stringInsertLineBreaks (only for them: it gives anything else back as it is), which breaks
+    // between characters - never a line starting with closing punctuation or ending with opening, nor a number
+    // split, nor a ~colour~ tag - so ours goes through it too, before it's drawn or measured: the two still agree.
+    // Kept by text, width and language: it's worked out a part at a time, and tooltips draw every frame.
+    private static readonly Dictionary<(string Text, double Width, int Language), string> WrappedTexts = new();
+
+    private static string Wrapped(string text, double width)
+    {
+        if (text.Length == 0 || width <= 0)
+            return text;
+        int language = Game.Global["language"].AsInt;
+        // (Only the languages the game wraps itself; the rest break at spaces as before.)
+        if (language != 3 && language != 11)
+            return text;
+        if (WrappedTexts.TryGetValue((text, width, language), out string? wrapped))
+            return wrapped;
+        if (WrappedTexts.Count >= 1024)
+            WrappedTexts.Clear();
+        GmValue result = Scripts.scr_stringInsertLineBreaks.Call(null, text, width, Game.Global["f_dmg"], 0.5);
+        wrapped = result.Kind == GmKind.String ? result.AsString : text;
+        WrappedTexts[(text, width, language)] = wrapped;
+        return wrapped;
     }
 
     /// <summary>How wide <see cref="Text"/> draws this text (one line).</summary>
@@ -162,6 +190,7 @@ public static class Draw
     /// <summary>How tall <see cref="TextWrapped"/> draws this text.</summary>
     public static double TextHeight(string text, double width)
     {
+        text = Wrapped(text, width);
         GmValue previous = Game.CallBuiltin("draw_get_font");
         Game.CallBuiltin("draw_set_font", Game.Global["f_dmg"]);
         double height = Game.CallBuiltin("string_height_ext", text, -1, width * 2).AsReal / 2;

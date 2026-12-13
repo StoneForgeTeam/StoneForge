@@ -9,3 +9,4 @@ scr_drawText	0
 scr_guiCreateInteractive	0
 scr_guiLayoutOffsetUpdate	0
 scr_hoversDrawBoard	0
+scr_stringInsertLineBreaks	0
