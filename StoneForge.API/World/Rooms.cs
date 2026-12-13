@@ -137,6 +137,11 @@ public static class Rooms
 
     private static void PlayStartSound()
     {
+        // (The title screen's "press any key" makes the mouse-lock controller, whose globals the game's camera reads:
+        // started before anyone pressed a key, the game would crash on its first frame.)
+        int mouseLock = Game.CallBuiltin("asset_get_index", "o_mouseLockController").AsInt;
+        if (mouseLock >= 0 && !Game.CallBuiltin("instance_exists", mouseLock).AsBool)
+            Game.CallBuiltin("instance_create_depth", -50, -50, 0, mouseLock);
         int sound = Game.CallBuiltin("asset_get_index", "snd_ui_menu_start_game_st").AsInt;
         if (sound >= 0)
             Game.CallBuiltin("audio_play_sound", sound, 4, 0);

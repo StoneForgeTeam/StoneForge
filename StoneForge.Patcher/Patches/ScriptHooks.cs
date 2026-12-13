@@ -42,6 +42,10 @@ internal static class ScriptHooks
         "scr_create_contract_button", "scr_dialogue_sort_options", "scr_dialogue_set_text",
         // (LootTables: a table's slots beyond the game's nine, rolled after its own roll.)
         "scr_loot_from_tables",
+        // (UnitTypes: a unit given its record, made, and a place's units loaded and saved.)
+        "scr_param", "scr_enemy_create",
+        "scr_locationRoomEntityMobsInstanceCreate", "scr_locationRoomEntityNpcInstanceCreate",
+        "scr_locationRoomEntityMobsSaveDataGet", "scr_locationRoomEntityNpcSaveDataGet",
     };
 
     /// <summary>Each script made hookable; how many could be.</summary>

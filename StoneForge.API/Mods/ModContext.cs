@@ -13,6 +13,7 @@ public sealed class ModContext
         Items = new ModItems(this);
         Buffs = new ModBuffs(this);
         Skills = new ModSkills(this);
+        UnitTypes = new ModUnitTypes(this);
         Objects = new GameObjects(this);
         Quests = new ModQuests(this);
         Contracts = new ModContracts(this);
@@ -71,6 +72,9 @@ public sealed class ModContext
 
     /// <summary>Skill registration for this mod.</summary>
     public ModSkills Skills { get; }
+
+    /// <summary>The mod's kinds of unit - enemies, animals, NPCs (<see cref="ModEnemy"/>, <see cref="ModNpc"/>).</summary>
+    public ModUnitTypes UnitTypes { get; }
 
     /// <summary>The mod's own game objects (<see cref="GameObject"/>).</summary>
     public GameObjects Objects { get; }

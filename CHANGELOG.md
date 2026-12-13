@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **New enemies and NPCs.** Mods can add their own kinds of unit: `ModEnemy` (enemies and animals) and `ModNpc`
+  (people to talk to), each starting as one of the game's mob records under its own name, with its own stats
+  (`SetStat("HP", 90)`), name and description (translatable), picture, corpse picture and extra skills.
+  `context.UnitTypes.Add(...)` adds one, `Spawn(type, cell)` makes one, `TypeOf(unit)` / `Is(unit)` tell them apart,
+  and `OnSpawned` / `OnLoaded` / `OnDied` react to them. An enemy's `SpawnChance` lets the game's own spawns of its
+  base be one of these. They're saved with their place and load as themselves; with their mod gone they load as the
+  game's, and become the mod's again when it's back.
+- `Rooms.LoadSave` and `Rooms.StartNew` called before the title screen's "press any key" no longer crash the game.
 - **StoneForge in every language the game has.** The Mods window, settings, warnings and loading status are translated
   into Russian, Chinese, German, Spanish, French, Italian, Portuguese, Polish, Turkish, Japanese and Korean. These are
   machine translations for now: corrections are welcome.

@@ -79,6 +79,8 @@ public static unsafe class Bridge
             Contracts.Install(loader);
             Consumables.Install(loader);
             Skills.Install(loader);
+            UnitTypes.Install(loader);
+            UnitTypes.ModsLoaded = () => ModManager.Startup.Finished;
             GameObjects.Install(loader);
             ModNameTooltip.Install(loader);
             Items.ModsLoaded = () => ModManager.Startup.Finished;
