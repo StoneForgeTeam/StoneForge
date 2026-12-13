@@ -24,7 +24,7 @@ It ships with these components, each under its own licence:
   window opens only on request).
 - Roslyn, the .NET compiler platform (dotnet\Microsoft.CodeAnalysis*.dll, and in dotnet\patcher\) - MIT licence
   (Roslyn-MIT.txt).
-- MSL Enhanced 1.18 (dotnet\msle\: ModShardLauncher.dll, UndertaleModLib.dll, UndertaleModTool.dll,
+- MSL Enhanced 1.18 by Tbonex28b (https://www.nexusmods.com/stoneshard/mods/103) (dotnet\msle\: ModShardLauncher.dll, UndertaleModLib.dll, UndertaleModTool.dll,
   ModShardPackerReference.dll) - GNU GPL-3.0 (MSLE-GPL-3.0.txt), unmodified binaries of the supplied build; provenance
   and checksums in MSLE-SOURCE.md. With it, also unmodified: Magick.NET 15.0.0 (Apache-2.0, MSLE-Magick.NET-Apache-2.0.txt) and
   its native library, ImageMagick 7.1.2-33 with the libraries built into it (each one's licence in

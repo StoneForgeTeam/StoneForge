@@ -56,7 +56,7 @@ Mods that include GML of their own only run on the modbranch.
 
 **MSL mods** (`.sml` files, modbranch only): put them straight into `<Stoneshard>\mods` and start the game. They're
 enabled by default and run unrestricted code, so only use ones you trust. No separate MSL install is needed:
-StoneForge includes MSL 0.13.2 and [MSL Enhanced](https://www.nexusmods.com/stoneshard/mods/103). If one fails to
+StoneForge includes MSL 0.13.2 and [MSL Enhanced](https://www.nexusmods.com/stoneshard/mods/103) by Tbonex28b. If one fails to
 apply, the reason is in `<Stoneshard>\dotnet\msl-patch.log`.
 
 ## Your saves

@@ -48,7 +48,7 @@ untick Enabled to disable a package on the next start. The bundled MSL 0.13.2.0
 helper patches them before StoneForge; no separate launcher is needed. These packages cannot be hot-reloaded.
 MSL launcher UI and scripting-server integrations are unsupported. Patch failures are logged in dotnet\msl-patch.log.
 
-MSL Enhanced 1.18 is included in dotnet\msle. To override its location, set EnhancedDirectory in
+MSL Enhanced 1.18 by Tbonex28b (https://www.nexusmods.com/stoneshard/mods/103) is included in dotnet\msle. To override its location, set EnhancedDirectory in
 dotnet\msl-runtime.json to its extracted folder. Example:
     { "Mode": "auto", "EnhancedDirectory": "msle" }
 Enhanced format/API requirements are detected automatically. Set Mode to enhanced to force that runtime, or
