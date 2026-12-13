@@ -62,8 +62,9 @@ public abstract class GameObject
         return Game.CallBuiltinTrusted("instance_create_depth", default, default, x, y, depth, Index).AsInstance;
     }
 
-    /// <summary>Its instances now.</summary>
-    public IReadOnlyList<Instance> Instances
+    /// <summary>Its instances now. (Not named Instances: that would hide the static <see cref="StoneForge.Instances"/>
+    /// in a subclass.)</summary>
+    public IReadOnlyList<Instance> AllInstances
     {
         get
         {

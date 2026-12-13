@@ -176,7 +176,7 @@ public sealed class GameObjects
         foreach (var (name, (context, obj)) in All.Where(e => e.Value.Context.Id == mod).ToList())
         {
             if (Game.Running && obj.Index >= 0)
-                foreach (var instance in obj.Instances)
+                foreach (var instance in obj.AllInstances)
                     Game.CallBuiltinTrusted("instance_destroy", default, default, instance.Id);
             All.Remove(name);
             _tried.Remove(obj);
