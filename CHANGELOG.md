@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **MSL Enhanced packages that replace textures work again.** MSL Enhanced 1.18 ships Magick.NET 15 with an
+  UndertaleModLib built for an older one, so patching stopped at the first texture replacement with "Method not found".
+  StoneForge now replaces textures without going through Magick.NET.
+
 - **Mods' consumables, skills and objects stay known.** The patcher keeps an object for every one it has ever made, so
   saves holding them load once their mod is gone. One whose game base was missing for a build (after a game update)
   dropped out of that list for good, and uninstalling deleted the list. Both keep it now.

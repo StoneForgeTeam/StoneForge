@@ -85,11 +85,22 @@ internal static class EnhancedResources
         {
             var texture = DataLoader.data.EmbeddedTextures[group.Key];
             var format = texture.TextureData.Image.Format;
-            using var png = new MemoryStream();
-            texture.TextureData.Image.SavePng(png);
-            png.Position = 0;
-            using var image = Image.FromStream(png);
-            using var bitmap = new Bitmap(image);
+            // (Through raw BGRA pixels, not PNG: MSL Enhanced 1.18 ships Magick.NET 15 with an UndertaleModLib built for
+            // 13.10, whose PNG methods call ones 15 no longer has. The game's textures (QOI, BZ2 QOI) decode without it.)
+            var image = texture.TextureData.Image;
+            bool png = format == GMImage.ImageFormat.Png;
+            using var bitmap = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppArgb);
+            if (png)
+            {
+                // (A PNG texture: its own bytes, decoded here.)
+                using var stored = new MemoryStream(image.ToSpan(false).ToArray());
+                using var decoded = Image.FromStream(stored);
+                using var copy = Graphics.FromImage(bitmap);
+                copy.CompositingMode = CompositingMode.SourceCopy;
+                copy.DrawImage(decoded, new Rectangle(0, 0, image.Width, image.Height));
+            }
+            else
+                CopyPixels(bitmap, image.ConvertToRawBgra(), toBitmap: true);
             using (var graphics = Graphics.FromImage(bitmap))
             {
                 graphics.CompositingMode = CompositingMode.SourceCopy;
@@ -101,11 +112,48 @@ internal static class EnhancedResources
                         new Rectangle(0, 0, replacement.Width, replacement.Height), GraphicsUnit.Pixel);
                 }
             }
-            using var result = new MemoryStream();
-            bitmap.Save(result, ImageFormat.Png);
-            texture.TextureData.Image = GMImage.FromPng(result.ToArray()).ConvertToFormat(format);
+            if (png)
+            {
+                using var encoded = new MemoryStream();
+                bitmap.Save(encoded, System.Drawing.Imaging.ImageFormat.Png);
+                texture.TextureData.Image = GMImage.FromPng(encoded.ToArray(), false);
+            }
+            else
+            {
+                var patched = new GMImage(image.Width, image.Height);
+                CopyPixels(bitmap, patched, toBitmap: false);
+                texture.TextureData.Image = patched.ConvertToFormat(format);
+            }
         }
         pending.Clear();
         if (patches.Length > 0) Console.WriteLine("MSL Enhanced: Applied " + patches.Length + " queued texture replacement(s).");
+    }
+
+    // A raw BGRA image's pixels to or from a 32-bit ARGB bitmap (the same bytes, B G R A, in memory), row by row.
+    private static void CopyPixels(Bitmap bitmap, GMImage raw, bool toBitmap)
+    {
+        var bits = bitmap.LockBits(new Rectangle(0, 0, raw.Width, raw.Height), toBitmap ? ImageLockMode.WriteOnly : ImageLockMode.ReadOnly,
+            PixelFormat.Format32bppArgb);
+        try
+        {
+            var pixels = raw.GetRawImageData();
+            int row = raw.Width * 4;
+            byte[] line = new byte[row];
+            for (int y = 0; y < raw.Height; y++)
+            {
+                IntPtr at = bits.Scan0 + y * bits.Stride;
+                if (toBitmap)
+                {
+                    pixels.Slice(y * row, row).CopyTo(line);
+                    System.Runtime.InteropServices.Marshal.Copy(line, 0, at, row);
+                }
+                else
+                {
+                    System.Runtime.InteropServices.Marshal.Copy(at, line, 0, row);
+                    line.CopyTo(pixels.Slice(y * row, row));
+                }
+            }
+        }
+        finally { bitmap.UnlockBits(bits); }
     }
 }
