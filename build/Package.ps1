@@ -75,7 +75,7 @@ Get-ChildItem $patcher -Recurse -File | Where-Object Extension -ne ".pdb" | ForE
 # Enhanced stays separate from both the standard helper and the patcher's own UndertaleModLib.
 $enhanced = Join-Path $lib 'MSLE'
 $enhancedHashes = @{
-    'ModShardLauncher.dll' = '26168221007AD5F0ADEF8B9474D8D8263FA477FD50F3622AB543560FDBCA1D4E'
+    'ModShardLauncher.dll' = '5B639F57C8BF0DAE776E33FABC14CE6F868489BD3B37B7883A633912E24ED7DF'
     'UndertaleModLib.dll' = 'EBFC4AC77ABABE4BAB27FCB717DA6DBC23D246F8E0FD7A08CC63AF13D53604A8'
     'UndertaleModTool.dll' = '3E90401CCFBE4257F193ECA65315F29A5765B953F66A31991721A773F6BBF745'
 }

@@ -58,6 +58,7 @@ try
         string path = entry.GetString()!;
         Console.WriteLine("MSL: " + Path.GetFileName(path));
         var file = FileReader.Read(path) ?? throw new InvalidDataException("Not an MSL package: " + path);
+        StoneForge.MslHost.EnhancedSupport.EnsureCodeLoaded(file);
         var types = file.Assembly.GetTypes().Where(t => !t.IsAbstract && t.IsSubclassOf(typeof(Mod))).ToArray();
         if (types.Length != 1) throw new InvalidDataException("Expected one MSL Mod class: " + path);
         var mod = (Mod)Activator.CreateInstance(types[0])!;

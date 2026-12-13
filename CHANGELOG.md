@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **MSL Enhanced 1.18.** StoneForge now ships MSLE 1.18 for mods that need MSL Enhanced, with its Magick.NET
+  security update and its fix for a decompiler quirk that could turn some loops into endless ones. Mods built for
+  1.18 can use its new per-function compile fixes (`FixSelfMethodCalls`, `FixWithBlockMethodCalls` and the rest).
+  An `EnhancedDirectory` in `dotnet/msl-runtime.json` may still name the earlier September 17 build. MSLE's own
+  Sandbox and data.win backups belong to its launcher and aren't used: StoneForge runs MSL packages in its own
+  helper, from its own preserved copy of the game's data.
+
 ## 0.9.17 — Long sessions, MSL mods and Chinese text
 
 - **Fixed: Chinese and Japanese text ran off past its width** (#28) - tooltips worst, a whole sentence on one

@@ -13,6 +13,26 @@ internal sealed record SmlRuntimeSelection(bool Enhanced, string? Directory, Dic
     internal const string ConfigFile = "msl-runtime.json";
     private sealed record Settings(string Mode = "auto", string? EnhancedDirectory = null, string[]? PackageOrder = null);
 
+    // The MSL Enhanced builds the host has been run against, each by its files' hashes. 1.18 adds its own Msl helpers
+    // (FixSelfMethodCalls and the rest - packages built for it call them) and loads a package's code only when asked:
+    // the host loads it (MslHost's EnsureCodeLoaded). Its Sandbox and data.win backups are its launcher's own: our
+    // patcher runs packages in its own helper, from its own preserved base.
+    private static readonly (string Name, Dictionary<string, string> Files)[] TestedBuilds =
+    {
+        ("September 17, 2026", new()
+        {
+            ["ModShardLauncher.dll"] = "26168221007AD5F0ADEF8B9474D8D8263FA477FD50F3622AB543560FDBCA1D4E",
+            ["UndertaleModLib.dll"] = "EBFC4AC77ABABE4BAB27FCB717DA6DBC23D246F8E0FD7A08CC63AF13D53604A8",
+            ["UndertaleModTool.dll"] = "3E90401CCFBE4257F193ECA65315F29A5765B953F66A31991721A773F6BBF745",
+        }),
+        ("1.18", new()
+        {
+            ["ModShardLauncher.dll"] = "5B639F57C8BF0DAE776E33FABC14CE6F868489BD3B37B7883A633912E24ED7DF",
+            ["UndertaleModLib.dll"] = "EBFC4AC77ABABE4BAB27FCB717DA6DBC23D246F8E0FD7A08CC63AF13D53604A8",
+            ["UndertaleModTool.dll"] = "3E90401CCFBE4257F193ECA65315F29A5765B953F66A31991721A773F6BBF745",
+        }),
+    };
+
     internal static SmlRuntimeSelection Select(GameFolder game, IEnumerable<SmlPackage> packages)
     {
         var enabled = packages.Where(p => p.Enabled).ToArray();
@@ -34,15 +54,11 @@ internal sealed record SmlRuntimeSelection(bool Enhanced, string? Directory, Dic
         string directory = Path.GetFullPath(settings.EnhancedDirectory ?? "msle", game.Dotnet);
         if (!System.IO.Directory.Exists(directory)) throw new DirectoryNotFoundException("MSL Enhanced is required. Set EnhancedDirectory in dotnet/msl-runtime.json to your MSLE installation, or copy it to dotnet/msle.");
         // Pin the supplied fork: same version numbers do not guarantee the adapter's API or headless behavior.
-        var expected = new Dictionary<string, string>
-        {
-            ["ModShardLauncher.dll"] = "26168221007AD5F0ADEF8B9474D8D8263FA477FD50F3622AB543560FDBCA1D4E",
-            ["UndertaleModLib.dll"] = "EBFC4AC77ABABE4BAB27FCB717DA6DBC23D246F8E0FD7A08CC63AF13D53604A8",
-            ["UndertaleModTool.dll"] = "3E90401CCFBE4257F193ECA65315F29A5765B953F66A31991721A773F6BBF745"
-        };
-        foreach (var pair in expected)
-            if (!File.Exists(Path.Combine(directory, pair.Key)) || Hash(Path.Combine(directory, pair.Key)) != pair.Value)
-                throw new InvalidDataException("Unsupported MSL Enhanced build or missing dependency: " + pair.Key + ". Use the tested September 17, 2026 build.");
+        string? build = TestedBuilds.FirstOrDefault(b => b.Files.All(pair =>
+            File.Exists(Path.Combine(directory, pair.Key)) && Hash(Path.Combine(directory, pair.Key)) == pair.Value)).Name;
+        if (build == null)
+            throw new InvalidDataException("Unsupported MSL Enhanced build or missing dependency in " + directory + ". Use one of the tested builds: "
+                + string.Join(", ", TestedBuilds.Select(b => b.Name)) + ".");
         var files = System.IO.Directory.EnumerateFiles(directory, "*.dll")
             .Where(p => Path.GetFileName(p).StartsWith("ModShard", StringComparison.Ordinal) ||
                 Path.GetFileName(p).StartsWith("Undertale", StringComparison.Ordinal) ||

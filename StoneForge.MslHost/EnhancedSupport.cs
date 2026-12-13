@@ -33,6 +33,18 @@ internal static class EnhancedSupport
         };
     }
 
+    // MSL Enhanced 1.18 reads a package's metadata first and its code only when asked (ModFile.LoadCode, CodeLoaded):
+    // its Mods list shows packages without running them, which its Sandbox then patches. Ours runs each one it's
+    // given, so the code is loaded as it's read. (Older builds have neither member: read whole, as before.)
+    internal static void EnsureCodeLoaded(ModFile file)
+    {
+        var loaded = typeof(ModFile).GetField("CodeLoaded", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        var load = typeof(ModFile).GetMethod("LoadCode", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, Type.EmptyTypes);
+        if (loaded == null || load == null || loaded.GetValue(file) is true)
+            return;
+        load.Invoke(file, null);
+    }
+
     internal static void Initialize(Main main, ModInfos mods, string output)
     {
         var assembly = typeof(Main).Assembly;
