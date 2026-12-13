@@ -108,12 +108,12 @@ public static class MapMarkers
     }
 
     /// <summary>Runs as the player places a marker on the open map (its menu's choice, where they clicked) - after it's
-    /// there. Not for markers a mod sets.</summary>
-    public static void OnPlaced(ModContext context, Action<MapMarker> handler)
+    /// there. Not for markers a mod sets. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnPlaced(ModContext context, Action<MapMarker> handler)
     {
         // (The menu's choice clicked: its user event 15 in state 2 places the marker - and takes off any it covers.)
         List<MapMarker>? before = null;
-        context.OnCode(PlaceCode,
+        return context.OnCode(PlaceCode,
             before: (choice, _) =>
             {
                 before = choice.Get("guiInteractiveState").AsInt == 2 ? All().ToList() : null;
@@ -130,8 +130,8 @@ public static class MapMarkers
     }
 
     /// <summary>Runs as the player takes a marker off the open map - right-clicking it, or placing another over it -
-    /// after it's gone. Not for markers a mod takes off.</summary>
-    public static void OnRemoved(ModContext context, Action<MapMarker> handler)
+    /// after it's gone. Not for markers a mod takes off. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnRemoved(ModContext context, Action<MapMarker> handler)
     {
         List<MapMarker>? before = null;
         void Before(bool changing) => before = changing ? All().ToList() : null;
@@ -144,7 +144,7 @@ public static class MapMarkers
                 handler(removed);
         }
         // (A right-click on the map's pointer while it holds a player's marker: its user event 15 in state 5.)
-        context.OnCode(RemoveCode,
+        var rightClick = context.OnCode(RemoveCode,
             before: (pointer, _) =>
             {
                 Before(pointer.Get("guiInteractiveState").AsInt == 5 && Instance.Of(pointer.Get("markID")) is { IsNone: false } held
@@ -152,13 +152,14 @@ public static class MapMarkers
                 return false;
             },
             after: (_, _) => After());
-        context.OnCode(PlaceCode,
+        var placing = context.OnCode(PlaceCode,
             before: (choice, _) =>
             {
                 Before(choice.Get("guiInteractiveState").AsInt == 2);
                 return false;
             },
             after: (_, _) => After());
+        return Registration.Of(rightClick, placing);
     }
 
     private const string PlaceCode = "gml_Object_o_globalmapMarkUserContext_Other_25";

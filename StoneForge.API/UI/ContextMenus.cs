@@ -14,13 +14,13 @@ public static class ContextMenus
     private static int _menuObject = -2;
 
     /// <summary>Runs as any right-click menu opens, with its options as the game made them: change them with the
-    /// <see cref="ContextMenu"/>'s methods.</summary>
-    public static void OnOpen(ModContext context, Action<ContextMenu> handler)
+    /// <see cref="ContextMenu"/>'s methods. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnOpen(ModContext context, Action<ContextMenu> handler)
     {
         // (A menu this call made - not one already open, which the game keeps.)
         bool wasOpen = false;
         var actions = new Dictionary<string, Action<Instance>>();
-        context.OnScript("scr_create_context_menu",
+        var opening = context.OnScript("scr_create_context_menu",
             before: _ =>
             {
                 wasOpen = Open() is { IsNone: false };
@@ -36,19 +36,21 @@ public static class ContextMenus
                 opened.Finish();
             });
         // A click on one of this mod's options: its action, on what the menu's for (the game then closes the menu).
-        context.OnCode("gml_Object_o_context_button_Mouse_4", before: (button, _) =>
+        var clicks = context.OnCode("gml_Object_o_context_button_Mouse_4", before: (button, _) =>
         {
             if (button.Get("func") is { Kind: GmKind.String } func && actions.TryGetValue(func.AsString, out var action)
                 && button.Get("is_activate").AsBool && button.Get("interact_id") is var target && InstanceOf(target) is { IsNone: false } on && on.Exists)
                 action(on);
             return false;
         });
+        return Registration.Of(opening, clicks);
     }
 
     /// <summary>Adds an option to the menus of the instances <paramref name="appliesTo"/> picks (asked as each menu
     /// opens, with what it's for): <paramref name="text"/>, running <paramref name="onClick"/> on that instance when
-    /// clicked. With <paramref name="hover"/>, the game's hint shows on it.</summary>
-    public static void Add(ModContext context, string text, Func<Instance, bool> appliesTo, Action<Instance> onClick, string? hover = null)
+    /// clicked. With <paramref name="hover"/>, the game's hint shows on it. Dispose what it returns to take the option
+    /// away.</summary>
+    public static IDisposable Add(ModContext context, string text, Func<Instance, bool> appliesTo, Action<Instance> onClick, string? hover = null)
         => OnOpen(context, menu =>
         {
             if (appliesTo(menu.Target))

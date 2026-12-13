@@ -19,8 +19,8 @@ public static class Buffs
     private static readonly HashSet<Instance> ToRemove = new();
     private static readonly HashSet<int> IdsToRemove = new();
 
-    /// <summary>Adds a mod's buff or debuff (call it from <see cref="IStoneMod.Load"/>).</summary>
-    public static void Add(ModContext context, ModBuff buff)
+    /// <summary>Adds a mod's buff or debuff (call it from <see cref="IStoneMod.Load"/>). Returns the buff.</summary>
+    public static T Add<T>(ModContext context, T buff) where T : ModBuff
     {
         if (ById.TryGetValue(context.ContentId(buff.Key), out var existing))
             throw new ArgumentException($"There's already a buff \"{context.ContentId(buff.Key)}\" (from {existing.Context.Name})");
@@ -30,6 +30,7 @@ public static class Buffs
         var entry = new Entry { Context = context, Buff = buff, Number = NumberOf(buff.Id) };
         ById[buff.Id] = entry;
         ByNumber[entry.Number] = entry;
+        return buff;
     }
 
     /// <summary>Puts a mod's buff on a unit (an enemy, the player...) for some turns; <paramref name="source"/>

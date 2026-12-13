@@ -7,10 +7,12 @@ public sealed class ModItems
     private readonly ModContext _context;
     internal ModItems(ModContext context) => _context = context;
 
-    /// <inheritdoc cref="StoneForge.Items.Add(ModContext, ModItem)"/>
-    public void Add(ModItem item) => StoneForge.Items.Add(_context, item);
+    /// <inheritdoc cref="StoneForge.Items.Add{T}(ModContext, T)"/>
+    public T Add<T>(T item) where T : ModItem => StoneForge.Items.Add(_context, item);
     /// <inheritdoc cref="StoneForge.Items.Add(ModContext, Consumable)"/>
-    public void Add(Consumable consumable) => StoneForge.Items.Add(_context, consumable);
+    public Consumable Add(Consumable consumable) => StoneForge.Items.Add(_context, consumable);
+    /// <inheritdoc cref="StoneForge.Items.Get{T}"/>
+    public T Get<T>() where T : ModItem => StoneForge.Items.Get<T>();
     /// <inheritdoc cref="StoneForge.Items.Give(string, ItemQuality, double?)"/>
     public bool Give(string name, ItemQuality quality = ItemQuality.Rolled, double? durabilityPercent = null)
         => StoneForge.Items.Give(name, quality, durabilityPercent);

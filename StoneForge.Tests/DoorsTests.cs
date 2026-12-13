@@ -73,7 +73,7 @@ public class DoorsTests : FakeGame
     {
         _world.LendsIds = true;
         var changes = new List<(Instance Door, bool Open)>();
-        Doors.OnChanged(_context, (door, open) => changes.Add((door, open)));
+        Doors.OnChanged(_context, e => changes.Add((e.Door, e.Opening)));
 
         RunCode("gml_Object_o_door_parent_Other_13", DoorId, () => _closed = false);
         RunCode("gml_Object_o_door_parent_Other_13", DoorId, () => _closed = true);

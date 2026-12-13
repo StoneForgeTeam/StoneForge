@@ -30,19 +30,19 @@ public static class SaveSlots
     /// <summary>Runs as the game writes a character folder's info (scr_slotMapSave - each time it saves): add the mod's
     /// own values to <c>info</c> and they're kept with the folder, to read back from <see cref="SaveSlot.Info"/> -
     /// written afresh each save, so add them every time. (StoneForge makes scr_slotMapSave hookable itself: no
-    /// <c>[assembly: HookScript]</c> needed.)</summary>
-    public static void OnInfoSaving(ModContext context, Action<SaveSlot, DsMap> handler)
+    /// <c>[assembly: HookScript]</c> needed.) Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnInfoSaving(ModContext context, Action<SaveInfoEvent> handler)
     {
         // (Not again from inside the handler: reading a folder's info - slot.Info - rebuilds and saves an empty one.)
         bool running = false;
-        context.OnScript("scr_slotMapSave", before: call =>
+        return context.OnScript("scr_slotMapSave", before: call =>
         {
             if (running || call.Args.Length < 2 || call.Args[0].Kind != GmKind.String || call.Args[1].AsDsMap is not { } info)
                 return false;
             running = true;
             try
             {
-                handler(new SaveSlot(call.Args[0].AsString), info);
+                handler(new SaveInfoEvent(new SaveSlot(call.Args[0].AsString), info));
             }
             finally
             {
@@ -55,8 +55,8 @@ public static class SaveSlots
     /// <summary>Gives character folders a header of the mod's own in the save menu (o_saveMenuSlotHeader): what
     /// <paramref name="title"/> returns for a folder - in place of its character's name, numbered and styled as the game
     /// does its own ("FailMelon, Friend (1)") - or null to keep the game's. With several mods, the last to give one
-    /// wins.</summary>
-    public static void SetTitle(ModContext context, Func<SaveSlot, string?> title)
+    /// wins. Dispose what it returns to stop giving them.</summary>
+    public static IDisposable SetTitle(ModContext context, Func<SaveSlot, string?> title)
         => context.OnCode("gml_Object_o_saveMenuSlotHeader_Other_25", after: (header, _) =>
         {
             if (!header.Exists || header.Get("slotDirName") is not { Kind: GmKind.String } folder)
@@ -120,4 +120,22 @@ public static class SaveSlots
     // A map's values, plain ones only (nested maps and lists aren't kept in this info).
     internal static IReadOnlyDictionary<string, GmValue> Values(DsMap map)
         => map.Keys.Where(key => key.Kind == GmKind.String).ToDictionary(key => key.AsString, key => map[key]);
+}
+
+/// <summary>The game writing a character folder's info (<see cref="SaveSlots.OnInfoSaving"/>).</summary>
+public sealed class SaveInfoEvent
+{
+    private readonly DsMap _info;
+
+    internal SaveInfoEvent(SaveSlot slot, DsMap info)
+    {
+        Slot = slot;
+        _info = info;
+    }
+
+    /// <summary>The character folder.</summary>
+    public SaveSlot Slot { get; }
+    /// <summary>Its info as it's written (live, the game's): add the mod's own values here
+    /// (<c>e.Info["mymod_key"] = value</c>).</summary>
+    public ref readonly DsMap Info => ref _info;
 }

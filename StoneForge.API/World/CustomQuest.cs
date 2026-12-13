@@ -111,10 +111,20 @@ public sealed class CustomQuest
     }
 }
 
-/// <summary>A mod's custom quests. Registration is deferred until game data exists.</summary>
+/// <summary>Quests accessed through <see cref="ModContext.Quests"/>: the mod's custom quests (added once game data
+/// exists), and the game's quests starting, moving on and ending. What's added goes with the mod.</summary>
 public sealed class ModQuests
 {
     private readonly ModContext _context;
     internal ModQuests(ModContext context) => _context = context;
-    public CustomQuest Add(QuestDefinition definition) => Quests.Register(_context, definition);
+    /// <inheritdoc cref="Quests.Add(ModContext, QuestDefinition)"/>
+    public CustomQuest Add(QuestDefinition definition) => Quests.Add(_context, definition);
+    /// <inheritdoc cref="Quests.OnStarted"/>
+    public IDisposable OnStarted(Action<string> handler) => Quests.OnStarted(_context, handler);
+    /// <inheritdoc cref="Quests.OnCompleted"/>
+    public IDisposable OnCompleted(Action<string> handler) => Quests.OnCompleted(_context, handler);
+    /// <inheritdoc cref="Quests.OnFailed"/>
+    public IDisposable OnFailed(Action<string> handler) => Quests.OnFailed(_context, handler);
+    /// <inheritdoc cref="Quests.OnProgress"/>
+    public IDisposable OnProgress(Action<QuestProgressEvent> handler) => Quests.OnProgress(_context, handler);
 }

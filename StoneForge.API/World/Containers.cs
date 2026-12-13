@@ -173,16 +173,16 @@ public static class Containers
     }
 
     /// <summary>Runs as a container has been opened - on the next frame, its items in its window (a chest's first time:
-    /// its loot rolled).</summary>
-    public static void OnOpened(ModContext context, Action<OpenContainer> handler)
+    /// its loot rolled). Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnOpened(ModContext context, Action<OpenContainer> handler)
     {
         var opened = new List<Instance>();
-        context.OnCode("gml_Object_o_container_parent_Create_0", after: (window, _) =>
+        var made = context.OnCode("gml_Object_o_container_parent_Create_0", after: (window, _) =>
         {
             if (!window.IsNone)
                 opened.Add(window.Persist());
         });
-        context.Frame += () =>
+        var frame = Registration.Frame(context, () =>
         {
             if (opened.Count == 0)
                 return;
@@ -191,15 +191,16 @@ public static class Containers
             foreach (Instance window in windows)
                 if (window.Exists)
                     handler(new OpenContainer(window));
-        };
+        });
+        return Registration.Of(made, frame);
     }
 
     /// <summary>Runs as a container has been closed (its window's alarm 0): its items are saved in it now
-    /// (<see cref="ContentsJson"/>) - the container.</summary>
-    public static void OnClosed(ModContext context, Action<Instance> handler)
+    /// (<see cref="ContentsJson"/>) - the container. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnClosed(ModContext context, Action<Instance> handler)
     {
         var closing = new Stack<Instance>();
-        context.OnCode("gml_Object_o_container_parent_Alarm_0",
+        return context.OnCode("gml_Object_o_container_parent_Alarm_0",
             before: (window, _) =>
             {
                 closing.Push(window.IsNone ? default : Instance.Of(window.Get("parent")));
@@ -213,23 +214,23 @@ public static class Containers
     }
 
     /// <summary>Runs as an item comes into an open container - put in by the player - once a frame: the container, and
-    /// the item. Not the items it opens with.</summary>
-    public static void OnItemAdded(ModContext context, Action<OpenContainer, InventoryItem> handler)
+    /// the item. Not the items it opens with. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnItemAdded(ModContext context, Action<ContainerItemEvent> handler)
         => Watch(context, (window, was, now) =>
         {
             foreach (var (slot, _) in now)
                 if (!was.ContainsKey(slot))
-                    handler(new OpenContainer(window), new InventoryItem(slot));
+                    handler(new ContainerItemEvent(new OpenContainer(window), new InventoryItem(slot)));
         });
 
     /// <summary>Runs as an item leaves an open container - taken, or used up - once a frame: the container, and the
-    /// item. Not its items as it closes.</summary>
-    public static void OnItemRemoved(ModContext context, Action<OpenContainer, InventoryItem> handler)
+    /// item. Not its items as it closes. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnItemRemoved(ModContext context, Action<ContainerItemEvent> handler)
         => Watch(context, (window, was, now) =>
         {
             foreach (var (slot, _) in was)
                 if (!now.ContainsKey(slot))
-                    handler(new OpenContainer(window), new InventoryItem(slot));
+                    handler(new ContainerItemEvent(new OpenContainer(window), new InventoryItem(slot)));
         });
 
     // The loader's: items put in a container never opened join its loot as it's first opened. The game makes its window
@@ -265,7 +266,7 @@ public static class Containers
         };
     }
 
-    private static void Watch(ModContext context, Action<Instance, Dictionary<Instance, bool>, Dictionary<Instance, bool>> changed)
+    private static IDisposable Watch(ModContext context, Action<Instance, Dictionary<Instance, bool>, Dictionary<Instance, bool>> changed)
         => new ItemSlotWatch(context, () => Instances.All(GameObjectId.o_container_parent), changed);
 
     // A container in the world (its own loot_list), rather than a bag (an item: its data's lootList).
@@ -280,4 +281,20 @@ public static class Containers
             return DsList.From(container.Get("loot_list"));
         return container.Get("data").AsDsMap is { } data ? DsList.From(data["lootList"]) : null;
     }
+}
+
+/// <summary>An item coming into an open container or leaving it (<see cref="Containers.OnItemAdded"/>,
+/// <see cref="Containers.OnItemRemoved"/>).</summary>
+public sealed class ContainerItemEvent
+{
+    internal ContainerItemEvent(OpenContainer container, InventoryItem item)
+    {
+        Container = container;
+        Item = item;
+    }
+
+    /// <summary>The open container.</summary>
+    public OpenContainer Container { get; }
+    /// <summary>The item.</summary>
+    public InventoryItem Item { get; }
 }

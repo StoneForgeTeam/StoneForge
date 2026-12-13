@@ -6,7 +6,9 @@ public static class Dialogues
     private static readonly Dictionary<string, RegisteredDialogue> Registered = new(StringComparer.Ordinal);
     internal static IReadOnlyList<RegisteredDialogue> All => Registered.Values.OrderBy(d => d.Id, StringComparer.Ordinal).ToArray();
     public static DialogueConversation? Active { get; internal set; }
-    public static RegisteredDialogue Register(ModContext context, DialogueDefinition definition)
+    /// <summary>Adds a mod's conversation (call it from <see cref="IStoneMod.Load"/>): the dialogue, to start or give
+    /// topics. Its ID is qualified by the mod.</summary>
+    public static RegisteredDialogue Add(ModContext context, DialogueDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(context); ArgumentNullException.ThrowIfNull(definition);
         var nodes = definition.Snapshot(); string id = context.ContentId(definition.Key);
@@ -72,13 +74,15 @@ public sealed class RegisteredDialogue
     internal bool Available(Instance speaker) => Player.Exists && speaker.Exists &&
         (Definition.MaximumDistance == null || Units.CellOf(speaker).DistanceTo(Units.CellOf(Player.Instance)) <= Definition.MaximumDistance);
 
-    /// <summary>Adds a topic to the normal Talk conversation of matching NPCs.</summary>
-    public void AddTopic(Func<Instance, bool> appliesTo, Func<Instance, string> text, Func<Instance, string?>? startNode = null)
+    /// <summary>Adds a topic to the normal Talk conversation of matching NPCs. Dispose what it returns to take the topic
+    /// away.</summary>
+    public IDisposable AddTopic(Func<Instance, bool> appliesTo, Func<Instance, string> text, Func<Instance, string?>? startNode = null)
         => AddTopicCore(appliesTo, text, startNode, null);
-    /// <summary>Adds a topic at a one-based slot among the native Talk options.</summary>
-    public void AddTopic(Func<Instance, bool> appliesTo, Func<Instance, string> text, int position, Func<Instance, string?>? startNode = null)
+    /// <summary>Adds a topic at a one-based slot among the native Talk options. Dispose what it returns to take the
+    /// topic away.</summary>
+    public IDisposable AddTopic(Func<Instance, bool> appliesTo, Func<Instance, string> text, int position, Func<Instance, string?>? startNode = null)
         => AddTopicCore(appliesTo, text, startNode, position);
-    private void AddTopicCore(Func<Instance, bool> appliesTo, Func<Instance, string> text, Func<Instance, string?>? startNode, int? position)
+    private IDisposable AddTopicCore(Func<Instance, bool> appliesTo, Func<Instance, string> text, Func<Instance, string?>? startNode, int? position)
     {
         ArgumentNullException.ThrowIfNull(appliesTo); ArgumentNullException.ThrowIfNull(text);
         if (!Dialogues.IsRegistered(this)) throw new InvalidOperationException("This dialogue's mod has been unloaded.");
@@ -86,7 +90,7 @@ public sealed class RegisteredDialogue
         int index = Topics.Count;
         var entry = new DialogueTopic(text, position); Topics.Add(entry);
         string topic = NativeDialogue.Prefix + Id + "_topic" + (index == 0 ? "" : "_" + index);
-        Context.OnScript("dialogue_create_option_buttons", call =>
+        var options = Context.OnScript("dialogue_create_option_buttons", call =>
         {
             if (Dialogues.Active != null || call.Args.Length == 0 || call.Args[0].AsArray is not { } options ||
                 call.Self.Get("dialog_id").AsStruct is not { } context) return false;
@@ -126,7 +130,7 @@ public sealed class RegisteredDialogue
             }
             return false;
         });
-        Context.OnScript("scr_dialogue_advance", call =>
+        var advance = Context.OnScript("scr_dialogue_advance", call =>
         {
             if (call.Args.Length == 0 || call.Args[0].AsString != topic) return false;
             var npc = ContextMenus.InstanceOf(call.Self.Get("owner"));
@@ -134,6 +138,7 @@ public sealed class RegisteredDialogue
             else Game.CallScript("scr_dialogue_advance", call.Self, Game.CallScript("scr_dialogue_get_root_name", call.Self));
             return true;
         });
+        return Registration.Of(options, advance);
     }
 }
 
@@ -143,9 +148,11 @@ internal sealed record DialogueTopic(Func<Instance, string> Text, int? Position)
     internal string? LastLanguage { get; set; }
 }
 
+/// <summary>Conversations accessed through <see cref="ModContext.Dialogues"/>: what's added goes with the mod.</summary>
 public sealed class ModDialogues
 {
     private readonly ModContext _context;
     internal ModDialogues(ModContext context) => _context = context;
-    public RegisteredDialogue Add(DialogueDefinition definition) => Dialogues.Register(_context, definition);
+    /// <inheritdoc cref="Dialogues.Add(ModContext, DialogueDefinition)"/>
+    public RegisteredDialogue Add(DialogueDefinition definition) => Dialogues.Add(_context, definition);
 }

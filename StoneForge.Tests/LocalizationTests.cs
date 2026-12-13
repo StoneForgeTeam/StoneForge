@@ -142,6 +142,9 @@ public sealed class LocalizationTests
             Localization.SetLanguage("en-US");
             var label = new UILabel();
             context.Localization.Bind(label, live => live.Text = context.Localization.Get("button"));
+            // (A binding disposed: refreshed once, as it's made, and never again.)
+            var unbound = new UILabel();
+            context.Localization.Bind(unbound, live => live.Text = context.Localization.Get("button")).Dispose();
             MainMenu.AddButton(context, () => context.Localization.Get("button"), () => { });
             int changes = 0;
             context.Localization.TranslationsChanged += () => changes++;
@@ -155,6 +158,7 @@ public sealed class LocalizationTests
             Localization.SetLanguage("fr");
             frame();
             Assert.Equal("Bonjour", label.Text);
+            Assert.Equal("First", unbound.Text);
             Assert.Contains("Bonjour", MainMenu.Describe());
             Assert.Equal(2, changes);
         }

@@ -83,7 +83,7 @@ public readonly struct Trader : IEquatable<Trader>
 /// // Every smith sells two of the mod's blades each restock:
 /// context.Traders.Sell(blade, count: 2, at: t => t.ObjectName.Contains("smith"));
 /// context.Traders.OnPrices(t => t.SellingPrices *= 0.9);            // everything 10% cheaper
-/// context.Traders.OnBought((t, item, price) => context.Log($"Bought for {price}"));
+/// context.Traders.OnBought(trade => context.Log($"Bought for {trade.Price}"));
 /// </code>
 /// Stock is the game's way: made when the trade window opens after the trader restocks (the game restocks each trader
 /// every few days), saved with it, sold at its prices.</summary>
@@ -131,36 +131,50 @@ public static class Traders
     /// <summary>Puts <paramref name="count"/> of an item in traders' stock each time they restock: a weapon or armour
     /// (the game's by its name, or a mod's by its ID), or one of the game's other items by its o_inv_ object's name less
     /// "o_inv_" ("wine") - as <see cref="Items.Give(string, ItemQuality, double?)"/> names them. <paramref name="at"/>
-    /// picks the traders (default: every one). Call it from <see cref="IStoneMod.Load"/>; it goes with the mod.</summary>
-    public static void Sell(ModContext context, string item, int count = 1, Func<Trader, bool>? at = null, ItemQuality quality = ItemQuality.Rolled)
+    /// picks the traders (default: every one). Call it from <see cref="IStoneMod.Load"/>; it goes with the mod. Dispose
+    /// what it returns to stop putting it in (what's in stock already stays).</summary>
+    public static IDisposable Sell(ModContext context, string item, int count = 1, Func<Trader, bool>? at = null, ItemQuality quality = ItemQuality.Rolled)
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentException.ThrowIfNullOrWhiteSpace(item);
         if (count <= 0)
             throw new ArgumentOutOfRangeException(nameof(count), "A trader sells at least one");
-        Stocks.Add(new Stock(context, ModIdentity.ToGameKey(item), count, at, quality));
+        return AddStock(new Stock(context, ModIdentity.ToGameKey(item), count, at, quality));
+    }
+
+    private static IDisposable AddStock(Stock stock)
+    {
+        Stocks.Add(stock);
+        // (By reference: two mods' stock alike are records equal by value.)
+        return new Registration(() =>
+        {
+            int at = Stocks.FindIndex(s => ReferenceEquals(s, stock));
+            if (at >= 0)
+                Stocks.RemoveAt(at);
+        });
     }
 
     /// <summary>Puts one of a mod's weapons or armour in traders' stock, as <see cref="Sell(ModContext, string, int, Func{Trader, bool}?, ItemQuality)"/>.</summary>
-    public static void Sell(ModContext context, ModItem item, int count = 1, Func<Trader, bool>? at = null, ItemQuality quality = ItemQuality.Rolled)
+    public static IDisposable Sell(ModContext context, ModItem item, int count = 1, Func<Trader, bool>? at = null, ItemQuality quality = ItemQuality.Rolled)
     {
         ArgumentNullException.ThrowIfNull(item);
-        Sell(context, item.Id.Length > 0 ? item.Id : context.ContentId(item.Key), count, at, quality);
+        return Sell(context, item.Id.Length > 0 ? item.Id : context.ContentId(item.Key), count, at, quality);
     }
 
     /// <summary>Puts one of a mod's consumables in traders' stock, as <see cref="Sell(ModContext, string, int, Func{Trader, bool}?, ItemQuality)"/>.</summary>
-    public static void Sell(ModContext context, Consumable consumable, int count = 1, Func<Trader, bool>? at = null)
+    public static IDisposable Sell(ModContext context, Consumable consumable, int count = 1, Func<Trader, bool>? at = null)
     {
         ArgumentNullException.ThrowIfNull(consumable);
-        Stocks.Add(new Stock(context, consumable.GameKey, count > 0 ? count : throw new ArgumentOutOfRangeException(nameof(count)), at, ItemQuality.Rolled));
+        return AddStock(new Stock(context, consumable.GameKey, count > 0 ? count : throw new ArgumentOutOfRangeException(nameof(count)), at, ItemQuality.Rolled));
     }
 
     /// <summary>Runs as the game works out a trader's prices (each time its trade window opens): set its
-    /// <see cref="Trader.SellingPrices"/> and <see cref="Trader.BuyingPrices"/> here.</summary>
-    public static void OnPrices(ModContext context, Action<Trader> adjust)
+    /// <see cref="Trader.SellingPrices"/> and <see cref="Trader.BuyingPrices"/> here. Dispose what it returns to remove
+    /// the handler.</summary>
+    public static IDisposable OnPrices(ModContext context, Action<Trader> adjust)
     {
         ArgumentNullException.ThrowIfNull(adjust);
-        context.OnScript("scr_trade_parametrs_update", after: call =>
+        return context.OnScript("scr_trade_parametrs_update", after: call =>
         {
             if (Of(call.Self) is { } trader)
                 adjust(trader);
@@ -168,29 +182,32 @@ public static class Traders
     }
 
     /// <summary>Decides whether a trader will buy an item from the player: return true or false, or null to leave it
-    /// to the game (by default it buys what its trade buys - its categories, tiers and quality).</summary>
-    public static void Buys(ModContext context, Func<Trader, Instance, bool?> decide)
+    /// to the game (by default it buys what its trade buys - its categories, tiers and quality). Dispose what it returns
+    /// to remove the handler.</summary>
+    public static IDisposable Buys(ModContext context, Func<TradeOffer, bool?> decide)
     {
         ArgumentNullException.ThrowIfNull(decide);
-        context.OnScript("scr_is_buying", after: call =>
+        return context.OnScript("scr_is_buying", after: call =>
         {
-            if (call.Args.Length > 0 && Of(Instance.Of(call.Args[0])) is { } trader && decide(trader, call.Self) is bool buys)
+            if (call.Args.Length > 0 && Of(Instance.Of(call.Args[0])) is { } trader && decide(new TradeOffer(trader, call.Self)) is bool buys)
                 call.Result = buys;
         });
     }
 
-    /// <summary>Runs as the player buys an item from a trader: the trader, the item, and what the player paid.</summary>
-    public static void OnBought(ModContext context, Action<Trader, Instance, int> handler) => OnTrade(context, bought: true, handler);
+    /// <summary>Runs as the player buys an item from a trader: the trader, the item, and what the player paid. Dispose
+    /// what it returns to remove the handler.</summary>
+    public static IDisposable OnBought(ModContext context, Action<TradeEvent> handler) => OnTrade(context, bought: true, handler);
 
-    /// <summary>Runs as the player sells an item to a trader: the trader, the item, and what the trader paid.</summary>
-    public static void OnSold(ModContext context, Action<Trader, Instance, int> handler) => OnTrade(context, bought: false, handler);
+    /// <summary>Runs as the player sells an item to a trader: the trader, the item, and what the trader paid. Dispose what
+    /// it returns to remove the handler.</summary>
+    public static IDisposable OnSold(ModContext context, Action<TradeEvent> handler) => OnTrade(context, bought: false, handler);
 
-    private static void OnTrade(ModContext context, bool bought, Action<Trader, Instance, int> handler)
+    private static IDisposable OnTrade(ModContext context, bool bought, Action<TradeEvent> handler)
     {
         ArgumentNullException.ThrowIfNull(handler);
         // (A trade done is the trader's gold changed: up by what the player paid, down by what it paid.)
         var before = new Stack<(Trader? Trader, int Gold, bool ToTrader, Instance Item)>();
-        context.OnScript("scr_trade_item", before: call =>
+        return context.OnScript("scr_trade_item", before: call =>
         {
             var trader = Open;
             // (The game passes the trade window's object, or the window itself.)
@@ -214,7 +231,7 @@ public static class Traders
             int paid = bought ? now - gold : gold - now;
             // (Refused - not enough gold, nowhere to put it: no gold moved, no trade.)
             if (paid > 0)
-                handler(t, item, paid);
+                handler(new TradeEvent(t, item, paid));
         });
     }
 
@@ -296,23 +313,60 @@ public sealed class ModTraders
     internal ModTraders(ModContext context) => _context = context;
 
     /// <inheritdoc cref="Traders.Sell(ModContext, string, int, Func{Trader, bool}?, ItemQuality)"/>
-    public void Sell(string item, int count = 1, Func<Trader, bool>? at = null, ItemQuality quality = ItemQuality.Rolled)
+    public IDisposable Sell(string item, int count = 1, Func<Trader, bool>? at = null, ItemQuality quality = ItemQuality.Rolled)
         => Traders.Sell(_context, item, count, at, quality);
     /// <inheritdoc cref="Traders.Sell(ModContext, ModItem, int, Func{Trader, bool}?, ItemQuality)"/>
-    public void Sell(ModItem item, int count = 1, Func<Trader, bool>? at = null, ItemQuality quality = ItemQuality.Rolled)
+    public IDisposable Sell(ModItem item, int count = 1, Func<Trader, bool>? at = null, ItemQuality quality = ItemQuality.Rolled)
         => Traders.Sell(_context, item, count, at, quality);
     /// <inheritdoc cref="Traders.Sell(ModContext, Consumable, int, Func{Trader, bool}?)"/>
-    public void Sell(Consumable consumable, int count = 1, Func<Trader, bool>? at = null) => Traders.Sell(_context, consumable, count, at);
+    public IDisposable Sell(Consumable consumable, int count = 1, Func<Trader, bool>? at = null) => Traders.Sell(_context, consumable, count, at);
     /// <inheritdoc cref="Traders.OnPrices"/>
-    public void OnPrices(Action<Trader> adjust) => Traders.OnPrices(_context, adjust);
+    public IDisposable OnPrices(Action<Trader> adjust) => Traders.OnPrices(_context, adjust);
     /// <inheritdoc cref="Traders.Buys"/>
-    public void Buys(Func<Trader, Instance, bool?> decide) => Traders.Buys(_context, decide);
+    public IDisposable Buys(Func<TradeOffer, bool?> decide) => Traders.Buys(_context, decide);
     /// <inheritdoc cref="Traders.OnBought"/>
-    public void OnBought(Action<Trader, Instance, int> handler) => Traders.OnBought(_context, handler);
+    public IDisposable OnBought(Action<TradeEvent> handler) => Traders.OnBought(_context, handler);
     /// <inheritdoc cref="Traders.OnSold"/>
-    public void OnSold(Action<Trader, Instance, int> handler) => Traders.OnSold(_context, handler);
+    public IDisposable OnSold(Action<TradeEvent> handler) => Traders.OnSold(_context, handler);
+    /// <inheritdoc cref="Traders.Open"/>
+    public Trader? Open => Traders.Open;
+    /// <inheritdoc cref="Traders.Of"/>
+    public Trader? Of(Instance npc) => Traders.Of(npc);
     /// <inheritdoc cref="Traders.OpenTrade"/>
     public bool OpenTrade(Instance npc) => Traders.OpenTrade(npc);
     /// <inheritdoc cref="Traders.CloseTrade"/>
     public bool CloseTrade() => Traders.CloseTrade();
+}
+
+/// <summary>A trade the player made with a trader (<see cref="Traders.OnBought"/>, <see cref="Traders.OnSold"/>).</summary>
+public sealed class TradeEvent
+{
+    internal TradeEvent(Trader trader, Instance item, int price)
+    {
+        Trader = trader;
+        Item = item;
+        Price = price;
+    }
+
+    /// <summary>The trader.</summary>
+    public Trader Trader { get; }
+    /// <summary>The item (kept by id).</summary>
+    public Instance Item { get; }
+    /// <summary>What was paid for it: by the player for one bought, by the trader for one sold.</summary>
+    public int Price { get; }
+}
+
+/// <summary>An item the player offers a trader, for a mod to decide whether it's bought (<see cref="Traders.Buys"/>).</summary>
+public sealed class TradeOffer
+{
+    internal TradeOffer(Trader trader, Instance item)
+    {
+        Trader = trader;
+        Item = item;
+    }
+
+    /// <summary>The trader.</summary>
+    public Trader Trader { get; }
+    /// <summary>The item offered.</summary>
+    public Instance Item { get; }
 }

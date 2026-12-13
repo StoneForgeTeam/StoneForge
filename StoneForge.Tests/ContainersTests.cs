@@ -95,8 +95,8 @@ public class ContainersTests : FakeGame
         var removed = new List<Instance>();
         Containers.OnOpened(_context, open => opened.Add(open.Container));
         Containers.OnClosed(_context, closed.Add);
-        Containers.OnItemAdded(_context, (_, item) => added.Add(item.Slot));
-        Containers.OnItemRemoved(_context, (_, item) => removed.Add(item.Slot));
+        Containers.OnItemAdded(_context, e => added.Add(e.Item.Slot));
+        Containers.OnItemRemoved(_context, e => removed.Add(e.Item.Slot));
 
         // Opened, with the wine in it (its window made, then filled): not news that it has the wine.
         OpenWindow();

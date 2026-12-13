@@ -125,7 +125,9 @@ public sealed class ModLocalization
         }
         if (!languageChanged && !filesChanged) return;
         _lastLanguage = Localization.Language;
-        _bindings.RemoveAll(refresh => !refresh());
+        _refreshingBindings = true;
+        try { _bindings.RemoveAll(refresh => !refresh()); }
+        finally { _refreshingBindings = false; }
         MainMenu.RefreshLocalizedButtons(_context.Id);
         EscMenu.RefreshLocalizedButtons(_context.Id);
         if (languageChanged) LanguageChanged?.Invoke();
@@ -155,20 +157,31 @@ public sealed class ModLocalization
     public event Action? TranslationsChanged;
 
     /// <summary>Refreshes a target immediately and whenever translations change. Use a callback that does not
-    /// capture the target; the weak reference allows discarded controls to be collected.</summary>
-    public void Bind<T>(T target, Action<T> refresh) where T : class
+    /// capture the target; the weak reference allows discarded controls to be collected. Dispose what it returns to
+    /// stop refreshing it.</summary>
+    public IDisposable Bind<T>(T target, Action<T> refresh) where T : class
     {
         ArgumentNullException.ThrowIfNull(target);
         ArgumentNullException.ThrowIfNull(refresh);
         refresh(target);
         var weak = new WeakReference<T>(target);
-        _bindings.Add(() =>
+        bool removed = false;
+        Func<bool> binding = () =>
         {
-            if (!weak.TryGetTarget(out var live)) return false;
+            if (removed || !weak.TryGetTarget(out var live)) return false;
             refresh(live);
             return true;
+        };
+        _bindings.Add(binding);
+        // (Not taken out of the list while it's being refreshed - a binding disposed by another's refresh: dropped then.)
+        return new Registration(() =>
+        {
+            removed = true;
+            if (!_refreshingBindings) _bindings.Remove(binding);
         });
     }
+
+    private bool _refreshingBindings;
 
     /// <summary>Gets the mod's text, with English fallback and culture-aware placeholder formatting.
     /// File notifications refresh loaded translations after a short debounce; a slower check covers missed events.</summary>

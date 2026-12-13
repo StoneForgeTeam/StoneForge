@@ -301,7 +301,7 @@ public sealed class DialogueTests : FakeGame
     {
         int calls = 0; DialogueCloseReason? reason = null;
         var tree = new DialogueDefinition("close", "start")
-        { OnClosed = (_, why) => { calls++; reason = why; }, Nodes = { new DialogueNode("start", "Hello") } };
+        { OnClosed = closed => { calls++; reason = closed.CloseReason; }, Nodes = { new DialogueNode("start", "Hello") } };
         var registered = _context.Dialogues.Add(tree);
         var session = registered.Start(Speaker)!; session.Close(); session.Close();
         Assert.Equal(1, calls); Assert.Equal(DialogueCloseReason.Cancelled, reason);

@@ -45,24 +45,26 @@ public class EscMenuTests : IDisposable
     }
 
     [Fact]
-    public void Before_and_after_by_name_text_or_another_mods_button()
+    public void Before_and_after_a_game_button_or_another_mods_button_by_its_handle()
     {
-        EscMenu.AddAfter(A, EscButton.Resume, "Admin", Nothing);
-        EscMenu.AddBefore(B, "admin", "Players", Nothing);
-        EscMenu.AddAfter(B, "Save & Exit", "Quit", Nothing);
-        var french = new Dictionary<EscButton, string> { [EscButton.Settings] = "Options" };
-        EscMenu.AddBefore(B, "OPTIONS", "Help", Nothing);
-        Assert.Equal(new[] { "Resume", "Players", "Admin", "LoadGame", "MessageLog", "Help", "Settings", "SaveAndExit", "Quit" },
-            EscMenu.Describe(texts: french));
+        var admin = EscMenu.AddAfter(A, EscButton.Resume, "Admin", Nothing);
+        EscMenu.AddBefore(B, admin, "Players", Nothing);
+        EscMenu.AddAfter(B, EscButton.SaveAndExit, "Quit", Nothing);
+        EscMenu.AddBefore(B, EscButton.Settings, () => "Help", Nothing);
+        EscMenu.AddAfter(B, admin, () => "Kick", Nothing);
+        Assert.Equal(new[] { "Resume", "Players", "Admin", "Kick", "LoadGame", "MessageLog", "Help", "Settings", "SaveAndExit", "Quit" },
+            EscMenu.Describe());
     }
 
     [Fact]
-    public void A_removal_waits_for_a_button_added_later_and_a_missing_one_does_nothing()
+    public void A_mods_button_is_taken_out_and_renamed_by_its_handle()
     {
-        EscMenu.RemoveButton(A, "Lobby");
-        EscMenu.AddButton(B, "Lobby", Nothing);
-        EscMenu.RemoveButton(A, "Nowhere");
-        Assert.Equal(EscMenu.Default.Select(b => b.ToString()), EscMenu.Describe());
+        var lobby = EscMenu.AddButton(B, "Lobby", Nothing);
+        var other = EscMenu.AddButton(A, "Lobby", Nothing);
+        other.Text = "Party";
+        lobby.Dispose();
+        lobby.Dispose();
+        Assert.Equal(new[] { "Resume", "LoadGame", "MessageLog", "Settings", "Party", "SaveAndExit" }, EscMenu.Describe());
     }
 
     [Fact]

@@ -5,7 +5,7 @@ namespace StoneForge;
 /// (<see cref="IsActive"/>) the loader updates, draws and routes the mouse to them every frame, in the Draw GUI
 /// pass; out of it, it's left alone - and as it leaves, nothing stays held: the mouse lets go, an open dropdown
 /// closes, a text box lets go of the keyboard.</summary>
-public sealed class UIScreen : UIElement
+public sealed class UIScreen : UIElement, IDisposable
 {
     private const double TooltipDelay = 0.35;
 
@@ -29,6 +29,26 @@ public sealed class UIScreen : UIElement
 
     // The mod it's for.
     internal string Owner { get; }
+
+    // Takes it off the mod's draw pass (ModUI.When).
+    internal Action? Unhook;
+
+    /// <summary>Takes the screen away for good: it's no longer drawn, updated or clicked, and lets go of what it held
+    /// (for a screen of your own, <see cref="ModUI.When"/>; unloading the mod does it too).</summary>
+    public void Dispose()
+    {
+        var unhook = Unhook;
+        Unhook = null;
+        if (unhook == null)
+            return;
+        unhook();
+        if (_wasActive)
+        {
+            _wasActive = false;
+            Leave();
+            Raise(Hidden);
+        }
+    }
 
     /// <summary>Whether it's in its context (shown) this frame.</summary>
     public bool IsActive => _wasActive;

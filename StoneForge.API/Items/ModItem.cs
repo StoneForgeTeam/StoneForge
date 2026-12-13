@@ -6,7 +6,7 @@ namespace StoneForge;
 /// of the game's items (<see cref="BasedOn"/>: its stats, sprites and sounds) under its own name; its
 /// constructor changes what it likes (<c>Set</c> its stats, its pictures, its description), and its
 /// <c>On...</c> methods react to what happens to it in game, each with the <see cref="Item"/> it happened to.
-/// Add it with <see cref="Items.Add(ModContext, ModItem)"/>.</summary>
+/// Add it with <see cref="Items.Add{T}(ModContext, T)"/>.</summary>
 public abstract class ModItem
 {
     private readonly Dictionary<string, string> _columns = new();
@@ -79,7 +79,7 @@ public abstract class ModItem
     public bool ShowModName { get; protected set; } = true;
 
     /// <summary>The mod that added it (for <see cref="ModContext.Log"/>, its files...); set by
-    /// <see cref="Items.Add(ModContext, ModItem)"/>.</summary>
+    /// <see cref="Items.Add{T}(ModContext, T)"/>.</summary>
     protected ModContext Context { get; private set; } = null!;
 
     /// <summary>Every one of it in the game now (inventories, chests, shops), as far as the loader has seen.</summary>

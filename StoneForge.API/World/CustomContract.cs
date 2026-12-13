@@ -97,10 +97,12 @@ public sealed class CustomContract
     }
 }
 
-/// <summary>A mod's custom contract definitions.</summary>
+/// <summary>Contracts accessed through <see cref="ModContext.Contracts"/>: the mod's custom contract definitions, which
+/// go with the mod.</summary>
 public sealed class ModContracts
 {
     private readonly ModContext _context;
     internal ModContracts(ModContext context) => _context = context;
-    public CustomContractType Add(ContractDefinition definition) => Contracts.Register(_context, definition);
+    /// <inheritdoc cref="Contracts.Add(ModContext, ContractDefinition)"/>
+    public CustomContractType Add(ContractDefinition definition) => Contracts.Add(_context, definition);
 }

@@ -24,14 +24,21 @@ public sealed class ModUI
 
     /// <summary>A screen of your own, shown while <paramref name="active"/> says so (asked each frame), on
     /// <paramref name="layer"/>. Screens on a layer are drawn in the order they were made, later ones over
-    /// earlier.</summary>
+    /// earlier. Dispose it to take it away.</summary>
     public UIScreen When(Func<bool> active, UILayer layer = UILayer.Gui)
     {
         var screen = new UIScreen(active, _context.Id, layer);
+        Action frame = screen.Frame;
         if (layer == UILayer.Hud)
-            _context.DrawHud += screen.Frame;
+        {
+            _context.DrawHud += frame;
+            screen.Unhook = () => _context.DrawHud -= frame;
+        }
         else
-            _context.DrawGui += screen.Frame;
+        {
+            _context.DrawGui += frame;
+            screen.Unhook = () => _context.DrawGui -= frame;
+        }
         return screen;
     }
 }

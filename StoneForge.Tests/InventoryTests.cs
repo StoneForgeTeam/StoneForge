@@ -44,7 +44,7 @@ public class InventoryTests : FakeGame
         var equipped = new List<(Instance, bool)>();
         Inventory.OnAdded(_context, item => added.Add(item.Slot));
         Inventory.OnRemoved(_context, item => removed.Add(item.Slot));
-        Inventory.OnEquipped(_context, (item, on) => equipped.Add((item.Slot, on)));
+        Inventory.OnEquipped(_context, e => equipped.Add((e.Item.Slot, e.Equipped)));
 
         // (The first look: where it starts.)
         RunFrame();

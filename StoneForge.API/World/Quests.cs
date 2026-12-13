@@ -21,24 +21,27 @@ public static partial class Quests
     /// <summary>Whether a quest has failed.</summary>
     public static bool IsFailed(string quest) => Get(quest)?["isComplete"].AsReal == -1;
 
-    /// <summary>Runs as a quest starts (scr_quest_start - also on its first step): its id.</summary>
-    public static void OnStarted(ModContext context, Action<string> handler)
+    /// <summary>Runs as a quest starts (scr_quest_start - also on its first step): its id. Dispose what it returns to
+    /// remove the handler.</summary>
+    public static IDisposable OnStarted(ModContext context, Action<string> handler)
         => WhenTurns(context, "scr_quest_start", IsStarted, handler);
 
-    /// <summary>Runs as a quest has been completed (scr_quest_set_complete): its id.</summary>
-    public static void OnCompleted(ModContext context, Action<string> handler)
+    /// <summary>Runs as a quest has been completed (scr_quest_set_complete): its id. Dispose what it returns to remove
+    /// the handler.</summary>
+    public static IDisposable OnCompleted(ModContext context, Action<string> handler)
         => WhenTurns(context, "scr_quest_set_complete", IsCompleted, handler);
 
-    /// <summary>Runs as a quest has failed (scr_quest_set_failed): its id.</summary>
-    public static void OnFailed(ModContext context, Action<string> handler)
+    /// <summary>Runs as a quest has failed (scr_quest_set_failed): its id. Dispose what it returns to remove the
+    /// handler.</summary>
+    public static IDisposable OnFailed(ModContext context, Action<string> handler)
         => WhenTurns(context, "scr_quest_set_failed", IsFailed, handler);
 
     /// <summary>Runs as one of a quest's tasks moves on (scr_quest_set_progress: its count, or -1 done, -2 failed): the
-    /// quest, the task, and its value now.</summary>
-    public static void OnProgress(ModContext context, Action<string, string, GmValue> handler)
+    /// quest, the task, and its value now. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnProgress(ModContext context, Action<QuestProgressEvent> handler)
     {
         var before = new Stack<GmValue>();
-        context.OnScript("scr_quest_set_progress",
+        return context.OnScript("scr_quest_set_progress",
             before: call =>
             {
                 before.Push(call.Args.Length > 1 && call.Args[0].Kind == GmKind.String ? TaskValue(call.Args[0].AsString, call.Args[1]) : GmValue.Undefined);
@@ -54,15 +57,15 @@ public static partial class Quests
                 string quest = call.Args[0].AsString;
                 GmValue now = TaskValue(quest, call.Args[1]);
                 if (!now.IsUndefined && !now.Equals(was))
-                    handler(quest, call.Args[1].AsString ?? "", now);
+                    handler(new QuestProgressEvent(quest, call.Args[1].AsString ?? "", now));
             });
     }
 
     // A quest's state as a script that may change it runs: told if it turned on (it may have been so already).
-    private static void WhenTurns(ModContext context, string script, Func<string, bool> state, Action<string> handler)
+    private static IDisposable WhenTurns(ModContext context, string script, Func<string, bool> state, Action<string> handler)
     {
         var before = new Stack<bool>();
-        context.OnScript(script,
+        return context.OnScript(script,
             before: call =>
             {
                 before.Push(call.Args.Length > 0 && call.Args[0].Kind == GmKind.String && state(call.Args[0].AsString));
@@ -88,4 +91,22 @@ public static partial class Quests
                 return tasks[i + 2];
         return GmValue.Undefined;
     }
+}
+
+/// <summary>One of a quest's tasks moving on (<see cref="Quests.OnProgress"/>).</summary>
+public sealed class QuestProgressEvent
+{
+    internal QuestProgressEvent(string quest, string key, GmValue value)
+    {
+        Quest = quest;
+        Key = key;
+        Value = value;
+    }
+
+    /// <summary>The quest's id.</summary>
+    public string Quest { get; }
+    /// <summary>The task's key in the quest.</summary>
+    public string Key { get; }
+    /// <summary>The task's value now: its count, or -1 done, -2 failed.</summary>
+    public GmValue Value { get; }
 }

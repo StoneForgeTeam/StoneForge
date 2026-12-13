@@ -67,8 +67,8 @@ public static class Locations
     }
 
     /// <summary>Runs as the game has saved the place the player is leaving (its room entity saver's user event 2): the
-    /// preset it saved - its entities and flags as they are now.</summary>
-    public static void OnSaved(ModContext context, Action<LocationPreset> handler)
+    /// preset it saved - its entities and flags as they are now. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnSaved(ModContext context, Action<LocationPreset> handler)
         => context.OnCode("gml_Object_o_roomEntitySaver_Other_12", after: (saver, _) =>
         {
             if (saver.IsNone || !saver.Exists || saver.Get("locationTag") is not { Kind: GmKind.String } location)

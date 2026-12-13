@@ -28,8 +28,9 @@ public static class Skills
     /// <summary>Runs as a skill has been used - anyone's, the player's or a unit's, the game's or a mod's: its energy
     /// spent, its cooldown started, a spell's miracle or fumble rolled (the skill's user event 3). Not the plain actions
     /// that are skills in name only - moving, throwing an item, crafting, setting a trap, dousing, disarming, a bed or a
-    /// dummy set up, a shot's attack mode. Its skill, caster and target are kept by id.</summary>
-    public static void OnUsed(ModContext context, Action<SkillCast> handler)
+    /// dummy set up, a shot's attack mode. Its skill, caster and target are kept by id. Dispose what it returns to remove
+    /// the handler.</summary>
+    public static IDisposable OnUsed(ModContext context, Action<SkillCast> handler)
         => context.OnCode("gml_Object_o_skill_Other_13", after: (skill, _) =>
         {
             if (skill.IsNone || !skill.Exists)
@@ -38,8 +39,8 @@ public static class Skills
             handler(new SkillCast(skill.Persist(), caster, target, skill.Get("is_crit").AsBool));
         });
 
-    /// <summary>Adds a mod's skill, active or passive. Call it from <see cref="IStoneMod.Load"/>.</summary>
-    public static void Add(ModContext context, ModSkillBase skill)
+    /// <summary>Adds a mod's skill, active or passive. Call it from <see cref="IStoneMod.Load"/>. Returns the skill.</summary>
+    public static T Add<T>(ModContext context, T skill) where T : ModSkillBase
     {
         if (ByKey.TryGetValue(context.GameKey(skill.Key), out var existing))
             throw new ArgumentException($"There's already a skill \"{context.ContentId(skill.Key)}\" (from {existing.Context.Name})");
@@ -48,6 +49,7 @@ public static class Skills
         ByKey[skill.GameKey] = entry;
         if (Game.Running && TableLoaded && Items.ModsLoaded())
             Define(entry);
+        return skill;
     }
 
     internal static void RemoveMod(string mod)

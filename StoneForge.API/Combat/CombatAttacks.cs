@@ -36,11 +36,12 @@ public static partial class Combat
 
     /// <summary>Runs as an attack has been resolved - anyone's, a melee blow or a shot: hit, crit, block, dodge or
     /// fumble, its damage already dealt (the game's attack outcome scripts, which StoneForge hooks itself). The attacker
-    /// and target are kept by id: the attack can be kept.</summary>
-    public static void OnAttack(ModContext context, Action<Attack> handler)
+    /// and target are kept by id: the attack can be kept. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnAttack(ModContext context, Action<Attack> handler)
     {
+        var hooks = new List<IDisposable>();
         foreach (var (script, result) in Outcomes)
-            context.OnScript(script, after: call =>
+            hooks.Add(context.OnScript(script, after: call =>
             {
                 if (call.Args.Length == 0 || call.Self.IsNone)
                     return;
@@ -52,11 +53,13 @@ public static partial class Combat
                 Instance player = Player.Instance;
                 handler(new Attack(attacker, target, outcome, call.Result.AsReal, attacker.Get("shoot_attack").AsBool,
                     !player.IsNone && attacker.Equals(player), !player.IsNone && target.Equals(player)));
-            });
+            }));
+        return Registration.Of(hooks);
     }
 
-    /// <summary>Runs as an attack strikes - a hit or a crit (<see cref="OnAttack"/>, the others left out).</summary>
-    public static void OnHit(ModContext context, Action<Attack> handler)
+    /// <summary>Runs as an attack strikes - a hit or a crit (<see cref="OnAttack"/>, the others left out). Dispose what it
+    /// returns to remove the handler.</summary>
+    public static IDisposable OnHit(ModContext context, Action<Attack> handler)
         => OnAttack(context, attack =>
         {
             if (attack.IsHit)

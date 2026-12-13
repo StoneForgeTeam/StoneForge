@@ -1,6 +1,6 @@
 namespace StoneForge;
 
-/// <summary>Items: mods' own weapons and armour (<see cref="Add(ModContext, ModItem)"/>), the ones in the game
+/// <summary>Items: mods' own weapons and armour (<see cref="Add{T}(ModContext, T)"/>), the ones in the game
 /// (<see cref="ModItem.InGame"/>), and giving the player items (<see cref="Give(string, ItemQuality, double?)"/>).</summary>
 public static class Items
 {
@@ -20,8 +20,8 @@ public static class Items
 
     /// <summary>Adds a mod's weapon or armour. It becomes an item like the game's own as soon as the game has
     /// loaded its item tables: it can be given, sold, worn, saved, and (<see cref="ModItem.InRandomLoot"/>)
-    /// found. Call it from <see cref="IStoneMod.Load"/>.</summary>
-    public static void Add(ModContext context, ModItem item)
+    /// found. Call it from <see cref="IStoneMod.Load"/>. Returns the item.</summary>
+    public static T Add<T>(ModContext context, T item) where T : ModItem
     {
         string gameKey = context.GameKey(item.Key);
         var existing = Added.FirstOrDefault(e => e.Item.GameKey == gameKey);
@@ -34,6 +34,7 @@ public static class Items
         ByName[item.GameKey] = item;
         // (Defined by the loader once the game runs and has its tables - see Install.)
         _pending = true;
+        return item;
     }
 
     /// <summary>Gives the player an item: a weapon or armour (the game's, by its name, or a mod's), or one of the
@@ -43,8 +44,12 @@ public static class Items
         => ItemData.Give(ModIdentity.ToGameKey(name), (int)quality, durabilityPercent);
 
     /// <summary>Adds a mod's consumable (food, a drink, a potion, a scroll - see <see cref="Consumable"/>). Call it from
-    /// <see cref="IStoneMod.Load"/>.</summary>
-    public static void Add(ModContext context, Consumable consumable) => Consumables.Add(context, consumable);
+    /// <see cref="IStoneMod.Load"/>. Returns the consumable.</summary>
+    public static Consumable Add(ModContext context, Consumable consumable)
+    {
+        Consumables.Add(context, consumable);
+        return consumable;
+    }
 
     /// <summary>Gives the player a mod's consumable (<paramref name="count"/> of it, stacked as the game stacks
     /// it). False if there's no player, or it didn't fit.</summary>
@@ -60,7 +65,7 @@ public static class Items
     public static bool Give(ModItem item, ItemQuality quality = ItemQuality.Rolled, double? durabilityPercent = null)
         => Give(item.GameKey, quality, durabilityPercent);
 
-    /// <summary>The mod item of type <typeparamref name="T"/> a mod added (<see cref="Add(ModContext, ModItem)"/>).
+    /// <summary>The mod item of type <typeparamref name="T"/> a mod added (<see cref="Add{T}(ModContext, T)"/>).
     /// Throws if none was.</summary>
     public static T Get<T>() where T : ModItem
         => ByName.Values.OfType<T>().FirstOrDefault(item => item.GetType() == typeof(T))

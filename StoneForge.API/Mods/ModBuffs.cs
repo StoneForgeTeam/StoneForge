@@ -8,7 +8,7 @@ public sealed class ModBuffs
     internal ModBuffs(ModContext context) => _context = context;
 
     /// <inheritdoc cref="StoneForge.Buffs.Add"/>
-    public void Add(ModBuff buff) => StoneForge.Buffs.Add(_context, buff);
+    public T Add<T>(T buff) where T : ModBuff => StoneForge.Buffs.Add(_context, buff);
     /// <inheritdoc cref="StoneForge.Buffs.Apply"/>
     public Effect? Apply(ModBuff buff, GameInstance target, int turns, GameInstance? source = null)
         => StoneForge.Buffs.Apply(buff, target, turns, source);

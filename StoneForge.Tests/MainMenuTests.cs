@@ -23,46 +23,75 @@ public class MainMenuTests : IDisposable
     }
 
     [Fact]
-    public void Localized_button_refresh_preserves_other_mods_and_menu_order()
+    public void A_buttons_text_is_changed_by_its_handle_in_place_and_others_alike_stay()
     {
-        MainMenu.AddButton(A, "Mods", Nothing);
+        var mods = MainMenu.AddButton(A, "Mods", Nothing);
         MainMenu.AddButton(B, "Mods", Nothing);
-        MainMenu.RefreshButtonText(A.Id, "Mods", "Modifications");
+        mods.Text = "Modifications";
         Assert.Equal(new[] { "Play", "Settings", "Credits", "Modifications", "Mods", "Exit" }, MainMenu.Describe());
-        MainMenu.RefreshButtonText(A.Id, "Modifications", "Modifications");
+        mods.Text = "Modifications";
         Assert.Equal(6, MainMenu.Describe().Count);
     }
 
     [Fact]
-    public void Before_and_after_a_game_button_by_name_or_Start()
+    public void A_translated_button_follows_its_translations_until_its_text_is_set()
     {
-        MainMenu.AddBefore(A, "Start", "Multiplayer", Nothing);
-        MainMenu.AddAfter(A, VanillaButton.Settings, "Mods", Nothing);
+        string text = "Mods";
+        var mods = MainMenu.AddButton(A, () => text, Nothing);
+        text = "Modifications";
+        MainMenu.RefreshLocalizedButtons(A.Id);
+        Assert.Equal("Modifications", mods.Text);
+        mods.Text = "Fixed";
+        text = "Other";
+        MainMenu.RefreshLocalizedButtons(A.Id);
+        Assert.Equal(new[] { "Play", "Settings", "Credits", "Fixed", "Exit" }, MainMenu.Describe());
+    }
+
+    [Fact]
+    public void Before_and_after_a_game_button()
+    {
+        MainMenu.AddBefore(A, VanillaButton.Play, "Multiplayer", Nothing);
+        MainMenu.AddAfter(A, VanillaButton.Settings, () => "Mods", Nothing);
         Assert.Equal(new[] { "Multiplayer", "Play", "Settings", "Mods", "Credits", "Exit" }, MainMenu.Describe());
     }
 
     [Fact]
-    public void Anchors_by_shown_text_and_by_another_mods_button()
+    public void Anchors_on_another_mods_button_by_its_handle_not_its_text()
     {
-        MainMenu.AddAfter(A, "jouer", "Multiplayer", Nothing);
-        MainMenu.AddAfter(B, "MULTIPLAYER", "Lobby", Nothing);
-        var french = new Dictionary<VanillaButton, string> { [VanillaButton.Play] = "Jouer" };
-        Assert.Equal(new[] { "Play", "Multiplayer", "Lobby", "Settings", "Credits", "Exit" }, MainMenu.Describe(french));
+        var multiplayer = MainMenu.AddAfter(A, VanillaButton.Play, "Multiplayer", Nothing);
+        MainMenu.AddAfter(B, multiplayer, "Lobby", Nothing);
+        MainMenu.AddBefore(B, multiplayer, VanillaButton.Credits);
+        // (The same text from another mod is another button.)
+        MainMenu.AddButton(B, "Multiplayer", Nothing);
+        Assert.Equal(new[] { "Play", "Credits", "Multiplayer", "Lobby", "Settings", "Multiplayer", "Exit" }, MainMenu.Describe());
     }
 
     [Fact]
-    public void An_anchor_added_later_is_waited_for()
+    public void An_anchor_taken_out_falls_back_above_Exit()
     {
-        MainMenu.AddAfter(A, "Lobby", "Chat", Nothing);
-        MainMenu.AddBefore(B, VanillaButton.Exit, "Lobby", Nothing);
+        var lobby = MainMenu.AddBefore(B, VanillaButton.Exit, "Lobby", Nothing);
+        MainMenu.AddAfter(A, lobby, "Chat", Nothing);
         Assert.Equal(new[] { "Play", "Settings", "Credits", "Lobby", "Chat", "Exit" }, MainMenu.Describe());
+        lobby.Dispose();
+        Assert.Equal(new[] { "Play", "Settings", "Credits", "Chat", "Exit" }, MainMenu.Describe());
     }
 
     [Fact]
     public void A_missing_anchor_falls_back_above_Exit()
     {
-        MainMenu.AddBefore(A, "Nowhere", "X", Nothing);
+        MainMenu.AddBefore(A, VanillaButton.Continue, "X", Nothing);
         Assert.Equal(new[] { "Play", "Settings", "Credits", "X", "Exit" }, MainMenu.Describe());
+    }
+
+    [Fact]
+    public void A_handle_from_the_Esc_menu_isnt_an_anchor_here()
+    {
+        try
+        {
+            var players = EscMenu.AddButton(A, "Players", Nothing);
+            Assert.Throws<ArgumentException>(() => MainMenu.AddAfter(A, players, "X", Nothing));
+        }
+        finally { EscMenu.ResetForTests(); }
     }
 
     [Fact]
@@ -75,12 +104,13 @@ public class MainMenuTests : IDisposable
     }
 
     [Fact]
-    public void A_removal_waits_for_another_mods_button_added_later()
+    public void A_mods_button_is_taken_out_by_its_handle_only()
     {
-        MainMenu.RemoveButton(A, "lobby");
+        var mine = MainMenu.AddButton(A, "Lobby", Nothing);
         MainMenu.AddButton(B, "Lobby", Nothing);
-        MainMenu.RemoveButton(A, "Nowhere");
-        Assert.Equal(new[] { "Play", "Settings", "Credits", "Exit" }, MainMenu.Describe());
+        mine.Dispose();
+        mine.Dispose();
+        Assert.Equal(new[] { "Play", "Settings", "Credits", "Lobby", "Exit" }, MainMenu.Describe());
     }
 
     [Fact]
@@ -92,7 +122,7 @@ public class MainMenuTests : IDisposable
         MainMenu.AddButton(A, VanillaButton.Play);
         MainMenu.AddButton(A, "Multiplayer", Nothing);
         MainMenu.AddButton(A, VanillaButton.Exit);
-        MainMenu.AddBefore(A, "Exit", VanillaButton.Settings);
+        MainMenu.AddBefore(A, VanillaButton.Exit, VanillaButton.Settings);
         MainMenu.AddAfter(A, VanillaButton.Play, VanillaButton.Credits);
         Assert.Equal(new[] { "Play", "Credits", "Multiplayer", "Settings", "Exit" }, MainMenu.Describe());
     }
@@ -143,15 +173,14 @@ public class MainMenuTests : IDisposable
     }
 
     [Theory]
-    [InlineData("New Game", VanillaButton.NewGame)]
-    [InlineData("loadgame", VanillaButton.LoadGame)]
-    [InlineData("Continue", VanillaButton.Continue)]
-    [InlineData("Start", VanillaButton.Play)]
-    public void Game_buttons_are_named_with_or_without_spaces(string name, VanillaButton which)
+    [InlineData(VanillaButton.NewGame)]
+    [InlineData(VanillaButton.LoadGame)]
+    [InlineData(VanillaButton.Continue)]
+    public void The_play_screens_buttons_are_anchors_too(VanillaButton which)
     {
         MainMenu.ClearButtons(A);
         MainMenu.AddButton(A, which);
-        MainMenu.AddBefore(A, name, "Mine", Nothing);
+        MainMenu.AddBefore(A, which, "Mine", Nothing);
         Assert.Equal(new[] { "Mine", which.ToString() }, MainMenu.Describe());
     }
 

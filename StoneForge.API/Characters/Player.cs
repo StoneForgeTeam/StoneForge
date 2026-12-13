@@ -27,16 +27,17 @@ public static class Player
     /// <summary>Runs as the player is about to die (their health gone, nothing that saves them left: o_player's user
     /// event 6), before the game's death - its corpse, the death screen, the end of a permadeath character. Return true
     /// to stop it: the player stays as they are, and bringing them back - their health, a place to come back to - is the
-    /// mod's. Any handler returning true stops it.</summary>
-    public static void OnDying(ModContext context, Func<bool> handler)
+    /// mod's. Any handler returning true stops it. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnDying(ModContext context, Func<bool> handler)
         => context.OnCode("gml_Object_o_player_Other_16", before: (_, _) => handler());
 
     /// <summary>Runs as the player levels up (in its Step, as its XP passes the next level - more than one level at once
-    /// counts once): the level it's at now. Not a level a save loads with.</summary>
-    public static void OnLevelUp(ModContext context, Action<int> handler)
+    /// counts once): the level it's at now. Not a level a save loads with. Dispose what it returns to remove the
+    /// handler.</summary>
+    public static IDisposable OnLevelUp(ModContext context, Action<int> handler)
     {
         int before = -1;
-        context.OnCode("gml_Object_o_player_Step_0",
+        return context.OnCode("gml_Object_o_player_Step_0",
             before: (_, _) =>
             {
                 before = Level;

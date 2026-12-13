@@ -25,24 +25,26 @@ public static class Rooms
 
     /// <summary>Runs once the game has gone into a room of the game being played - on the frame after it started, its
     /// instances all set up (the game's controller's room start: also each floor of a dungeon, which is the same room
-    /// started again): the room.</summary>
-    public static void OnEntered(ModContext context, Action<int> handler)
+    /// started again): the room. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnEntered(ModContext context, Action<int> handler)
     {
         int entered = -1;
-        context.OnCode(ControllerRoomStart, after: (_, _) => entered = Gm.Room);
-        context.Frame += () =>
+        var start = context.OnCode(ControllerRoomStart, after: (_, _) => entered = Gm.Room);
+        var frame = Registration.Frame(context, () =>
         {
             if (entered < 0)
                 return;
             int room = entered;
             entered = -1;
             handler(room);
-        };
+        });
+        return Registration.Of(start, frame);
     }
 
     /// <summary>Runs as the game leaves a room of the game being played (the controller's room end: also each floor of a
-    /// dungeon) - its instances still there, the place already saved if it's saved: the room.</summary>
-    public static void OnLeaving(ModContext context, Action<int> handler)
+    /// dungeon) - its instances still there, the place already saved if it's saved: the room. Dispose what it returns
+    /// to remove the handler.</summary>
+    public static IDisposable OnLeaving(ModContext context, Action<int> handler)
         => context.OnCode(ControllerRoomEnd, before: (_, _) =>
         {
             handler(Gm.Room);

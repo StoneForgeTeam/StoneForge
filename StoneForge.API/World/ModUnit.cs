@@ -7,7 +7,7 @@ namespace StoneForge;
 /// "Generic NPC"...) - its stats, resistances, faction, skills, loot and look - under its own name; its constructor
 /// changes what it likes (<see cref="SetStat(string, double)"/>, <see cref="Sprite"/>, <see cref="AddSkill"/>...), and
 /// its <c>On...</c> methods react to what happens to each one in game. Add it with
-/// <see cref="UnitTypes.Add(ModContext, ModUnit)"/>, make one with <see cref="UnitTypes.Spawn"/>.
+/// <see cref="UnitTypes.Add{T}(ModContext, T)"/>, make one with <see cref="UnitTypes.Spawn"/>.
 /// <para>Each one is the game's own object for its record (a wolf's o_wolf), with the mod's record in place of the
 /// game's: what the game does with that object - its AI, its sounds, its attacks - it does with this. Saved and loaded
 /// with the place it's in, it stays this kind; with its mod gone, it loads as the game's.</para></summary>
@@ -54,7 +54,7 @@ public abstract class ModUnit
     public string? CorpseSprite { get; protected set; }
 
     /// <summary>The mod that added it (for <see cref="ModContext.Log"/>, its files...); set by
-    /// <see cref="UnitTypes.Add(ModContext, ModUnit)"/>.</summary>
+    /// <see cref="UnitTypes.Add{T}(ModContext, T)"/>.</summary>
     protected internal ModContext Context { get; private set; } = null!;
 
     /// <summary>Sets one of its record's columns (the game's mob table: "HP", "XP", "STR", "Hit_Chance", "EVS",

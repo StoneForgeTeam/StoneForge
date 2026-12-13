@@ -92,7 +92,9 @@ internal static unsafe class Hooks
     // Code names by the engine's pointer to them (stable for the game's lifetime): no string per call.
     private static readonly Dictionary<IntPtr, string> Names = new();
 
-    internal static void Add(string mod, string codeName, Func<Instance, Instance, bool>? before, Action<Instance, Instance>? after,
+    // A hook on a code entry; disposing the handle removes just that one (the entry stays hooked natively, as RemoveMod
+    // leaves it).
+    internal static IDisposable Add(string mod, string codeName, Func<Instance, Instance, bool>? before, Action<Instance, Instance>? after,
         int order = HookOrder.Normal)
     {
         if (!Code.TryGetValue(codeName, out var list))
@@ -104,6 +106,14 @@ internal static unsafe class Hooks
             finally { NativeMemory.Free(p); }
         }
         list.Insert(Place(list.Select(h => h.Order), order), (mod, before, after, order));
+        return new Registration(() =>
+        {
+            if (!Code.TryGetValue(codeName, out var current))
+                return;
+            int at = current.FindIndex(h => h.Mod == mod && ReferenceEquals(h.Before, before) && ReferenceEquals(h.After, after) && h.Order == order);
+            if (at >= 0)
+                current.RemoveAt(at);
+        });
     }
 
     // Where a hook of this order goes among a name's: after every one of its order or earlier - by order, then in the
@@ -207,7 +217,9 @@ internal static unsafe class Hooks
     // (StoneForge's own scripts - scr_stonemod_* - call into C# themselves: only mods' hooks are checked.)
     internal const string LoaderId = "StoneForge";
 
-    internal static void AddScript(string mod, string scriptName, Func<ScriptCall, bool>? before, Action<ScriptCall>? after = null,
+    // A hook on a script; disposing the handle removes just that one (the script's flag cleared if nothing hooks it
+    // any more, as RemoveMod does).
+    internal static IDisposable AddScript(string mod, string scriptName, Func<ScriptCall, bool>? before, Action<ScriptCall>? after = null,
         int order = HookOrder.Normal)
     {
         if (before == null && after == null)
@@ -236,6 +248,25 @@ internal static unsafe class Hooks
                 Game.Global["__smh_" + scriptName] = true;
         }
         list.Insert(Place(list.Select(h => h.Order), order), (mod, before, after, order));
+        return new Registration(() =>
+        {
+            if (!Scripts.TryGetValue(scriptName, out var current))
+                return;
+            int at = current.FindIndex(h => h.Mod == mod && ReferenceEquals(h.Before, before) && ReferenceEquals(h.After, after) && h.Order == order);
+            if (at < 0)
+                return;
+            current.RemoveAt(at);
+            if (current.Count == 0)
+                Unhook(scriptName);
+        });
+    }
+
+    // A script nothing hooks any more: its flag cleared, so the game stops calling into us for it.
+    private static void Unhook(string scriptName)
+    {
+        Scripts.Remove(scriptName);
+        if (Game.Running)
+            Game.Global["__smh_" + scriptName] = false;
     }
 
     /// <summary>Calls a script's own code, skipping its hooks for this call only (not for the calls it makes, a
@@ -270,11 +301,7 @@ internal static unsafe class Hooks
         {
             list.RemoveAll(h => h.Mod == mod);
             if (list.Count == 0)
-            {
-                Scripts.Remove(name);
-                if (Game.Running)
-                    Game.Global["__smh_" + name] = false;
-            }
+                Unhook(name);
         }
     }
 
@@ -564,11 +591,29 @@ internal static unsafe class Hooks
             var (name, tickable) = Tickables[i];
             Invoke(name, "Tick", () => { tickable.Tick(delta); return false; }, tickable);
         }
-        for (int i = 0; i < FrameHandlers.Count; i++)
+        try
         {
-            var (mod, handler) = FrameHandlers[i];
-            Invoke(mod, "Frame", () => { handler(); return false; }, handler);
+            for (_frameAt = 0; _frameAt < FrameHandlers.Count; _frameAt++)
+            {
+                var (mod, handler) = FrameHandlers[_frameAt];
+                Invoke(mod, "Frame", () => { handler(); return false; }, handler);
+            }
         }
+        finally { _frameAt = -1; }
+    }
+
+    // The frame handler running now (-1: none), so one removed mid-frame doesn't make the next one miss its turn.
+    private static int _frameAt = -1;
+
+    // One frame handler removed (a registration disposed): that very one, by reference.
+    internal static void RemoveFrameHandler(string mod, Action handler)
+    {
+        int at = FrameHandlers.FindIndex(h => h.Mod == mod && ReferenceEquals(h.Handler, handler));
+        if (at < 0)
+            return;
+        FrameHandlers.RemoveAt(at);
+        if (_frameAt >= 0 && at <= _frameAt)
+            _frameAt--;
     }
 
     private static int CodeBeforeCore(byte* codeName, IntPtr self, IntPtr other)

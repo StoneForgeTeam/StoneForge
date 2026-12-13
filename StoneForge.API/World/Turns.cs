@@ -14,8 +14,8 @@ public static class Turns
 
     /// <summary>Runs as each world turn has passed (scr_global_turn: the player's action done, or waiting, or
     /// <see cref="PassWorld"/>) - time moved on, the effects and regeneration done. (StoneForge makes scr_global_turn
-    /// hookable itself: no <c>[assembly: HookScript]</c> needed.)</summary>
-    public static void OnTurn(ModContext context, Action handler)
+    /// hookable itself: no <c>[assembly: HookScript]</c> needed.) Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnTurn(ModContext context, Action handler)
         => context.OnScript("scr_global_turn", after: _ => handler());
 
     /// <summary>The units take their turns (o_player's alarm 4: every unit in its list of units to run, in turn).</summary>

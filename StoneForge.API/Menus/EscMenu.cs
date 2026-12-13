@@ -22,38 +22,37 @@ public enum EscButton
 }
 
 /// <summary>The Esc menu's buttons (the game's in-game menu), as <see cref="MainMenu"/> is the main menu's: mods add their
-/// own (<see cref="AddButton(ModContext, string, Action)"/>, above the exit), before or after any button, add the game's by
-/// <see cref="EscButton"/>, take buttons out (<see cref="RemoveButton(ModContext, EscButton)"/>), empty it
-/// (<see cref="ClearButtons"/>), put it back as it was when the game started (<see cref="RestoreButtons"/>), and undo just
-/// their own changes since (<see cref="UndoChanges"/>). A client that mustn't save, for one:
+/// own (<see cref="AddButton(ModContext, string, Action)"/>, above the exit), before or after one of the game's buttons or
+/// one of their own - each comes back as a <see cref="MenuButton"/>, to anchor others on, change its text, or take it out
+/// (dispose it) - add the game's by <see cref="EscButton"/>, take the game's out
+/// (<see cref="RemoveButton(ModContext, EscButton)"/>), empty it (<see cref="ClearButtons"/>), put it back as it was when
+/// the game started (<see cref="RestoreButtons"/>), and undo just their own changes since (<see cref="UndoChanges"/>). A
+/// client that mustn't save, for one:
 /// <code>
 /// EscMenu.RemoveButton(context, EscButton.SaveAndExit);
 /// EscMenu.AddButton(context, EscButton.Exit);
 /// </code>
-/// A button is named by its <see cref="EscButton"/> name ("SaveAndExit", "Save and Exit"), by the text shown on it, or by
-/// the text of a button a mod added; case doesn't matter. The menu starts each time as the game makes it - what it shows
-/// depends on where you are (Load Game with saves outside permadeath; Exit in place of Save and Exit where it can't
-/// save) - and every loaded mod's calls are applied to that, in the order they were made. A change shows at once, the
-/// menu open or not. A mod switched off takes what it did with it.</summary>
+/// The menu starts each time as the game makes it - what it shows depends on where you are (Load Game with saves outside
+/// permadeath; Exit in place of Save and Exit where it can't save) - and every loaded mod's calls are applied to that, in
+/// the order they were made. A change shows at once, the menu open or not. A mod switched off takes what it did with
+/// it.</summary>
 public static class EscMenu
 {
     private abstract record Op(string Mod)
     {
         public bool FromLoad { get; init; } = _loading > 0;
     }
-    private sealed record AddOp(string Mod, Button Button, string? Anchor, bool After, bool Waits) : Op(Mod);
-    private sealed record VanillaOp(string Mod, EscButton Which, string? Anchor, bool After, bool Waits) : Op(Mod);
-    private sealed record RemoveOp(string Mod, string Name) : Op(Mod);
+    // Where a button goes: by one of the game's buttons, or a mod's (null: above the exit).
+    private readonly record struct Anchor(EscButton? Game, MenuButton? Button);
+    private sealed record AddOp(string Mod, MenuButton Button, Anchor? Anchor, bool After, bool Waits) : Op(Mod);
+    private sealed record VanillaOp(string Mod, EscButton Which, Anchor? Anchor, bool After, bool Waits) : Op(Mod);
+    private sealed record RemoveOp(string Mod, EscButton Which) : Op(Mod);
     private sealed record ClearOp(string Mod) : Op(Mod);
 
-    internal sealed record Button(int Id, string Mod, string Text, Action OnClick)
-    {
-        internal Func<string>? TextProvider { get; init; }
-    }
-    internal readonly record struct Entry(EscButton? Vanilla, Button? Mod);
+    internal readonly record struct Entry(EscButton? Vanilla, MenuButton? Mod);
 
     private static readonly List<Op> Ops = new();
-    private static readonly Dictionary<int, Button> ById = new();
+    private static readonly Dictionary<int, MenuButton> ById = new();
     private static int _nextId;
     private static int _loading;
 
@@ -61,76 +60,69 @@ public static class EscMenu
     internal static void EndLoad() => _loading = Math.Max(0, _loading - 1);
 
     /// <summary>Adds a button above the exit (Save and Exit, or Exit), or last if there's none; <paramref name="onClick"/>
-    /// runs when it's clicked.</summary>
-    public static void AddButton(ModContext context, string text, Action onClick) => Add(context, text, onClick, null, after: false, waits: false);
+    /// runs when it's clicked. The button.</summary>
+    public static MenuButton AddButton(ModContext context, string text, Action onClick) => Add(context, text, null, onClick, null, after: false, waits: false);
 
-    /// <summary>Adds a button whose text refreshes with the mod's translations.</summary>
-    public static void AddButton(ModContext context, Func<string> text, Action onClick)
-    {
-        ArgumentNullException.ThrowIfNull(text);
-        _ = context.Localization;
-        Add(context, text(), onClick, null, false, false);
-        var op = (AddOp)Ops[^1];
-        var button = op.Button with { TextProvider = text };
-        Ops[^1] = op with { Button = button };
-        ById[button.Id] = button;
-    }
+    /// <summary>Adds a button above the exit whose text refreshes with the mod's translations. The button.</summary>
+    public static MenuButton AddButton(ModContext context, Func<string> text, Action onClick) => Add(context, null, text, onClick, null, after: false, waits: false);
+
+    // A mod's text refreshed (its translations changed): its translated buttons' texts asked again.
     internal static void RefreshLocalizedButtons(string owner)
     {
-        bool changed = false;
-        for (int i = 0; i < Ops.Count; i++)
-            if (Ops[i] is AddOp op && op.Mod == owner && op.Button.TextProvider is { } provider)
-            {
-                string text = provider();
-                if (text == op.Button.Text) continue;
-                var button = op.Button with { Text = text };
-                Ops[i] = op with { Button = button };
-                ById[button.Id] = button;
-                changed = true;
-            }
-        if (changed) Changed();
+        foreach (var op in Ops.ToArray())
+            if (op is AddOp add && add.Mod == owner && add.Button.TextProvider is { } provider)
+                add.Button.SetText(provider());
     }
 
-    /// <summary>Adds a button just above <paramref name="anchor"/> (a game button's name, or a button's text).</summary>
-    public static void AddBefore(ModContext context, string anchor, string text, Action onClick) => Add(context, text, onClick, anchor, after: false);
+    /// <summary>Adds a button just above one of the game's buttons. The button.</summary>
+    public static MenuButton AddBefore(ModContext context, EscButton anchor, string text, Action onClick) => Add(context, text, null, onClick, new Anchor(anchor, null), after: false);
 
-    /// <inheritdoc cref="AddBefore(ModContext, string, string, Action)"/>
-    public static void AddBefore(ModContext context, EscButton anchor, string text, Action onClick) => Add(context, text, onClick, anchor.ToString(), after: false);
+    /// <summary>Adds a translated button just above one of the game's buttons. The button.</summary>
+    public static MenuButton AddBefore(ModContext context, EscButton anchor, Func<string> text, Action onClick) => Add(context, null, text, onClick, new Anchor(anchor, null), after: false);
 
-    /// <summary>Adds a button just below <paramref name="anchor"/> (a game button's name, or a button's text).</summary>
-    public static void AddAfter(ModContext context, string anchor, string text, Action onClick) => Add(context, text, onClick, anchor, after: true);
+    /// <summary>Adds a button just above a mod's button (one this menu gave). The button.</summary>
+    public static MenuButton AddBefore(ModContext context, MenuButton anchor, string text, Action onClick) => Add(context, text, null, onClick, Of(anchor), after: false);
 
-    /// <inheritdoc cref="AddAfter(ModContext, string, string, Action)"/>
-    public static void AddAfter(ModContext context, EscButton anchor, string text, Action onClick) => Add(context, text, onClick, anchor.ToString(), after: true);
+    /// <summary>Adds a translated button just above a mod's button (one this menu gave). The button.</summary>
+    public static MenuButton AddBefore(ModContext context, MenuButton anchor, Func<string> text, Action onClick) => Add(context, null, text, onClick, Of(anchor), after: false);
+
+    /// <summary>Adds a button just below one of the game's buttons. The button.</summary>
+    public static MenuButton AddAfter(ModContext context, EscButton anchor, string text, Action onClick) => Add(context, text, null, onClick, new Anchor(anchor, null), after: true);
+
+    /// <summary>Adds a translated button just below one of the game's buttons. The button.</summary>
+    public static MenuButton AddAfter(ModContext context, EscButton anchor, Func<string> text, Action onClick) => Add(context, null, text, onClick, new Anchor(anchor, null), after: true);
+
+    /// <summary>Adds a button just below a mod's button (one this menu gave). The button.</summary>
+    public static MenuButton AddAfter(ModContext context, MenuButton anchor, string text, Action onClick) => Add(context, text, null, onClick, Of(anchor), after: true);
+
+    /// <summary>Adds a translated button just below a mod's button (one this menu gave). The button.</summary>
+    public static MenuButton AddAfter(ModContext context, MenuButton anchor, Func<string> text, Action onClick) => Add(context, null, text, onClick, Of(anchor), after: true);
 
     /// <summary>Adds one of the game's buttons above the exit (or last) - one that's already in the menu is moved. It
     /// shows wherever the game is (Exit where it could save too).</summary>
     public static void AddButton(ModContext context, EscButton button) => Vanilla(context, button, null, after: false, waits: false);
 
-    /// <summary>Adds one of the game's buttons just above <paramref name="anchor"/>.</summary>
-    public static void AddBefore(ModContext context, string anchor, EscButton button) => Vanilla(context, button, anchor, after: false);
+    /// <summary>Adds one of the game's buttons just above another of them.</summary>
+    public static void AddBefore(ModContext context, EscButton anchor, EscButton button) => Vanilla(context, button, new Anchor(anchor, null), after: false);
 
-    /// <inheritdoc cref="AddBefore(ModContext, string, EscButton)"/>
-    public static void AddBefore(ModContext context, EscButton anchor, EscButton button) => Vanilla(context, button, anchor.ToString(), after: false);
+    /// <summary>Adds one of the game's buttons just above a mod's button.</summary>
+    public static void AddBefore(ModContext context, MenuButton anchor, EscButton button) => Vanilla(context, button, Of(anchor), after: false);
 
-    /// <summary>Adds one of the game's buttons just below <paramref name="anchor"/>.</summary>
-    public static void AddAfter(ModContext context, string anchor, EscButton button) => Vanilla(context, button, anchor, after: true);
+    /// <summary>Adds one of the game's buttons just below another of them.</summary>
+    public static void AddAfter(ModContext context, EscButton anchor, EscButton button) => Vanilla(context, button, new Anchor(anchor, null), after: true);
 
-    /// <inheritdoc cref="AddAfter(ModContext, string, EscButton)"/>
-    public static void AddAfter(ModContext context, EscButton anchor, EscButton button) => Vanilla(context, button, anchor.ToString(), after: true);
+    /// <summary>Adds one of the game's buttons just below a mod's button.</summary>
+    public static void AddAfter(ModContext context, MenuButton anchor, EscButton button) => Vanilla(context, button, Of(anchor), after: true);
 
     /// <summary>Takes one of the game's buttons out of the menu (<see cref="AddButton(ModContext, EscButton)"/> puts it
-    /// back).</summary>
+    /// back). A mod's button is taken out by disposing it.</summary>
     public static void RemoveButton(ModContext context, EscButton button)
     {
         if (!Enum.IsDefined(button))
             throw new ArgumentOutOfRangeException(nameof(button), "Not one of the game's Esc menu buttons");
-        Remove(context, button.ToString());
+        Ops.Add(new RemoveOp(context.Id, button));
+        Changed();
     }
-
-    /// <summary>Takes a button out by its name: a game button's, the text shown on it, or another mod's button's text. One
-    /// that isn't there yet (another mod's, added later) goes when it comes.</summary>
-    public static void RemoveButton(ModContext context, string name) => Remove(context, name);
 
     /// <summary>Empties the menu: the game's buttons and every mod's added so far. Add back what's wanted.</summary>
     public static void ClearButtons(ModContext context)
@@ -166,27 +158,48 @@ public static class EscMenu
         Ops.RemoveAt(index);
     }
 
-    private static void Add(ModContext context, string text, Action onClick, string? anchor, bool after, bool waits = true)
+    // A mod's button as an anchor: one of this menu's.
+    private static Anchor Of(MenuButton anchor)
+    {
+        ArgumentNullException.ThrowIfNull(anchor);
+        if (anchor.Menu != typeof(EscMenu))
+            throw new ArgumentException("Not one of the Esc menu's buttons", nameof(anchor));
+        return new Anchor(null, anchor);
+    }
+
+    private static MenuButton Add(ModContext context, string? text, Func<string>? provider, Action onClick, Anchor? anchor, bool after,
+        bool waits = true)
     {
         ArgumentNullException.ThrowIfNull(onClick);
-        var button = new Button(++_nextId, context.Id, text, onClick);
+        if (provider != null)
+        {
+            _ = context.Localization;
+            text = provider();
+        }
+        else
+            ArgumentNullException.ThrowIfNull(text);
+        var button = new MenuButton(typeof(EscMenu), ++_nextId, context.Id, text!, onClick, provider, Remove, Changed);
         ById[button.Id] = button;
         Ops.Add(new AddOp(context.Id, button, anchor, after, waits));
         Changed();
+        return button;
     }
 
-    private static void Vanilla(ModContext context, EscButton button, string? anchor, bool after, bool waits = true)
+    // A mod's button disposed: taken out (nothing, if it's gone already).
+    private static void Remove(MenuButton button)
+    {
+        int at = Ops.FindIndex(op => op is AddOp add && ReferenceEquals(add.Button, button));
+        if (at < 0)
+            return;
+        Forget(at);
+        Changed();
+    }
+
+    private static void Vanilla(ModContext context, EscButton button, Anchor? anchor, bool after, bool waits = true)
     {
         if (!Enum.IsDefined(button))
             throw new ArgumentOutOfRangeException(nameof(button), "Not one of the game's Esc menu buttons");
         Ops.Add(new VanillaOp(context.Id, button, anchor, after, waits));
-        Changed();
-    }
-
-    private static void Remove(ModContext context, string name)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        Ops.Add(new RemoveOp(context.Id, name));
         Changed();
     }
 
@@ -200,13 +213,6 @@ public static class EscMenu
         Changed();
     }
 
-    // A game button by name: its EscButton name, spaces or "and"/"&" written out or not ("Save & Exit", "load game").
-    private static EscButton? ParseVanilla(string name)
-    {
-        string key = name.Replace(" ", "").Replace("&", "And").Trim();
-        return Enum.TryParse(key, ignoreCase: true, out EscButton which) && Enum.IsDefined(which) ? which : null;
-    }
-
     // The game's text for each of its buttons: their row in its button_hover table.
     private static readonly Dictionary<EscButton, int> TextRows = new()
     {
@@ -215,29 +221,25 @@ public static class EscMenu
     };
 
     // The menu from every loaded mod's calls in order, applied to the game's as it made it (shown: its buttons, top to
-    // bottom); texts: the game's buttons' as shown, to name them by. A call whose anchor (or a button to take out) isn't
-    // there yet is tried again after the rest; then an add goes above the exit (or last), and a removal does nothing.
-    internal static List<Entry> Layout(IReadOnlyList<EscButton> shown, IReadOnlyDictionary<EscButton, string> texts)
+    // bottom). A call whose anchor (or a button to take out) isn't there yet is tried again after the rest; then an add
+    // goes above the exit (or last), and a removal does nothing.
+    internal static List<Entry> Layout(IReadOnlyList<EscButton> shown)
     {
         var list = shown.Select(b => new Entry(b, null)).ToList();
-        int Find(string anchor)
-        {
-            if (ParseVanilla(anchor) is { } vanilla)
-                return list.FindIndex(e => e.Vanilla == vanilla);
-            return list.FindIndex(e => string.Equals(e.Mod?.Text ?? (e.Vanilla is { } v ? texts.GetValueOrDefault(v) : null),
-                anchor.Trim(), StringComparison.OrdinalIgnoreCase));
-        }
+        int Find(Anchor anchor) => anchor.Game is { } game
+            ? list.FindIndex(e => e.Vanilla == game)
+            : list.FindIndex(e => e.Mod != null && ReferenceEquals(e.Mod, anchor.Button));
         // (Above the exit: Save and Exit, or Exit - the last of them; else last.)
         int AboveExit()
         {
             int exit = list.FindLastIndex(e => e.Vanilla is EscButton.SaveAndExit or EscButton.Exit);
             return exit >= 0 ? exit : list.Count;
         }
-        int Place(string? anchor, bool after, bool strict)
+        int Place(Anchor? anchor, bool after, bool strict)
         {
-            if (anchor == null)
+            if (anchor is not { } named)
                 return AboveExit();
-            int at = Find(anchor);
+            int at = Find(named);
             if (at >= 0)
                 return after ? at + 1 : at;
             return strict ? -1 : AboveExit();
@@ -274,7 +276,7 @@ public static class EscMenu
                 }
                 case RemoveOp remove:
                 {
-                    int at = Find(remove.Name);
+                    int at = Find(new Anchor(remove.Which, null));
                     if (at < 0)
                         return !strict;
                     list.RemoveAt(at);
@@ -351,7 +353,7 @@ public static class EscMenu
         else
             _shown = shown;
         var texts = TextRows.ToDictionary(t => t.Key, t => GameText(t.Value));
-        var list = Layout(shown, texts);
+        var list = Layout(shown);
         foreach (var button in buttons)
             Game.CallBuiltin("instance_destroy", button);
         // (The game's spacing and centring: o_close_panel's Create.)
@@ -424,8 +426,8 @@ public static class EscMenu
     }
 
     // (Tests: what the mods' calls make of the menu the game made.)
-    internal static IReadOnlyList<string> Describe(IReadOnlyList<EscButton>? shown = null, IReadOnlyDictionary<EscButton, string>? texts = null)
-        => Layout(shown ?? Default, texts ?? new Dictionary<EscButton, string>()).Select(e => e.Vanilla?.ToString() ?? e.Mod!.Text).ToList();
+    internal static IReadOnlyList<string> Describe(IReadOnlyList<EscButton>? shown = null)
+        => Layout(shown ?? Default).Select(e => e.Vanilla?.ToString() ?? e.Mod!.Text).ToList();
 
     // The menu as the game makes it outside permadeath with saves, where it can save.
     internal static readonly IReadOnlyList<EscButton> Default = new[]

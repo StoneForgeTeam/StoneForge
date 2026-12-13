@@ -13,7 +13,9 @@ public sealed class DialogueDefinition
     public List<DialogueNode> Nodes { get; } = new();
     /// <summary>Maximum room-grid distance to the speaker; null allows speaking from any distance.</summary>
     public int? MaximumDistance { get; init; } = 2;
-    public Action<DialogueConversation, DialogueCloseReason>? OnClosed { get; init; }
+    /// <summary>Runs as a conversation of it closes (not as its mod unloads): the conversation - why it closed is its
+    /// <see cref="DialogueConversation.CloseReason"/>.</summary>
+    public Action<DialogueConversation>? OnClosed { get; init; }
 
     internal Dictionary<string, DialogueNodeData> Snapshot()
     {

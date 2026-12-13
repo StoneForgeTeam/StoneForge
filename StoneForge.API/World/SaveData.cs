@@ -20,8 +20,8 @@ public static class SaveData
 
     /// <summary>Runs as a save has been read (scr_slotLoad): its data is the save data now (<see cref="Map"/>), before
     /// the game sets itself up from it - the save. Not when it couldn't be read. (StoneForge makes scr_slotLoad hookable
-    /// itself.)</summary>
-    public static void OnLoaded(ModContext context, Action<SaveFile> handler)
+    /// itself.) Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnLoaded(ModContext context, Action<SaveFile> handler)
         => context.OnScript("scr_slotLoad", after: call =>
         {
             if (Available && call.Args.Length > 1 && call.Args[0].Kind == GmKind.String && call.Args[1].Kind == GmKind.String)
@@ -29,8 +29,9 @@ public static class SaveData
         });
 
     /// <summary>Runs as a save is about to be written (scr_slotSaveUpdate: saving, an autosave, an exit save) - what's in
-    /// the save data then is what goes to disk: the save. (StoneForge makes scr_slotSaveUpdate hookable itself.)</summary>
-    public static void OnSaving(ModContext context, Action<SaveFile> handler)
+    /// the save data then is what goes to disk: the save. (StoneForge makes scr_slotSaveUpdate hookable itself.) Dispose
+    /// what it returns to remove the handler.</summary>
+    public static IDisposable OnSaving(ModContext context, Action<SaveFile> handler)
         => context.OnScript("scr_slotSaveUpdate", before: call =>
         {
             if (Available && call.Args.Length > 1 && call.Args[0].Kind == GmKind.String && call.Args[1].Kind == GmKind.String)

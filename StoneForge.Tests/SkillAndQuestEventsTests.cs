@@ -63,7 +63,7 @@ public class SkillAndQuestEventsTests : FakeGame
     {
         var told = new List<string>();
         Quests.OnStarted(_context, q => told.Add("started " + q));
-        Quests.OnProgress(_context, (q, task, value) => told.Add($"progress {q} {task} {value.AsReal}"));
+        Quests.OnProgress(_context, e => told.Add($"progress {e.Quest} {e.Key} {e.Value.AsReal}"));
         Quests.OnCompleted(_context, q => told.Add("completed " + q));
         Quests.OnFailed(_context, q => told.Add("failed " + q));
 

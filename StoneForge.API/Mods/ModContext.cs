@@ -206,8 +206,9 @@ public sealed class ModContext
     /// <paramref name="before"/> runs first; returning true skips the game's own code (and later mods'
     /// before-handlers still run). <paramref name="after"/> runs once it's done. Every mod's run by
     /// <paramref name="order"/> (<see cref="HookOrder"/>), then in load order; two mods' before-handlers both skipping
-    /// the same call is a conflict, logged and shown in the Mods window.</summary>
-    public void OnCode(string codeName, Func<Instance, Instance, bool>? before = null, Action<Instance, Instance>? after = null,
+    /// the same call is a conflict, logged and shown in the Mods window. Dispose what it returns to remove the hook
+    /// (unloading the mod removes it too).</summary>
+    public IDisposable OnCode(string codeName, Func<Instance, Instance, bool>? before = null, Action<Instance, Instance>? after = null,
         int order = HookOrder.Normal)
         => Hooks.Add(Id, codeName, before, after, order);
 
@@ -220,8 +221,9 @@ public sealed class ModContext
     /// (set it to change what the caller gets).</para>
     /// <para>Every mod's hooks run by <paramref name="order"/> (<see cref="HookOrder"/>), then in load order. When two mods'
     /// before hooks both replace a call, the later one's Result is used - a conflict, logged and shown in the Mods window
-    /// on both: hook <see cref="HookOrder.Last"/> to be the one that wins.</para></summary>
-    public void OnScript(string scriptName, Func<ScriptCall, bool>? before = null, Action<ScriptCall>? after = null,
+    /// on both: hook <see cref="HookOrder.Last"/> to be the one that wins.</para>
+    /// <para>Dispose what it returns to remove the hook (unloading the mod removes it too).</para></summary>
+    public IDisposable OnScript(string scriptName, Func<ScriptCall, bool>? before = null, Action<ScriptCall>? after = null,
         int order = HookOrder.Normal)
         => Hooks.AddScript(Id, scriptName, before, after, order);
 

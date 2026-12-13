@@ -168,6 +168,6 @@ public sealed class DialogueConversation
         if (Dialogues.Active == this) Dialogues.Active = null;
         _native?.Close();
         if (reason != DialogueCloseReason.ModUnloaded && Dialogue.Definition.OnClosed is { } closed)
-            Hooks.Invoke(Dialogue.Context.Id, "dialogue " + Id + " closed", () => { closed(this, reason); return true; }, closed);
+            Hooks.Invoke(Dialogue.Context.Id, "dialogue " + Id + " closed", () => { closed(this); return true; }, closed);
     }
 }

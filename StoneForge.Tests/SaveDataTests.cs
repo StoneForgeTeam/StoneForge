@@ -157,7 +157,7 @@ public class SaveDataTests : FakeGame
         var context = new ModContext("save_info_test");
         try
         {
-            SaveSlots.OnInfoSaving(context, (slot, info) => info["mymod_players"] = slot.Name + ": A, B");
+            SaveSlots.OnInfoSaving(context, e => e.Info["mymod_players"] = e.Slot.Name + ": A, B");
             var info = DsMap.Create();
             info["nameKey"] = "name_hero";
             Game.CallScript("scr_slotMapSave", default, "character_3", info.Id);
@@ -168,7 +168,7 @@ public class SaveDataTests : FakeGame
             // (A handler whose reading saves again - the game rebuilding an empty folder's info - isn't run again.)
             var nested = new ModContext("save_info_nested");
             int runs = 0;
-            SaveSlots.OnInfoSaving(nested, (_, map) => { runs++; Game.CallScript("scr_slotMapSave", default, "character_3", map.Id); });
+            SaveSlots.OnInfoSaving(nested, e => { runs++; Game.CallScript("scr_slotMapSave", default, "character_3", e.Info.Id); });
             Game.CallScript("scr_slotMapSave", default, "character_3", info.Id);
             Assert.Equal(1, runs);
             Hooks.RemoveMod(nested.Name);

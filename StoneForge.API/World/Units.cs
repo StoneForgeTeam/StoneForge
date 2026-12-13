@@ -275,17 +275,17 @@ public static class Units
 
     /// <summary>Runs as a unit comes into play - summoned, spawned, made by a mod (<see cref="Create(int, Cell)"/>) - on
     /// the frame after it's made, set up (one gone again by then: nothing). Not the units a place has as it loads, nor
-    /// those a room is built with.</summary>
-    public static void OnSpawned(ModContext context, Action<Instance> handler)
+    /// those a room is built with. Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnSpawned(ModContext context, Action<Instance> handler)
     {
         var loading = new PlaceLoading(context);
         var made = new List<Instance>();
-        context.OnCode("gml_Object_o_enemy_Create_0", after: (unit, _) =>
+        var created = context.OnCode("gml_Object_o_enemy_Create_0", after: (unit, _) =>
         {
             if (!loading.Now && !unit.IsNone)
                 made.Add(unit.Persist());
         });
-        context.Frame += () =>
+        var frame = Registration.Frame(context, () =>
         {
             loading.Frame();
             if (made.Count == 0)
@@ -295,13 +295,14 @@ public static class Units
             foreach (Instance unit in spawned)
                 if (unit.Exists)
                     handler(unit);
-        };
+        });
+        return Registration.Of(loading, created, frame);
     }
 
     /// <summary>Runs as a unit dies (its health gone: its user event 6) - before it's destroyed, its loot dropped and
     /// its corpse left, so it can still be read: the unit, and who killed it (its last attacker - the player, another
-    /// unit; none if nobody did).</summary>
-    public static void OnDied(ModContext context, Action<Instance, Instance> handler)
+    /// unit; none if nobody did). Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnDied(ModContext context, Action<DeathEvent> handler)
         => context.OnCode("gml_Object_o_enemy_Other_16", before: (unit, _) =>
         {
             if (unit.IsNone)
@@ -309,7 +310,7 @@ public static class Units
             // (The game keeps the player as their object, not their instance, now and then.)
             GmValue attacker = unit.Get("last_attacker");
             Instance killer = attacker.Kind == GmKind.Real && attacker.AsInt == (int)GameObjectId.o_player ? Player() : Instance.Of(attacker);
-            handler(unit.Persist(), killer.IsNone || !killer.Exists ? default : killer);
+            handler(new DeathEvent(unit.Persist(), killer.IsNone || !killer.Exists ? default : killer));
             return false;
         });
 
@@ -333,4 +334,19 @@ public static class Units
 
     private static Instance Controller() => Instances.All(GameObjectId.o_controller).FirstOrDefault();
     private static Instance Player() => Instances.All(GameObjectId.o_player).FirstOrDefault();
+}
+
+/// <summary>A unit dying (<see cref="Units.OnDied"/>).</summary>
+public sealed class DeathEvent
+{
+    internal DeathEvent(Instance unit, Instance killer)
+    {
+        Unit = unit;
+        Killer = killer;
+    }
+
+    /// <summary>The unit (kept by id), still there to read.</summary>
+    public Instance Unit { get; }
+    /// <summary>Who killed it: its last attacker - the player, another unit; none if nobody did.</summary>
+    public Instance Killer { get; }
 }

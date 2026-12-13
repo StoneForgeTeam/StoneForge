@@ -63,7 +63,7 @@ public class AppearingEventsTests : FakeGame
         var spawned = new List<Instance>();
         var died = new List<(Instance Unit, Instance Killer)>();
         Units.OnSpawned(_context, spawned.Add);
-        Units.OnDied(_context, (unit, killer) => died.Add((unit, killer)));
+        Units.OnDied(_context, death => died.Add((death.Unit, death.Killer)));
 
         Make(Wolf, GameObjectId.o_enemy, "gml_Object_o_enemy_Create_0");
         RunFrame();

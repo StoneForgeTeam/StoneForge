@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+- **Breaking: the API settled for 1.0.**
+  - **Every registration can be undone.** `OnX` handlers, hooks (`Script.Before`/`After`/`Replace`, `CodeEvent`,
+    `OnCode`, `OnScript`), `ContextMenus.Add`, `Traders.Sell`, `Localization.Bind` and dialogue topics return an
+    `IDisposable`: disposing it removes just that one. `UIScreen` (from `UI.When`) is disposable too. A mod's are still
+    all removed when it's switched off.
+  - **Handlers with several values take one event object**, so values can be added later without breaking mods:
+    `Traders.OnBought`/`OnSold` (`TradeEvent`), `Traders.Buys` (`TradeOffer`), `Units.OnDied` (`DeathEvent`),
+    `Inventory.OnEquipped` (`EquipEvent`), `Quests.OnProgress` (`QuestProgressEvent`), `Containers.OnItemAdded`/
+    `OnItemRemoved` (`ContainerItemEvent`), `Doors.OnChanged` (`DoorEvent`) and `SaveSlots.OnInfoSaving`
+    (`SaveInfoEvent`). `DialogueDefinition.OnClosed` takes the conversation alone: the reason is its `CloseReason`.
+  - **Menu buttons are handles.** `MainMenu` and `EscMenu`'s `AddButton`/`AddBefore`/`AddAfter` return a `MenuButton`
+    (`EscButton`): set its `Text`, anchor other buttons to it, dispose it to take it out. Anchoring to a button by its
+    text and `RemoveButton(context, string)` are gone; the game's own buttons are still named by `VanillaButton`.
+    `EscMenu.AddBefore`/`AddAfter` take translated (`Func<string>`) text too.
+  - **`Add` returns what it added** (`var blade = context.Items.Add(new Blade())`) for items, consumables, buffs, skills
+    and objects. `Dialogues`, `Quests` and `Contracts` have `Add` in place of `Register`. `UnitTypes.Add(context, unit)`
+    is gone: use `context.UnitTypes.Add`.
+  - **`context.X` has everything `X` has** for mods' own content: `context.Traders.Open` and `Of`,
+    `context.UnitTypes.Get<T>()` and `All`, `context.Items.Get<T>()`, `context.Skills.OnUsed` and the quest events.
+
 - **MSL Enhanced packages that replace textures work again.** MSL Enhanced 1.18 ships Magick.NET 15 with an
   UndertaleModLib built for an older one, so patching stopped at the first texture replacement with "Method not found".
   StoneForge now replaces textures without going through Magick.NET.

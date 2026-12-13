@@ -12,8 +12,9 @@ public static partial class Contracts
     internal static DsMap? Record(int index) => Records is { } list && list.IsMap(index) ? new DsMap(list[index].AsInt) : null;
     internal static bool IsRegistered(CustomContractType type) => Custom.GetValueOrDefault(type.Id) == type;
 
-    /// <summary>Registers a custom contract in the game's generation pool, deferred until its tables are loaded.</summary>
-    public static CustomContractType Register(ModContext context, ContractDefinition definition)
+    /// <summary>Adds a mod's custom contract to the game's generation pool, deferred until its tables are loaded. IDs are
+    /// qualified by the mod.</summary>
+    public static CustomContractType Add(ModContext context, ContractDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(context); ArgumentNullException.ThrowIfNull(definition);
         var objectives = definition.Validate();

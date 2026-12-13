@@ -53,8 +53,9 @@ public static class Inventory
     public static int Remove(Consumable consumable, int count = 1) => Remove(ItemSlots.NameOf(consumable), count);
 
     /// <summary>Runs as the player comes to carry an item - picked up, bought, taken from a chest, made, given - once a
-    /// frame, after the game's done with it. Not the items a game loads with.</summary>
-    public static void OnAdded(ModContext context, Action<InventoryItem> handler)
+    /// frame, after the game's done with it. Not the items a game loads with. Dispose what it returns to remove the
+    /// handler.</summary>
+    public static IDisposable OnAdded(ModContext context, Action<InventoryItem> handler)
         => Watch(context, (was, now) =>
         {
             foreach (var (slot, _) in now)
@@ -64,8 +65,8 @@ public static class Inventory
 
     /// <summary>Runs as an item stops being the player's - dropped, sold, put in a chest, used up, destroyed - once a
     /// frame, after the game's done with it (an item used up is gone by then: only its <see cref="InventoryItem.Slot"/>
-    /// is left to compare).</summary>
-    public static void OnRemoved(ModContext context, Action<InventoryItem> handler)
+    /// is left to compare). Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnRemoved(ModContext context, Action<InventoryItem> handler)
         => Watch(context, (was, now) =>
         {
             foreach (var (slot, _) in was)
@@ -73,13 +74,14 @@ public static class Inventory
                     handler(new InventoryItem(slot));
         });
 
-    /// <summary>Runs as the player puts an item on or takes it off: the item, and whether it's on now.</summary>
-    public static void OnEquipped(ModContext context, Action<InventoryItem, bool> handler)
+    /// <summary>Runs as the player puts an item on or takes it off: the item, and whether it's on now. Dispose what it
+    /// returns to remove the handler.</summary>
+    public static IDisposable OnEquipped(ModContext context, Action<EquipEvent> handler)
         => Watch(context, (was, now) =>
         {
             foreach (var (slot, equipped) in now)
                 if (was.TryGetValue(slot, out bool wasEquipped) && wasEquipped != equipped)
-                    handler(new InventoryItem(slot), equipped);
+                    handler(new EquipEvent(new InventoryItem(slot), equipped));
         });
 
     // The items an owner has: its item slots (an inventory, an open container's window).
@@ -95,7 +97,22 @@ public static class Inventory
     }
 
     // What the player carries, compared each frame with the last (a new inventory - a game loaded or begun - starts afresh).
-    private static void Watch(ModContext context, Action<Dictionary<Instance, bool>, Dictionary<Instance, bool>> changed)
+    private static IDisposable Watch(ModContext context, Action<Dictionary<Instance, bool>, Dictionary<Instance, bool>> changed)
         => new ItemSlotWatch(context, () => Owner is { IsNone: false } owner ? new[] { owner } : Array.Empty<Instance>(),
             (_, was, now) => changed(was, now));
+}
+
+/// <summary>The player putting an item on or taking it off (<see cref="Inventory.OnEquipped"/>).</summary>
+public sealed class EquipEvent
+{
+    internal EquipEvent(InventoryItem item, bool equipped)
+    {
+        Item = item;
+        Equipped = equipped;
+    }
+
+    /// <summary>The item.</summary>
+    public InventoryItem Item { get; }
+    /// <summary>Whether it's on now (false: taken off).</summary>
+    public bool Equipped { get; }
 }

@@ -40,9 +40,6 @@ public static class UnitTypes
         return type;
     }
 
-    /// <inheritdoc cref="Add{T}(ModContext, T)"/>
-    public static void Add(ModContext context, ModUnit type) => Add<ModUnit>(context, type);
-
     /// <summary>A mod's type by its class (one added by a mod that's loaded).</summary>
     public static T Get<T>() where T : ModUnit
         => Added.Select(e => e.Type).OfType<T>().FirstOrDefault()
@@ -224,10 +221,10 @@ public static class UnitTypes
             if (TypeOf(unit) is { } type && type.Text(type.DisplayName) is string name)
                 unit["name"] = name;
         });
-        Units.OnDied(loader, (unit, killer) =>
+        Units.OnDied(loader, death =>
         {
-            if (TypeOf(unit) is { } type)
-                Run(type, "OnDied", () => type.OnDied(unit, killer));
+            if (TypeOf(death.Unit) is { } type)
+                Run(type, "OnDied", () => type.OnDied(death.Unit, death.Killer));
         });
     }
 
@@ -485,6 +482,10 @@ public sealed class ModUnitTypes
 
     /// <inheritdoc cref="UnitTypes.Add{T}(ModContext, T)"/>
     public T Add<T>(T type) where T : ModUnit => UnitTypes.Add(_context, type);
+    /// <inheritdoc cref="UnitTypes.Get{T}"/>
+    public T Get<T>() where T : ModUnit => UnitTypes.Get<T>();
+    /// <inheritdoc cref="UnitTypes.All"/>
+    public IReadOnlyList<ModUnit> All => UnitTypes.All;
     /// <inheritdoc cref="UnitTypes.Spawn"/>
     public Instance Spawn(ModUnit type, Cell cell) => UnitTypes.Spawn(type, cell);
     /// <inheritdoc cref="UnitTypes.TypeOf"/>

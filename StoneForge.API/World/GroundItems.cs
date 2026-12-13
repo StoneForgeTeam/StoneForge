@@ -16,17 +16,18 @@ public static class GroundItems
 
     /// <summary>Runs as an item comes onto the ground in play - dropped or thrown by anyone, left by a kill, an arrow's
     /// ammo, or made by a mod (<see cref="Create(string)"/>, <see cref="Spawn"/>) - on the frame after it's made, its data
-    /// set (one gone again by then: nothing). Not the items a place has as it loads, nor those a room is built with.</summary>
-    public static void OnAdded(ModContext context, Action<GroundItem> handler)
+    /// set (one gone again by then: nothing). Not the items a place has as it loads, nor those a room is built with.
+    /// Dispose what it returns to remove the handler.</summary>
+    public static IDisposable OnAdded(ModContext context, Action<GroundItem> handler)
     {
         var loading = new PlaceLoading(context);
         var added = new List<Instance>();
-        context.OnCode("gml_Object_o_loot_Create_0", after: (item, _) =>
+        var made = context.OnCode("gml_Object_o_loot_Create_0", after: (item, _) =>
         {
             if (!loading.Now && !item.IsNone)
                 added.Add(item.Persist());
         });
-        context.Frame += () =>
+        var frame = Registration.Frame(context, () =>
         {
             loading.Frame();
             if (added.Count == 0)
@@ -36,12 +37,14 @@ public static class GroundItems
             foreach (Instance item in made)
                 if (!item.IsGone)
                     handler(new GroundItem(item));
-        };
+        });
+        return Registration.Of(loading, made, frame);
     }
 
     /// <summary>Runs as an item leaves the ground in play - picked up, destroyed (burnt...), or taken away by a mod -
-    /// while it's still there to read (its Destroy event). Not the items left behind as the room is left.</summary>
-    public static void OnRemoved(ModContext context, Action<GroundItem> handler)
+    /// while it's still there to read (its Destroy event). Not the items left behind as the room is left. Dispose what
+    /// it returns to remove the handler.</summary>
+    public static IDisposable OnRemoved(ModContext context, Action<GroundItem> handler)
         => context.OnCode("gml_Object_o_loot_Destroy_0", before: (item, _) =>
         {
             if (!item.IsNone)
