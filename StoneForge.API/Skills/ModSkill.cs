@@ -37,12 +37,25 @@ public abstract class ModSkill : ModSkillBase
     /// skill's unless it sets its own.</summary>
     public string BasedOn { get; }
 
-    /// <summary>Turns before it can be used again (default: the game skill's).</summary>
-    public int Cooldown { set => SetColumn("KD", value.ToString(CultureInfo.InvariantCulture)); }
-    /// <summary>The energy it costs (default: the game skill's).</summary>
-    public int EnergyCost { set => SetColumn("MP", value.ToString(CultureInfo.InvariantCulture)); }
-    /// <summary>How far it reaches, in tiles (default: the game skill's).</summary>
-    public int Range { set => SetColumn("Range", value.ToString(CultureInfo.InvariantCulture)); }
+    /// <summary>Turns before it can be used again: null, the game skill's (the default). Set in its constructor.</summary>
+    public int? Cooldown
+    {
+        get => _cooldown;
+        protected set { _cooldown = value; SetColumn("KD", value?.ToString(CultureInfo.InvariantCulture)); }
+    }
+    /// <summary>The energy it costs: null, the game skill's (the default). Set in its constructor.</summary>
+    public int? EnergyCost
+    {
+        get => _energyCost;
+        protected set { _energyCost = value; SetColumn("MP", value?.ToString(CultureInfo.InvariantCulture)); }
+    }
+    /// <summary>How far it reaches, in tiles: null, the game skill's (the default). Set in its constructor.</summary>
+    public int? Range
+    {
+        get => _range;
+        protected set { _range = value; SetColumn("Range", value?.ToString(CultureInfo.InvariantCulture)); }
+    }
+    private int? _cooldown, _energyCost, _range;
 
     /// <summary>Whether the game skill's own effect happens too, after <see cref="OnCast"/> (default: no - only the
     /// mod's).</summary>
@@ -60,8 +73,14 @@ public abstract class ModSkill : ModSkillBase
     protected void Set(SkillColumn column, double value) => SetColumn(column.ToString(), value.ToString(CultureInfo.InvariantCulture));
     protected void Set(SkillColumn column, string value) => SetColumn(column.ToString(), value);
 
-    private void SetColumn(string column, string value)
+    // (Null: back to the game skill's.)
+    private void SetColumn(string column, string? value)
     {
+        if (value == null)
+        {
+            _columns.Remove(column);
+            return;
+        }
         Items.CheckText(value, nameof(value));
         _columns[column] = value;
     }

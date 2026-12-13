@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Breaking: `ModSkill.Cooldown`, `EnergyCost` and `Range` are now `int?` with a protected setter.** They could be
+  set by anyone and read by no one. Now the skill sets them (in its constructor, as before), anyone can read them, and
+  `null` means the game skill's value.
+
 - **A mod's skill, consumable and object can share a key.** Before, the patcher merged them by key alone, so one of a
   `ModSkill("fireball")` and a `Consumable("fireball")` got no game object. Items, units, buffs and UI windows no longer
   take part at all (they never get an object), so they can't knock one out either.
