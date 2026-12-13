@@ -22,5 +22,5 @@ public class UIImage : UIElement
         }
     }
 
-    protected override void OnDraw(double x, double y) => Draw.Sprite(Sprite, x, y, Scale, Frame);
+    protected override void OnDraw(double x, double y) => Draw.Sprite(Sprite, x, y, Frame, Scale, Scale);
 }

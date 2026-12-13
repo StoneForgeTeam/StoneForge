@@ -23,7 +23,7 @@ internal sealed class WindowCloseButton : UIElement
     }
 
     protected override void OnDraw(double x, double y)
-        => Draw.Sprite(_sprite, x, y, 1, IsPressed && IsHovered ? 1 : IsHovered ? 2 : 0);
+        => Draw.Sprite(_sprite, x, y, IsPressed && IsHovered ? 1 : IsHovered ? 2 : 0);
 
     protected override void OnMouseEnter() => UISounds.Hover();
 

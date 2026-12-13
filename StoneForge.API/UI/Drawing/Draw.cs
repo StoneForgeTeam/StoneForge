@@ -344,10 +344,12 @@ public static class Draw
     public static Point SpriteOrigin(int sprite)
         => SpriteExists(sprite) ? new Point(Game.CallBuiltin("sprite_get_xoffset", sprite).AsReal, Game.CallBuiltin("sprite_get_yoffset", sprite).AsReal) : default;
 
-    /// <summary>A sprite (e.g. from <see cref="ModContext.LoadSprite"/>), scaled.</summary>
-    public static void Sprite(int sprite, double x, double y, double scale = 1, int frame = 0, double alpha = 1)
+    /// <summary>A sprite by its number (e.g. from <see cref="ModContext.LoadSprite"/>), stretched to
+    /// <paramref name="xscale"/> x <paramref name="yscale"/>: the same as for a game <see cref="StoneForge.Sprite"/>.
+    /// Nothing is drawn for -1.</summary>
+    public static void Sprite(int sprite, double x, double y, int frame = 0, double xscale = 1, double yscale = 1, int? colour = null, double alpha = 1)
     {
         if (sprite >= 0)
-            Game.CallBuiltin("draw_sprite_ext", sprite, frame, x, y, scale, scale, 0, White, alpha);
+            Game.CallBuiltin("draw_sprite_ext", sprite, frame, x, y, xscale, yscale, 0, colour ?? White, alpha);
     }
 }

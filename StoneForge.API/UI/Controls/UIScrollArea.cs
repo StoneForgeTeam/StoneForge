@@ -221,9 +221,9 @@ public class UIScrollArea : UIElement
         if (!CanScroll)
             return;
         var hover = IsHovered ? PartAt(Mouse.X, Mouse.Y) : Part.None;
-        Draw.Sprite((int)Sprite.s_scrollbar_vertical, barX + 2, y + ThumbTop, 1, hover == Part.Thumb || _held == Part.Thumb ? 1 : 0);
-        Draw.Sprite((int)Sprite.s_gui_arrow_up, barX + 3, y + 2, 1, ArrowFrame(Part.Up, hover));
-        Draw.Sprite((int)Sprite.s_gui_arrow_down, barX + 3, y + Height - 11, 1, ArrowFrame(Part.Down, hover));
+        Draw.Sprite((int)Sprite.s_scrollbar_vertical, barX + 2, y + ThumbTop, hover == Part.Thumb || _held == Part.Thumb ? 1 : 0);
+        Draw.Sprite((int)Sprite.s_gui_arrow_up, barX + 3, y + 2, ArrowFrame(Part.Up, hover));
+        Draw.Sprite((int)Sprite.s_gui_arrow_down, barX + 3, y + Height - 11, ArrowFrame(Part.Down, hover));
     }
 
     // A game button's frames: 1 pressed, 2 lit, 0 idle.

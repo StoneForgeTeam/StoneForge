@@ -181,7 +181,7 @@ internal sealed class LoadingScreen : UIElement
         {
             // The splash art (its logo and title in it) covering the screen, centred; the bar under the title - a point of the art at (artX, artY) is on screen at (cx + (artX - 960) * scale, ...).
             double scale = Math.Max(Width / SplashWidth, Height / SplashHeight);
-            Draw.Sprite(splash, cx - SplashWidth / 2 * scale, cy - SplashHeight / 2 * scale, scale, alpha: alpha);
+            Draw.Sprite(splash, cx - SplashWidth / 2 * scale, cy - SplashHeight / 2 * scale, xscale: scale, yscale: scale, alpha: alpha);
             barY = cy + (BarArtY - SplashHeight / 2) * scale;
             // (As wide as the logo and title together.)
             barWidth = Math.Max(barWidth, (BarArtRight - BarArtLeft) * scale);
