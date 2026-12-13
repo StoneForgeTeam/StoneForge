@@ -139,13 +139,22 @@ internal sealed class GameDataEditor
         => AddNewEvent(GetObject(objectName), source, type, subtype);
 
     public void AddNewEvent(UndertaleGameObject obj, string source, EventType type, uint subtype)
+        => AddNewEvents(new[] { (obj, source, type, subtype) });
+
+    /// <summary>Events added (as <see cref="AddNewEvent(UndertaleGameObject, string, EventType, uint)"/>), compiled
+    /// together.</summary>
+    public void AddNewEvents(IReadOnlyList<(UndertaleGameObject Object, string Source, EventType Type, uint Subtype)> events)
     {
-        int index = (int)type;
-        if (index < 0 || index >= obj.Events.Count) throw new ArgumentOutOfRangeException(nameof(type));
-        if (obj.Events[index].Any(e => e.EventSubtype == subtype))
-            throw new InvalidOperationException($"Event {obj.Name.Content}.{type}_{subtype} already exists.");
-        // (The import makes the code entry and links it to the object's event.)
-        Import($"gml_Object_{obj.Name.Content}_{type}_{subtype}", source);
+        var names = new HashSet<string>();
+        foreach (var (obj, _, type, subtype) in events)
+        {
+            int index = (int)type;
+            if (index < 0 || index >= obj.Events.Count) throw new ArgumentOutOfRangeException(nameof(events), $"No event type {type}.");
+            if (obj.Events[index].Any(e => e.EventSubtype == subtype) || !names.Add($"{obj.Name.Content}.{type}_{subtype}"))
+                throw new InvalidOperationException($"Event {obj.Name.Content}.{type}_{subtype} already exists.");
+        }
+        // (The import makes each code entry and links it to the object's event.)
+        Import(events.Select(e => ($"gml_Object_{e.Object.Name.Content}_{e.Type}_{e.Subtype}", e.Source)).ToList());
     }
 
     internal UndertaleCode GetCode(string name) => Data.Code.ByName(name)
@@ -153,41 +162,64 @@ internal sealed class GameDataEditor
 
     /// <summary>Code compiled on its own, as top-level code (no function, no local variables - it's put into another
     /// entry's instructions, which has its own), for splicing in: its instructions, without the closing exit.</summary>
-    public List<UndertaleInstruction> CompileFragment(string source)
+    public List<UndertaleInstruction> CompileFragment(string source) => CompileFragments(new[] { source })[0];
+
+    /// <summary>Fragments (as <see cref="CompileFragment"/>) compiled together: one compile, not one each - each compile
+    /// has its own setup, most of the time for a short one.</summary>
+    public List<List<UndertaleInstruction>> CompileFragments(IReadOnlyList<string> sources)
     {
-        const string scratch = "stoneforge_fragment";
-        var code = UndertaleCode.CreateEmptyEntry(Data, scratch);
+        var codes = new List<UndertaleCode>(sources.Count);
         try
         {
+            for (int i = 0; i < sources.Count; i++)
+                codes.Add(UndertaleCode.CreateEmptyEntry(Data, i == 0 ? "stoneforge_fragment" : "stoneforge_fragment_" + i));
             bool shortCircuit = Data.ShortCircuit;
             try
             {
                 Data.ShortCircuit = true;
                 var group = new CodeImportGroup(Data, NewContext()) { AutoCreateAssets = true };
-                group.QueueReplace(code, source);
+                for (int i = 0; i < sources.Count; i++)
+                    group.QueueReplace(codes[i], sources[i]);
                 var result = group.Import(throwOnFailedCompile: false);
                 if (!result.Successful)
                     throw new InvalidOperationException("GML compilation failed for a fragment: " + result.PrintAllErrors(false));
             }
             finally { Data.ShortCircuit = shortCircuit; }
-            if (code.LocalsCount > 0 && code.FindReferencedLocalVars().Count > 0)
-                throw new InvalidOperationException("A fragment to splice in can't use local variables.");
-            var instructions = code.Instructions.ToList();
-            if (instructions.Count > 0 && instructions[^1].Kind == UndertaleInstruction.Opcode.Exit)
-                instructions.RemoveAt(instructions.Count - 1);
-            return instructions;
+            var all = new List<List<UndertaleInstruction>>(codes.Count);
+            foreach (var code in codes)
+            {
+                if (code.LocalsCount > 0 && code.FindReferencedLocalVars().Count > 0)
+                    throw new InvalidOperationException("A fragment to splice in can't use local variables.");
+                var instructions = code.Instructions.ToList();
+                if (instructions.Count > 0 && instructions[^1].Kind == UndertaleInstruction.Opcode.Exit)
+                    instructions.RemoveAt(instructions.Count - 1);
+                all.Add(instructions);
+            }
+            return all;
         }
         finally
         {
-            Data.Code.Remove(code);
-            if (Data.CodeLocals?.ByName(scratch) is { } locals)
-                Data.CodeLocals.Remove(locals);
+            foreach (var code in codes)
+            {
+                Data.Code.Remove(code);
+                if (Data.CodeLocals?.ByName(code.Name.Content) is { } locals)
+                    Data.CodeLocals.Remove(locals);
+                // (The extra scratch names go too, used by nothing now: the data's strings are as with one
+                // fragment at a time, which reuses one name.)
+                if (code.Name.Content != "stoneforge_fragment")
+                    Data.Strings.Remove(code.Name);
+            }
         }
     }
 
     // The code entry replaced with this GML (made, and linked to its script or object event, if new).
-    private void Import(string entry, string source)
+    private void Import(string entry, string source) => Import(new[] { (entry, source) });
+
+    // Entries compiled together (one compile's setup, not one each). A failure names the entries it's in.
+    private void Import(IReadOnlyList<(string Entry, string Source)> edits)
     {
+        if (edits.Count == 0)
+            return;
         // The reader infers this flag from any eager boolean instruction in the entire file.
         // MSL packages can introduce such instructions into an otherwise modern game. That must not
         // turn the decompiled source's &&/|| guards into eager reads when we recompile unrelated scripts.
@@ -196,13 +228,15 @@ internal sealed class GameDataEditor
         {
             Data.ShortCircuit = true;
             var group = new CodeImportGroup(Data, NewContext()) { AutoCreateAssets = true };
-            group.QueueReplace(entry, source);
+            foreach (var (entry, source) in edits)
+                group.QueueReplace(entry, source);
             var result = group.Import(throwOnFailedCompile: false);
             if (!result.Successful)
-                throw new InvalidOperationException($"GML compilation failed for '{entry}': {result.PrintAllErrors(false)}");
+                throw new InvalidOperationException($"GML compilation failed for '{string.Join("', '", edits.Select(e => e.Entry))}': {result.PrintAllErrors(false)}");
             // (Read here: a script's new functions, for what's compiled next.)
-            if (Functions.GetValue(Data, ReadFunctions).Functions is { } functions && entry.StartsWith("gml_GlobalScript_"))
-                Define(functions, GetCode(entry));
+            if (Functions.GetValue(Data, ReadFunctions).Functions is { } functions)
+                foreach (var (entry, _) in edits.Where(e => e.Entry.StartsWith("gml_GlobalScript_")))
+                    Define(functions, GetCode(entry));
         }
         finally { Data.ShortCircuit = shortCircuit; }
     }

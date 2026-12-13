@@ -34,6 +34,9 @@ internal static class ModGameObjects
     {
         var data = editor.Data;
         var made = new List<ModClassDeclaration>();
+        // (All the objects' events compiled together, after: one compile, not one an event.)
+        var events = new List<(UndertaleGameObject, string, EventType, uint)>();
+        var added = new List<string>();
         foreach (var declaration in declarations.Where(d => d.BaseType == "GameObject"))
         {
             string name = "o_" + declaration.Key;
@@ -62,11 +65,14 @@ internal static class ModGameObjects
                 string code = type == EventType.Draw && subtype == 0 && !Inherits(parent, EventType.Draw, 0)
                     ? "draw_self()"
                     : "event_inherited()";
-                editor.AddNewEvent(obj, code, type, subtype);
+                events.Add((obj, code, type, subtype));
             }
-            PatcherConsole.Log($"  object {name} (child of {(parent == null ? "nothing" : parent.Name.Content)}): added");
+            added.Add($"  object {name} (child of {(parent == null ? "nothing" : parent.Name.Content)}): added");
             made.Add(declaration);
         }
+        editor.AddNewEvents(events);
+        foreach (string line in added)
+            PatcherConsole.Log(line);
         return made;
     }
 

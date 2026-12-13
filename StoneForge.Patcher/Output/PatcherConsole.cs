@@ -20,6 +20,10 @@ internal static class PatcherConsole
 
     public static void Log(string line)
     {
+        // (STONEFORGE_PATCH_TIMES=<file>: each line also written there, with the seconds since the patcher started - to see
+        // where a rebuild's time goes.)
+        if (Environment.GetEnvironmentVariable("STONEFORGE_PATCH_TIMES") is { Length: > 0 } times)
+            File.AppendAllText(times, $"{(DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalSeconds,7:0.0}s  {line}{Environment.NewLine}");
         if (_shown)
             Console.WriteLine(line);
     }

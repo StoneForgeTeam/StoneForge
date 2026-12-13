@@ -16,6 +16,11 @@
   and reused while the MSL packages and the game are unchanged, so a C# mod's new hooks or a StoneForge update no longer
   run MSL again: that rebuild takes about 1 min. (MSL's DLL is unchanged on disk: the helper rewrites it in memory as it loads. Set
   `STONEFORGE_MSL_FRESH_CONTEXTS=1` to patch as before.)
+- **Faster StoneForge rebuilds.** Mods' objects' events, and the hook stubs for all hooked scripts, now compile in one
+  compile group each instead of one per event or script; each group has its own setup cost. With StoneshardMP's 5
+  objects and 121 hooked scripts, those steps went from 19 s and 11 s to about 1 s each, and a StoneForge-side rebuild
+  from 51 s to about 21 s. `STONEFORGE_PATCH_TIMES=<file>` writes the patcher's console lines to a file with the seconds
+  since it started, to see where a rebuild's time goes.
 - **Traders.** `context.Traders.Sell(item, count, at: trader => ...)` puts a mod's (or the game's) items in traders'
   stock each time they restock - saved, priced and sold as the game's own. `OnPrices` changes a trader's selling and
   buying prices as the game works them out, `Buys` decides what a trader will buy, and `OnBought` / `OnSold` report

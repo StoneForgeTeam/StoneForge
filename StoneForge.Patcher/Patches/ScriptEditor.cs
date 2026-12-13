@@ -29,6 +29,12 @@ internal static class ScriptEditor
     /// @@try_hook@@, and the functions after it move along. A function that's its own file's only code (no parent
     /// entry) is edited as GML (InsertAtBodyStart).</summary>
     public static void InsertBytecodeAtFunctionStart(GameDataEditor editor, string name, string code)
+        => InsertBytecodeAtFunctionStart(editor, name, code, null);
+
+    /// <summary>As <see cref="InsertBytecodeAtFunctionStart(GameDataEditor, string, string)"/>, with the code compiled
+    /// already (<see cref="GameDataEditor.CompileFragments"/>) - null: compiled here. Its instructions are used as they
+    /// are: give each script its own.</summary>
+    public static void InsertBytecodeAtFunctionStart(GameDataEditor editor, string name, string code, List<UndertaleInstruction>? compiled)
     {
         var function = editor.GetCode("gml_Script_" + name);
         if (function?.ParentEntry is not { } file)
@@ -36,7 +42,7 @@ internal static class ScriptEditor
             InsertAtBodyStart(editor, name, code);
             return;
         }
-        var stub = editor.CompileFragment(code);
+        var stub = compiled ?? editor.CompileFragment(code);
         uint stubSize = (uint)stub.Sum(i => i.CalculateInstructionSize());
         // Where the function starts, in the file's instructions (addresses in 4-byte units, as jumps count them).
         uint at = function.Offset / 4;

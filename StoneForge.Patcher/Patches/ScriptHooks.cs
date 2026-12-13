@@ -54,11 +54,18 @@ internal static class ScriptHooks
     public static int HookAll(GameDataEditor editor, IEnumerable<string> names, List<string>? hooked = null)
     {
         int made = 0;
-        foreach (string name in names)
+        var list = names.ToList();
+        // (Every stub compiled together - one compile, not one a script. If that fails, each is compiled as it's
+        // spliced in, so the one that can't be is named.)
+        List<List<UndertaleModLib.Models.UndertaleInstruction>>? stubs = null;
+        try { stubs = editor.CompileFragments(list.Select(Stub).ToList()); }
+        catch (Exception) { }
+        for (int i = 0; i < list.Count; i++)
         {
+            string name = list[i];
             try
             {
-                ScriptEditor.InsertBytecodeAtFunctionStart(editor, name, Stub(name));
+                ScriptEditor.InsertBytecodeAtFunctionStart(editor, name, Stub(name), stubs?[i]);
                 made++;
                 hooked?.Add(name);
                 PatcherConsole.Log($"  {name}: hookable");
