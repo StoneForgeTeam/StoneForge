@@ -5,8 +5,10 @@ on and off in game from the **Mods** button on the main menu. It also runs MSL (
 
 ## Requirements
 
-- Windows, and Stoneshard on Steam. StoneForge works on both the default branch and the modbranch.
-- The **.NET 10 Windows Desktop Runtime (x64)**. The installer tells you if it's missing.
+- Windows, and Stoneshard on Steam. StoneForge works on both the default branch and the modbranch. This release is
+  tested with Stoneshard 0.9.4.25; a game update can need a StoneForge update.
+- The **.NET 10 Windows Desktop Runtime (x64)**. The base .NET 10 Runtime is enough without MSL mods. The installer
+  tells you if it's missing.
 
 The installer also discovers Epic Games installations from the launcher's local manifests and GOG installations
 from their Windows registry entries (Galaxy or offline installers), or accepts a game folder explicitly. Epic and

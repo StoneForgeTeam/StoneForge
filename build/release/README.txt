@@ -9,7 +9,8 @@ and off from the Mods button on the main menu.
 Requirements
 ------------
 - Windows, and Stoneshard (Steam), on its default (native) branch or the VM modbranch. Mods with GML of their own
-  and MSL packages need the VM modbranch: on the native branch they don't run.
+  and MSL packages need the VM modbranch: on the native branch they don't run. This release is tested with
+  Stoneshard 0.9.4.25; a game update can need a StoneForge update.
 - The .NET 10 Windows Desktop Runtime (x64): https://dotnet.microsoft.com/download/dotnet/10.0
   Choose Windows Desktop Runtime for MSL packages. The base .NET Runtime supports ordinary StoneForge mods only.
   (The installer tells you if it's missing.)
@@ -47,7 +48,7 @@ untick Enabled to disable a package on the next start. The bundled MSL 0.13.2.0
 helper patches them before StoneForge; no separate launcher is needed. These packages cannot be hot-reloaded.
 MSL launcher UI and scripting-server integrations are unsupported. Patch failures are logged in dotnet\msl-patch.log.
 
-MSL Enhanced 1.15 is included in dotnet\msle. To override its location, set EnhancedDirectory in
+MSL Enhanced 1.18 is included in dotnet\msle. To override its location, set EnhancedDirectory in
 dotnet\msl-runtime.json to its extracted folder. Example:
     { "Mode": "auto", "EnhancedDirectory": "msle" }
 Enhanced format/API requirements are detected automatically. Set Mode to enhanced to force that runtime, or
