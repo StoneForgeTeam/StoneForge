@@ -2,7 +2,8 @@
 #
 # They have no Stoneshard, so StoneForge.API is built from build\StubGameData (StoneForgeStubGameData=true) - a
 # handful of names, just enough for StoneForge's own code and tests - and the patcher's integration tests, which
-# need the real game data, skip. The Release workflow runs everything against the real game.
+# need the real game data, skip. The Release workflow runs everything against the real game, the MSL integration tests
+# included (with an MSL package and the pinned MSL Enhanced runtime).
 name: Tests
 
 on:

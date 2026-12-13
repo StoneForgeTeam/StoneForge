@@ -44,6 +44,19 @@ jobs:
               throw "No unpatched game data at $data. Install StoneForge in Steam's Stoneshard, or set STONEFORGE_TEST_DATA on the runner."
           }
 
+      # The MSL integration tests skip themselves without an MSL package and the MSL Enhanced runtime; a release must
+      # not. The runtime is the one pinned in lib\MSLE; the package, STONEFORGE_TEST_SML if set, otherwise one of the
+      # game's own (HelloStoneshard.sml).
+      - name: Check the MSL integration tests have their fixtures
+        run: |
+          $msle = if ($env:STONEFORGE_TEST_MSLE) { $env:STONEFORGE_TEST_MSLE } else { Join-Path $pwd "lib\MSLE" }
+          $sml = if ($env:STONEFORGE_TEST_SML) { $env:STONEFORGE_TEST_SML }
+                 else { "C:\Program Files (x86)\Steam\steamapps\common\Stoneshard\mods\HelloStoneshard.sml" }
+          if (-not (Test-Path (Join-Path $msle "ModShardLauncher.dll"))) { throw "No MSL Enhanced runtime at $msle (set STONEFORGE_TEST_MSLE)." }
+          if (-not (Test-Path $sml)) { throw "No MSL package at $sml. Set STONEFORGE_TEST_SML on the runner to a trusted .sml." }
+          "STONEFORGE_TEST_MSLE=$msle" >> $env:GITHUB_ENV
+          "STONEFORGE_TEST_SML=$sml" >> $env:GITHUB_ENV
+
       - name: Build and package
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass -File build\Package.ps1
