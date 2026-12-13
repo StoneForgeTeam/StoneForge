@@ -14,6 +14,7 @@ public sealed class ModContext
         Buffs = new ModBuffs(this);
         Skills = new ModSkills(this);
         UnitTypes = new ModUnitTypes(this);
+        Traders = new ModTraders(this);
         Objects = new GameObjects(this);
         Quests = new ModQuests(this);
         Contracts = new ModContracts(this);
@@ -75,6 +76,9 @@ public sealed class ModContext
 
     /// <summary>The mod's kinds of unit - enemies, animals, NPCs (<see cref="ModEnemy"/>, <see cref="ModNpc"/>).</summary>
     public ModUnitTypes UnitTypes { get; }
+
+    /// <summary>Traders: what they sell, their prices, what they buy, and the player's trades with them.</summary>
+    public ModTraders Traders { get; }
 
     /// <summary>The mod's own game objects (<see cref="GameObject"/>).</summary>
     public GameObjects Objects { get; }

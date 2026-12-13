@@ -494,7 +494,7 @@ internal static class ModManager
             () => DialogueEditor.Remove(name),
             () => GameObjects.RemoveMod(name), () => GmlScripts.RemoveMod(name),
             () => Hooks.RemoveMod(name), () => ModList.RemoveMod(name), () => MainMenu.RemoveMod(name), () => EscMenu.RemoveMod(name), () => GameDialogs.RemoveMod(name), () => Items.RemoveMod(name),
-            () => Consumables.RemoveMod(name), () => LootTables.RemoveMod(name), () => Skills.RemoveMod(name), () => UnitTypes.RemoveMod(name), () => Buffs.RemoveMod(name),
+            () => Consumables.RemoveMod(name), () => LootTables.RemoveMod(name), () => Skills.RemoveMod(name), () => UnitTypes.RemoveMod(name), () => Traders.RemoveMod(name), () => Buffs.RemoveMod(name),
             () => UIWindow.ShutMod(name), () => ModSettings.RemoveMod(name), UITextBox.ReleaseFocus,
             () => ModContent.RemoveMod(name), () => Hooks.ResetFault(name)
         };

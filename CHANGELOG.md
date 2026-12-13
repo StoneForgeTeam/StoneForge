@@ -9,6 +9,11 @@
   and `OnSpawned` / `OnLoaded` / `OnDied` react to them. An enemy's `SpawnChance` lets the game's own spawns of its
   base be one of these. They're saved with their place and load as themselves; with their mod gone they load as the
   game's, and become the mod's again when it's back.
+- **Traders.** `context.Traders.Sell(item, count, at: trader => ...)` puts a mod's (or the game's) items in traders'
+  stock each time they restock - saved, priced and sold as the game's own. `OnPrices` changes a trader's selling and
+  buying prices as the game works them out, `Buys` decides what a trader will buy, and `OnBought` / `OnSold` report
+  the player's trades with the gold that changed hands. `Trader` gives its name, its stock and gold while its window
+  is open; `OpenTrade(npc)` / `CloseTrade()` open and close trading, and a mod's `ModNpc` can be a trader too.
 - `Rooms.LoadSave` and `Rooms.StartNew` called before the title screen's "press any key" no longer crash the game.
 - **StoneForge in every language the game has.** The Mods window, settings, warnings and loading status are translated
   into Russian, Chinese, German, Spanish, French, Italian, Portuguese, Polish, Turkish, Japanese and Korean. These are

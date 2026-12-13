@@ -46,6 +46,8 @@ internal static class ScriptHooks
         "scr_param", "scr_enemy_create",
         "scr_locationRoomEntityMobsInstanceCreate", "scr_locationRoomEntityNpcInstanceCreate",
         "scr_locationRoomEntityMobsSaveDataGet", "scr_locationRoomEntityNpcSaveDataGet",
+        // (Traders: prices worked out, what a trader buys, a trade.)
+        "scr_trade_parametrs_update", "scr_is_buying", "scr_trade_item",
     };
 
     /// <summary>Each script made hookable; how many could be.</summary>

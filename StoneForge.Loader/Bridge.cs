@@ -80,6 +80,7 @@ public static unsafe class Bridge
             Consumables.Install(loader);
             Skills.Install(loader);
             UnitTypes.Install(loader);
+            Traders.Install(loader);
             UnitTypes.ModsLoaded = () => ModManager.Startup.Finished;
             GameObjects.Install(loader);
             ModNameTooltip.Install(loader);
