@@ -1,5 +1,16 @@
 # StoneForge changes
 
+## Unreleased
+
+- **StoneForge in every language the game has.** The Mods window, settings, warnings and loading status are translated
+  into Russian, Chinese, German, Spanish, French, Italian, Portuguese, Polish, Turkish, Japanese and Korean. These are
+  machine translations for now: corrections are welcome.
+- **Translated mod names and descriptions.** The Mods window shows `mod.name` and `mod.description` from a mod's
+  `Localization\<language>.json` when it has them (even while it's switched off), and mod.json's otherwise.
+- **Translated settings that follow the language.** A setting's label, tooltip and a choice's options can be keys in the
+  mod's translation files: the settings page looks them up as it's shown, so changing the game's language changes them
+  at once, with no reload. Plain text is shown as it is.
+
 ## 0.9.18 — Hot reload, mod permissions, safer saves and asset replacement
 
 - **Permissions for C# mods.** A mod can ask for specific ways out of StoneForge's sandbox in `mod.json`, instead of

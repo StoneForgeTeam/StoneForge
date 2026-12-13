@@ -44,8 +44,10 @@ internal sealed class ModsWindow : UISettingsWindow
 
     protected override void OnOpen()
     {
-        _mods = ModRegistry.All.OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase).ToList();
-        SetTabs(_mods.Select(m => m.Name));
+        // (Names and descriptions in the game's language, from the mods' own files as they are now.)
+        ModTexts.Forget();
+        _mods = ModRegistry.All.OrderBy(ModTexts.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        SetTabs(_mods.Select(ModTexts.Name));
         if (_mods.Count > 0)
             Tabs.Tabs[Math.Clamp(_lastTab, 0, _mods.Count - 1)].Open();
         else
@@ -63,16 +65,16 @@ internal sealed class ModsWindow : UISettingsWindow
         _shownChanges = ModRegistry.Changes;
         var mod = ModRegistry.All.FirstOrDefault(m => m.Id == _mods[tab.Index].Id) ?? _mods[tab.Index];
         Page.Clear();
-        Page.AddHeader(mod.Name);
+        Page.AddHeader(ModTexts.Name(mod));
         int icon = mod.Error == null && !mod.IsSml ? Icon(mod) : -1;
         if (icon >= 0)
             Page.AddImage(icon);
         if (mod.Author.Length > 0) Page.AddText(Localization.Get("mods.author", mod.Author));
         if (mod.Version.Length > 0) Page.AddText(Localization.Get("mods.version", mod.Version));
-        if (mod.Description.Length > 0)
+        if (ModTexts.Description(mod) is { Length: > 0 } description)
         {
             Page.AddHeader(Localization.Get("mods.description"));
-            Page.AddText(mod.Description);
+            Page.AddText(description);
         }
         Page.AddHeader(Localization.Get("mods.status"));
         // (A mod that didn't compile, or uses what mods aren't allowed: why, in red.)
@@ -86,7 +88,7 @@ internal sealed class ModsWindow : UISettingsWindow
         // (The mods it needs: each by name, if it's there.)
         if (mod.Requires is { Count: > 0 } requires)
             Page.AddText(Localization.Get("mods.requires", string.Join(", ", requires.Select(id => ModRegistry.All.FirstOrDefault(m => m.Id == id) is { } other
-                ? other.Name : Localization.Get("mods.not_installed", id)))), Draw.Muted);
+                ? ModTexts.Name(other) : Localization.Get("mods.not_installed", id)))), Draw.Muted);
         // (Switched off for a mod it requires - with it, or as that wasn't running: why.)
         if (!IsEnabled(mod) && ModManager.WhyOff(mod.Id) is { } why)
             Page.AddText(why, WarningColour);
@@ -158,7 +160,8 @@ internal sealed class ModsWindow : UISettingsWindow
             .ThenBy(m => m.Folder, StringComparer.OrdinalIgnoreCase).Select(m => m.Id).ToList();
     }
 
-    private static string Ordinal(int n) => n + (n % 100 is 11 or 12 or 13 ? "th" : (n % 10) switch { 1 => "st", 2 => "nd", 3 => "rd", _ => "th" });
+    // ("1st", "2nd" in English; other languages' texts take the plain number.)
+    private static string Ordinal(int n) => !Localization.Language.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? n.ToString() : n + (n % 100 is 11 or 12 or 13 ? "th" : (n % 10) switch { 1 => "st", 2 => "nd", 3 => "rd", _ => "th" });
 
     // Possible Conflicts, at the bottom, out of the way (only when there are any): a line for each other mod - the calls
     // themselves in its tooltip. Calls both mods' hooks replaced (a conflict that happened: whose result the game got),

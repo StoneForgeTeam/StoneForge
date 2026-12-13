@@ -14,7 +14,8 @@ public sealed class LocalizationTests
         string previous = Localization.Language;
         try
         {
-            Localization.SetLanguage("ja-JP");
+            // (A language StoneForge has no file for.)
+            Localization.SetLanguage("nl-NL");
             Assert.Equal("Mods", Localization.Get("mods.title"));
             Assert.Equal("Author: Tiny Monster", Localization.Get("mods.author", "Tiny Monster"));
             Assert.Equal("unknown.key", Localization.Get("unknown.key"));

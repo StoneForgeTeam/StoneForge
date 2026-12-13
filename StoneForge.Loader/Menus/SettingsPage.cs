@@ -2,7 +2,9 @@ namespace StoneForge.Loader;
 
 /// <summary>A mod's settings (<see cref="ModSettings"/>) on its page in the Mods window: under a Settings
 /// header, each with the game's control for it - a checkbox, a slider, a dropdown, a text box - and a button
-/// putting them all back to their defaults. Changed, they're set (saved, and the mod told) at once.</summary>
+/// putting them all back to their defaults. Changed, they're set (saved, and the mod told) at once.
+/// <para>Labels, tooltips and a choice's options that are keys in the mod's Localization files are shown translated,
+/// in the language of the moment (the page is made again when it changes); any other text is shown as it is.</para></summary>
 internal static class SettingsPage
 {
     // Where a setting's control starts, right of its name; how wide it is (the game's Settings comboboxes',
@@ -19,29 +21,32 @@ internal static class SettingsPage
         if (shown.Count == 0)
             return;
         page.AddHeader(Localization.Get("settings.title"));
+        var texts = ModContext.Find(mod)?.Localization;
+        string T(string? text) => texts != null && !string.IsNullOrWhiteSpace(text) ? texts.GetTemplate(text) : text ?? "";
+        string? Tip(string? text) => text == null ? null : T(text);
         foreach (var setting in shown)
         {
             switch (setting)
             {
                 case ToggleSetting toggle:
-                    page.AddCheckbox(toggle.Label, toggle.Value, toggle.Tooltip).Changed += on => toggle.Value = on;
+                    page.AddCheckbox(T(toggle.Label), toggle.Value, Tip(toggle.Tooltip)).Changed += on => toggle.Value = on;
                     break;
                 case SliderSetting slider:
                 {
-                    var row = Row(page, slider);
+                    var row = Row(page, slider, T);
                     var control = row.Add(new UISlider(ControlX, 1, slider.Min, slider.Max, slider.Value, SliderWidth)
                     {
                         Step = slider.Step,
                         Format = slider.Format,
-                        Tooltip = slider.Tooltip,
+                        Tooltip = Tip(slider.Tooltip),
                     });
                     control.Changed += value => slider.Value = value;
                     break;
                 }
                 case ChoiceSetting choice:
                 {
-                    var row = Row(page, choice);
-                    var control = row.Add(new UIDropdown(choice.Options, ControlX, 0, ControlWidth, choice.Value) { Tooltip = choice.Tooltip });
+                    var row = Row(page, choice, T);
+                    var control = row.Add(new UIDropdown(choice.Options.Select(T).ToList(), ControlX, 0, ControlWidth, choice.Value) { Tooltip = Tip(choice.Tooltip) });
                     control.Changed += index => choice.Value = index;
                     break;
                 }
@@ -49,13 +54,13 @@ internal static class SettingsPage
                 {
                     // (Digits only - and a minus, if it can be below 0. Typed past its Max, it's its Max; below its Min
                     // or empty - as one's typed - it's left as it was, and Enter shows what it is.)
-                    var row = Row(page, number);
+                    var row = Row(page, number, T);
                     int digits = Math.Max(number.Min.ToString().Length, number.Max.ToString().Length);
                     var control = row.Add(new UITextBox(ControlX, 0, ControlWidth, number.Value.ToString())
                     {
                         MaxLength = digits,
                         Accepts = c => char.IsDigit(c) || (c == '-' && number.Min < 0),
-                        Tooltip = number.Tooltip,
+                        Tooltip = Tip(number.Tooltip),
                     });
                     control.TextChanged += typed =>
                     {
@@ -74,8 +79,8 @@ internal static class SettingsPage
                 }
                 case TextSetting text:
                 {
-                    var row = Row(page, text);
-                    var control = row.Add(new UITextBox(ControlX, 0, ControlWidth, text.Value) { MaxLength = text.MaxLength, Tooltip = text.Tooltip });
+                    var row = Row(page, text, T);
+                    var control = row.Add(new UITextBox(ControlX, 0, ControlWidth, text.Value) { MaxLength = text.MaxLength, Tooltip = Tip(text.Tooltip) });
                     control.TextChanged += value => text.Value = value;
                     break;
                 }
@@ -90,10 +95,10 @@ internal static class SettingsPage
     }
 
     // A row: the setting's name, its control right of it.
-    private static UIGroup Row(UIScrollArea page, ModSetting setting)
+    private static UIGroup Row(UIScrollArea page, ModSetting setting, Func<string?, string> text)
     {
-        var row = page.Add(new UIGroup(5, 0, RowWidth, 16) { Tooltip = setting.Tooltip });
-        row.Add(new UILabel(setting.Label, 0, 2, Draw.Muted));
+        var row = page.Add(new UIGroup(5, 0, RowWidth, 16) { Tooltip = setting.Tooltip == null ? null : text(setting.Tooltip) });
+        row.Add(new UILabel(text(setting.Label), 0, 2, Draw.Muted));
         return row;
     }
 }
