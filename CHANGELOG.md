@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **A game folder with non-English characters in its path no longer stops StoneForge at start.** The bridge's log lines
+  converted paths to the system code page, which throws on characters it can't show; they're UTF-8 now.
+
 - **Patching StoneShard.exe can't leave it half-written.** It's now patched as a copy and put in place once patched, and
   its backup (`StoneShard.exe.vanilla`) is written whole. Before, a stop part way could leave a broken exe that the next
   run backed up over the good copy.

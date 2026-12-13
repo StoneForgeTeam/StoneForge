@@ -115,6 +115,14 @@ static int CallStatus(AurieStatus status, const char* name)
 }
 static_assert(sizeof(NValue) == 32, "Managed/native NValue layout mismatch");
 
+// A path as UTF-8 text, for the log. (path::string() converts to the ANSI code page, and throws on a character it
+// has no mapping for - a game folder with one in its name would stop the bridge at its first log line.)
+static std::string PathText(const std::filesystem::path& path)
+{
+	auto text = path.u8string();
+	return std::string(text.begin(), text.end());
+}
+
 static void Log(const std::string& Line)
 {
 	if (g_Log.is_open())
@@ -1287,7 +1295,7 @@ static bool StartDotNet(const fs::path& DotnetDir)
 		Log("No .NET runtime found - install the .NET 10 Runtime");
 		return false;
 	}
-	Log("Using " + hostfxrPath.string());
+	Log("Using " + PathText(hostfxrPath));
 	HMODULE hostfxr = LoadLibraryW(hostfxrPath.c_str());
 	int rc = 0;
 	auto init = reinterpret_cast<hostfxr_initialize_for_runtime_config_fn>(GetProcAddress(hostfxr, "hostfxr_initialize_for_runtime_config"));
@@ -1396,7 +1404,7 @@ EXPORTED AurieStatus ModulePreinitialize(
 	fs::path patcher = gameDir / "dotnet" / "patcher" / "StoneForge.Patcher.exe";
 	if (!fs::exists(patcher))
 	{
-		Log("No " + patcher.string() + " - the game data isn't prepared for mods");
+		Log("No " + PathText(patcher) + " - the game data isn't prepared for mods");
 		return AURIE_SUCCESS;
 	}
 	std::wstring commandLine = L"\"" + patcher.wstring() + L"\" prepare \"" + gameDir.wstring() + L"\"";
@@ -1426,7 +1434,7 @@ EXPORTED AurieStatus ModuleInitialize(
 	fs::path dotnetDir = ModulePath.parent_path().parent_path() / "dotnet";
 	OpenLog(ModulePath);
 	g_Module = Module;
-	Log("StoneForge.Bridge starting, module at " + ModulePath.string() + (IsNativeBuild() ? " (native build)" : " (VM build)"));
+	Log("StoneForge.Bridge starting, module at " + PathText(ModulePath) + (IsNativeBuild() ? " (native build)" : " (VM build)"));
 
 	g_Yytk = YYTK::GetInterface();
 	if (!g_Yytk)
