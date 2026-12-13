@@ -1,6 +1,6 @@
 # StoneForge changes
 
-## Unreleased
+## 0.9.18 — Hot reload, mod permissions, safer saves and asset replacement
 
 - **Permissions for C# mods.** A mod can ask for specific ways out of StoneForge's sandbox in `mod.json`, instead of
   full access: `"permissions": ["network", "clipboard", "browser"]`. Like a trusted mod, it runs only once the player
