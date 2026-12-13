@@ -213,20 +213,30 @@ internal static class ModManager
             _namedFrames = 0;
             string folder = _folders[done];
             var timer = Stopwatch.StartNew();
-            var compiled = _compiles[done].Result;
-            // (A mod it requires not running - switched off, or it failed: it's switched off too, saying why.)
-            if (compiled.Manifest is { } manifest && compiled.Result.Assembly != null && Unmet(manifest) is { } unmet)
+            try
             {
-                if (Register(folder, manifest))
-                    SwitchOffFor(manifest.Id, manifest.Name, unmet);
-            }
-            else
-            {
-                var loaded = Instantiate(folder, compiled);
-                if (loaded == null)
-                    Startup.Failed++;
+                var compiled = _compiles[done].Result;
+                // (A mod it requires not running - switched off, or it failed: it's switched off too, saying why.)
+                if (compiled.Manifest is { } manifest && compiled.Result.Assembly != null && Unmet(manifest) is { } unmet)
+                {
+                    if (Register(folder, manifest))
+                        SwitchOffFor(manifest.Id, manifest.Name, unmet);
+                }
                 else
-                    LoadFolder(folder, loaded);
+                {
+                    var loaded = Instantiate(folder, compiled);
+                    if (loaded == null)
+                        Startup.Failed++;
+                    else
+                        LoadFolder(folder, loaded);
+                }
+            }
+            catch (Exception error)
+            {
+                // (Anything not caught on the way - the compile task itself faulting, say: this folder fails, and loading
+                // goes on. Otherwise it would throw again every frame, and the loading screen never go.)
+                Startup.Failed++;
+                Game.Log($"{Path.GetFileName(folder)}: not loaded - {(error is AggregateException { InnerException: { } inner } ? inner : error)}");
             }
             if (timer.Elapsed.TotalSeconds >= 1)
                 Game.Log($"{Path.GetFileName(folder)}: loading took {timer.Elapsed.TotalSeconds:0.0} s - the game waits while a mod's Load runs");
