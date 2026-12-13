@@ -227,13 +227,13 @@ internal sealed class ModsWindow : UISettingsWindow
         Gm.AudioPlaySound(on ? Sound.snd_checkbox_on : Sound.snd_checkbox_off, 4);
     }
 
-    private static bool IsEnabled(ModInfo mod) => ModRegistry.MayRun(mod.Id, mod.NeedsAllowing);
+    private static bool IsEnabled(ModInfo mod) => ModRegistry.MayRun(mod.Id, mod.Trusted, mod.Permissions);
 
     // Saved for the next start, and done now (next frame). (A trusted mod switched on is allowed; off, no longer.)
     private static void SetEnabled(ModInfo mod, bool enabled)
     {
         if (mod.NeedsAllowing)
-            ModRegistry.SetAllowed(mod.Id, enabled);
+            ModRegistry.SetAllowed(mod.Id, enabled, mod.Trusted, mod.Permissions);
         ModRegistry.SetEnabled(mod.Id, enabled);
         if (!mod.IsSml) ModManager.Request(mod.Id, enabled);
     }

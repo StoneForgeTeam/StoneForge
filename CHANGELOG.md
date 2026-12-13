@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Security: a mod can no longer give itself permissions or full access.** Before, a sandboxed mod could rewrite its own
+  `mod.json` (for example to `"trusted": true`) and get that on its next load without being asked, because the allow
+  list only recorded the mod's ID. Now mods can't write or delete their own `mod.json`, code (`.cs`, `.gml`) or
+  libraries (`.dll`). `mods.json` also records what each mod was allowed with (`Granted`), and a mod asking for more
+  than that needs allowing again. Mods allowed by an older StoneForge keep what they ask for now.
+
 - **New enemies and NPCs.** Mods can add their own kinds of unit: `ModEnemy` (enemies and animals) and `ModNpc`
   (people to talk to), each starting as one of the game's mob records under its own name, with its own stats
   (`SetStat("HP", 90)`), name and description (translatable), picture, corpse picture and extra skills.

@@ -269,7 +269,7 @@ internal static class ModManager
             ModRegistry.All.Add(Info(folder, manifest, false, $"Not loaded: mod ID \"{manifest.Id}\" is already used by {Path.GetFileName(taken.Folder)}", idSuffix: "@" + folderName));
             return false;
         }
-        bool enabled = ModRegistry.MayRun(manifest.Id, manifest.NeedsAllowing);
+        bool enabled = ModRegistry.MayRun(manifest.Id, manifest.Trusted, manifest.Permissions);
         ModRegistry.All.Add(Info(folder, manifest, enabled));
         if (enabled)
             return true;
@@ -291,7 +291,7 @@ internal static class ModManager
             var info = ModRegistry.All.FirstOrDefault(m => m.Id == id);
             return (id, info == null ? Missing(id)
                 : $"needs {info.Name} ({id}), which " + (info.Error != null || info.RuntimeError != null ? "didn't load"
-                    : info.NeedsAllowing && !ModRegistry.Allowed.Contains(id) ? "isn't allowed yet (it asks for " + (info.Trusted ? "full access" : "permissions") + ")"
+                    : !ModRegistry.IsAllowed(id, info.Trusted, info.Permissions) ? "isn't allowed yet (it asks for " + (info.Trusted ? "full access" : "permissions") + ")"
                     : "is switched off"));
         }
         return null;
@@ -405,7 +405,7 @@ internal static class ModManager
         if (Mods.Any(m => m.Id == id))
             return;
         var info = ModRegistry.All.FirstOrDefault(m => m.Id == id);
-        if (info != null && info.NeedsAllowing && !ModRegistry.Allowed.Contains(id))
+        if (info != null && !ModRegistry.IsAllowed(id, info.Trusted, info.Permissions))
         {
             Game.Log($"{info.Name}: asks for {(info.Trusted ? "full access" : "permissions")} - allow it in the Mods window first");
             return;
@@ -435,6 +435,14 @@ internal static class ModManager
         var compiled = precompiled ?? CompileSource(info.Folder, required => Mods.FirstOrDefault(m => m.Id == required) is { } running
             ? (running.Manifest, running.Image)
             : (ModRegistry.All.FirstOrDefault(m => m.Id == required) is { } other ? TryManifest(other.Folder) : null, null), "isn't loaded");
+        // (What it was compiled with - its mod.json as read for the compile - is what it runs with: checked against what the
+        // player allowed. Its mod.json may have changed since the start.)
+        if (compiled.Manifest is { } built && !ModRegistry.IsAllowed(built.Id, built.Trusted, built.Permissions))
+        {
+            Game.Log($"{info.Name}: now asks for {(built.Trusted ? "full access" : "permissions: " + string.Join(", ", built.Permissions))}"
+                + " - more than it was allowed; allow it again in the Mods window (after a restart)");
+            return;
+        }
         if (Instantiate(info.Folder, compiled) is not { } loaded)
             return;
         if (loaded.Manifest.Id != id)

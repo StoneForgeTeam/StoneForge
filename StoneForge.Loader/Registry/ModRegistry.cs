@@ -10,23 +10,30 @@ internal static class ModRegistry
     private static string ConfigPath => Path.Combine(Path.GetDirectoryName(typeof(Bridge).Assembly.Location)!, "mods.json");
     private static HashSet<string>? _disabled;
     private static HashSet<string>? _allowed;
+    private static Dictionary<string, string>? _granted;
 
     private sealed class Config
     {
         public List<string> Disabled { get; set; } = new();
         public List<string> Allowed { get; set; } = new();
+        // What each allowed mod was allowed with: "trusted", or the permissions ("clipboard,network"). A mod that later
+        // asks for more (its mod.json changed) needs allowing again.
+        public Dictionary<string, string> Granted { get; set; } = new();
     }
 
     private static void Read()
     {
         _disabled = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         _allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        _granted = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         try
         {
             if (File.Exists(ConfigPath) && JsonSerializer.Deserialize<Config>(File.ReadAllText(ConfigPath)) is { } config)
             {
                 _disabled.UnionWith(config.Disabled ?? new());
                 _allowed.UnionWith(config.Allowed ?? new());
+                foreach (var (id, grant) in config.Granted ?? new())
+                    _granted[id] = grant;
             }
         }
         catch (Exception e) { Game.Log("mods.json unreadable, every mod on (trusted ones not allowed): " + e.Message); }
@@ -43,8 +50,38 @@ internal static class ModRegistry
         }
     }
 
-    /// <summary>Whether a mod may run: switched on, and - if it's trusted - allowed.</summary>
-    internal static bool MayRun(string id, bool trusted) => !Disabled.Contains(id) && (!trusted || Allowed.Contains(id));
+    /// <summary>Whether a mod may run: switched on, and - if it asks for full access or permissions - allowed with at
+    /// least what it asks for now.</summary>
+    internal static bool MayRun(string id, bool trusted, IReadOnlyCollection<string>? permissions)
+        => !Disabled.Contains(id) && IsAllowed(id, trusted, permissions);
+
+    /// <summary>Whether a mod asking for this has been allowed it: nothing to allow, or allowed with at least as much.
+    /// (Allowed before what was allowed was kept - an older mods.json: what it asks for now, recorded.)</summary>
+    internal static bool IsAllowed(string id, bool trusted, IReadOnlyCollection<string>? permissions)
+    {
+        if (!trusted && permissions is not { Count: > 0 })
+            return true;
+        if (!Allowed.Contains(id))
+            return false;
+        if (_granted!.TryGetValue(id, out string? grant))
+            return Covers(grant, trusted, permissions);
+        _granted[id] = Grant(trusted, permissions);
+        Save();
+        return true;
+    }
+
+    internal static string Grant(bool trusted, IReadOnlyCollection<string>? permissions)
+        => trusted ? "trusted" : string.Join(",", (permissions ?? Array.Empty<string>()).Select(p => p.Trim().ToLowerInvariant()).Distinct().Order());
+
+    private static bool Covers(string grant, bool trusted, IReadOnlyCollection<string>? permissions)
+    {
+        if (grant == "trusted")
+            return true;
+        if (trusted)
+            return false;
+        var granted = grant.Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return (permissions ?? Array.Empty<string>()).All(p => granted.Contains(p.Trim()));
+    }
 
     internal static HashSet<string> Disabled
     {
@@ -121,20 +158,29 @@ internal static class ModRegistry
         Save();
     }
 
-    /// <summary>Allows a trusted mod to run (or takes that back), for this start and the next.</summary>
-    internal static void SetAllowed(string id, bool allowed)
+    /// <summary>Allows a mod asking for full access or permissions to run with what it asks for (or takes that back), for
+    /// this start and the next.</summary>
+    internal static void SetAllowed(string id, bool allowed, bool trusted, IReadOnlyCollection<string>? permissions)
     {
         Changes++;
+        _ = Allowed;
         if (allowed)
+        {
             Allowed.Add(id);
+            _granted![id] = Grant(trusted, permissions);
+        }
         else
+        {
             Allowed.Remove(id);
+            _granted!.Remove(id);
+        }
         Save();
     }
 
     private static void Save()
     {
-        var config = new Config { Disabled = Disabled.OrderBy(n => n).ToList(), Allowed = Allowed.OrderBy(n => n).ToList() };
+        var config = new Config { Disabled = Disabled.OrderBy(n => n).ToList(), Allowed = Allowed.OrderBy(n => n).ToList(),
+            Granted = _granted!.Where(g => Allowed.Contains(g.Key)).OrderBy(g => g.Key).ToDictionary(g => g.Key, g => g.Value) };
         File.WriteAllText(ConfigPath, JsonSerializer.Serialize(config, new JsonSerializerOptions { WriteIndented = true }));
     }
 }

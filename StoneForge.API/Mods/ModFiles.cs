@@ -5,7 +5,8 @@ namespace StoneForge;
 /// Stoneshard's data folder (%LOCALAPPDATA%\StoneShard - saves, settings). Writing: only in the data folder
 /// or the mod's own folder - never the game's files, the loader or other mods. A path that leaves those
 /// (.., a junction or link on the way, a device or stream name) is refused with
-/// <see cref="UnauthorizedAccessException"/>.</summary>
+/// <see cref="UnauthorizedAccessException"/>, as is writing or deleting the mod's own mod.json, code (.cs, .gml) or
+/// libraries (.dll).</summary>
 public sealed class ModFiles
 {
     // Most a single write may be: a mod filling the disk is stopped early.
@@ -117,8 +118,19 @@ public sealed class ModFiles
         }
         if (Directory.Exists(root) && File.GetAttributes(root).HasFlag(FileAttributes.ReparsePoint))
             throw new UnauthorizedAccessException($"Not allowed: {full} (goes through a link)");
+        if (write && root == ModFolder && IsProtected(full))
+            throw new UnauthorizedAccessException($"Not allowed: {full} (a mod can't change its own mod.json, code or libraries)");
         return full;
     }
+
+    // What a mod runs as and with: its mod.json (its permissions, whether it's trusted), its code and libraries. Written
+    // by the mod itself, it could give itself what the player never allowed.
+    private static readonly HashSet<string> ProtectedExtensions = new(StringComparer.OrdinalIgnoreCase)
+        { ".cs", ".csx", ".dll", ".exe", ".gml", ".csproj", ".props", ".targets", ".sln", ".slnx" };
+
+    internal static bool IsProtected(string path)
+        => Path.GetFileName(path).Equals("mod.json", StringComparison.OrdinalIgnoreCase)
+            || ProtectedExtensions.Contains(Path.GetExtension(path).TrimEnd('.', ' '));
 
     private static bool Inside(string full, string root)
     {
