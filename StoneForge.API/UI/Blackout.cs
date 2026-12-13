@@ -9,6 +9,7 @@ namespace StoneForge;
 /// ...
 /// Blackout.Hide();
 /// </code></summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class Blackout
 {
     private static Instance _overlay;

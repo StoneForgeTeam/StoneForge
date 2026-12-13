@@ -2,6 +2,7 @@ namespace StoneForge;
 
 /// <summary>A right-click menu as it opens (<see cref="ContextMenus.OnOpen"/>): what it's for, and its options - to add
 /// to, remove, rename or grey out. Only while the handler runs: the game builds the menu's buttons from it after.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class ContextMenu
 {
     private readonly Instance _menu;

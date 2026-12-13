@@ -2,6 +2,7 @@ namespace StoneForge;
 
 /// <summary>A text box, as the game's text input: click it to type (it takes GameMaker's typed text while it
 /// has the focus); Enter submits, Esc or a click elsewhere lets go.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public class UITextBox : UIElement
 {
     private static UITextBox? _focused;

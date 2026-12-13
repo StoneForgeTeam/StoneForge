@@ -1,6 +1,7 @@
 namespace StoneForge;
 
 /// <summary>A registered quest, with state kept in Stoneshard's saved questsDataMap. Game thread only.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class CustomQuest
 {
     internal readonly ModContext Context;
@@ -118,6 +119,7 @@ public sealed class ModQuests
     private readonly ModContext _context;
     internal ModQuests(ModContext context) => _context = context;
     /// <inheritdoc cref="Quests.Add(ModContext, QuestDefinition)"/>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public CustomQuest Add(QuestDefinition definition) => Quests.Add(_context, definition);
     /// <inheritdoc cref="Quests.OnStarted"/>
     public IDisposable OnStarted(Action<string> handler) => Quests.OnStarted(_context, handler);

@@ -3,6 +3,7 @@ namespace StoneForge;
 /// <summary>Visual effects: animations on units - the game's own sprites (<c>Sprite.s_weapondamage_electricity</c>)
 /// or a mod's (<see cref="ModContext.LoadSprite"/>, a strip of frames side by side) - following the unit, over
 /// it, as the game's own effect animations are.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class Fx
 {
     /// <summary>Plays an animation on a unit; null if there's no such unit (or the game data is missing the

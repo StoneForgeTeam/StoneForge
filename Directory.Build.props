@@ -6,6 +6,8 @@
     <Version>0.9.18</Version>
     <Product>StoneForge</Product>
     <Authors>failmelon</Authors>
+    <!-- StoneForge's own code uses its experimental APIs (SF0001) freely. -->
+    <NoWarn>$(NoWarn);SF0001</NoWarn>
   </PropertyGroup>
 
 </Project>

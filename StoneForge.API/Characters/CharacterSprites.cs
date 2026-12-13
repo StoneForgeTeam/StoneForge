@@ -2,6 +2,7 @@ namespace StoneForge;
 
 /// <summary>A character's sprites built from a <see cref="CharacterLook"/>: the five the game draws the player with
 /// (global.playerSpriteArray), each its animation frames. They're the caller's: <see cref="Dispose"/> deletes them.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class CharacterSprites : IDisposable
 {
     internal const int Count = 5;

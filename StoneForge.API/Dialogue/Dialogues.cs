@@ -1,6 +1,7 @@
 namespace StoneForge;
 
 /// <summary>Mod-authored conversations and topics in Stoneshard's native NPC dialogue system.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class Dialogues
 {
     private static readonly Dictionary<string, RegisteredDialogue> Registered = new(StringComparer.Ordinal);
@@ -46,6 +47,7 @@ public static class Dialogues
 }
 
 /// <summary>A registered dialogue tree using the game's conversation window.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class RegisteredDialogue
 {
     internal readonly ModContext Context;
@@ -149,6 +151,7 @@ internal sealed record DialogueTopic(Func<Instance, string> Text, int? Position)
 }
 
 /// <summary>Conversations accessed through <see cref="ModContext.Dialogues"/>: what's added goes with the mod.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class ModDialogues
 {
     private readonly ModContext _context;

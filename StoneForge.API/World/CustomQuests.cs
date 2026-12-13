@@ -9,6 +9,7 @@ public static partial class Quests
     private static int _lastRevision = -1;
 
     /// <summary>Adds a mod's saved quest without starting it. IDs are qualified by the mod.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static CustomQuest Add(ModContext context, QuestDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(context);

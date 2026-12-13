@@ -100,7 +100,9 @@ internal static class ModCompiler
             optimizationLevel: OptimizationLevel.Release,
             allowUnsafe: trusted,
             nullableContextOptions: NullableContextOptions.Enable,
-            metadataImportOptions: MetadataImportOptions.Public);
+            metadataImportOptions: MetadataImportOptions.Public,
+            // (Experimental APIs - SF0001 - are an error in an editor until the mod opts in; the game loads it anyway.)
+            specificDiagnosticOptions: new Dictionary<string, ReportDiagnostic> { ["SF0001"] = ReportDiagnostic.Suppress });
         var references = trusted
             ? TrustedReferences.Value.AddRange(Libraries(folder).Where(IsManaged).Select(f => MetadataReference.CreateFromFile(f)))
             : References.Value;

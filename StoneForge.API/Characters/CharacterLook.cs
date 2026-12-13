@@ -8,6 +8,7 @@ namespace StoneForge;
 /// <see cref="ToJson"/> / <see cref="FromJson"/> carry it elsewhere (another game: sprite ids are the same in every game
 /// from the same game data); <see cref="Build"/> makes another character's sprites from it - a companion, a mannequin,
 /// another player - by the game's own compositor.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed record CharacterLook(int FramesX, int FramesY, GmValue Ground, GmValue Body, IReadOnlyList<LookLayer> Layers)
 {
     // The compositor's globals, saved around a build and put back after.

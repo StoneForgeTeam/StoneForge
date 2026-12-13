@@ -2,6 +2,7 @@ namespace StoneForge;
 
 /// <summary>A tab in a <see cref="UITabStrip"/>: clicked - or <see cref="Open"/>ed - it's shown as the open one, and its
 /// strip's <see cref="UITabStrip.TabOpened"/> and its own <see cref="Opened"/> run.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public class UITab : UIElement
 {
     // A button sprite's rounded ends this wide; its frames 0 idle, 1 pressed, 2 lit - and open.

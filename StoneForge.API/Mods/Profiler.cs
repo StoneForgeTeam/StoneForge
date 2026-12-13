@@ -7,6 +7,7 @@ namespace StoneForge;
 /// and at worst over the last second, and how often it runs. StoneForge times all of that itself; a mod can also time its
 /// own parts (<see cref="Measure(ModContext, string, Action)"/>), listed under it. Nothing is timed while the overlay is
 /// off.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class Profiler
 {
     // (Averages over this long - tests: 0, every frame; a mod's parts listed at most.)

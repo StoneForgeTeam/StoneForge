@@ -4,6 +4,7 @@ namespace StoneForge;
 /// innkeeper... or a mod's <see cref="ModNpc"/>). Its prices are its multipliers on what it sells and what it pays
 /// (<see cref="SellingPrices"/>, <see cref="BuyingPrices"/>: set them in <see cref="Traders.OnPrices"/>, as the game
 /// works them out); its gold is what it can pay with while its trade window is open.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public readonly struct Trader : IEquatable<Trader>
 {
     internal Trader(Instance npc) => Npc = npc;
@@ -87,6 +88,7 @@ public readonly struct Trader : IEquatable<Trader>
 /// </code>
 /// Stock is the game's way: made when the trade window opens after the trader restocks (the game restocks each trader
 /// every few days), saved with it, sold at its prices.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class Traders
 {
     private sealed record Stock(ModContext Context, string Item, int Count, Func<Trader, bool>? At, ItemQuality Quality);
@@ -307,6 +309,7 @@ public static class Traders
 }
 
 /// <summary>Traders accessed through <see cref="ModContext.Traders"/>: what's registered goes with the mod.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class ModTraders
 {
     private readonly ModContext _context;
@@ -339,6 +342,7 @@ public sealed class ModTraders
 }
 
 /// <summary>A trade the player made with a trader (<see cref="Traders.OnBought"/>, <see cref="Traders.OnSold"/>).</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class TradeEvent
 {
     internal TradeEvent(Trader trader, Instance item, int price)
@@ -357,6 +361,7 @@ public sealed class TradeEvent
 }
 
 /// <summary>An item the player offers a trader, for a mod to decide whether it's bought (<see cref="Traders.Buys"/>).</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class TradeOffer
 {
     internal TradeOffer(Trader trader, Instance item)

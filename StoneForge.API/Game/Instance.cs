@@ -45,10 +45,12 @@ public readonly struct Instance : IEquatable<Instance>
     /// loot, decorations...). It's still in the world - it comes back when it's on screen again - but GameMaker's
     /// <c>with</c> and <c>instance_exists</c> skip it, and its own variables can't be read or set meanwhile: its
     /// built-ins can (<c>x</c>, <c>object_index</c>...). Keep a mod's data about it by its id, not on it.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public bool IsCulled => Id >= 0 && !Game.CallBuiltin("instance_exists", Id).AsBool && Culling.Contains(Id);
 
     /// <summary>Whether it has really left the world (destroyed, picked up): it neither exists nor is culled - where
     /// <see cref="Exists"/> is false for an instance that's only off screen.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public bool IsGone => Id >= 0 ? !Game.CallBuiltin("instance_exists", Id).AsBool && !Culling.Contains(Id) : !CanUsePointer;
 
     /// <summary>A mod's own variables on this instance, under names only that mod uses ("&lt;mod id&gt;__&lt;key&gt;":

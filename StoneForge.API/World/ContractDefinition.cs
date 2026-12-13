@@ -3,6 +3,7 @@ namespace StoneForge;
 /// <summary>A custom dungeon contract based on a game's contract template (e.g. bastion_Clearing).
 /// Keeps the game's settlement, dungeon, deadline and reward flow. Optional objectives replace the template's
 /// goals between entering the dungeon and returning for the reward.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class ContractDefinition
 {
     public ContractDefinition(string key, string basedOn, string title, string description)

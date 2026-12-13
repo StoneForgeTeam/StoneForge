@@ -10,6 +10,7 @@ namespace StoneForge;
 /// tabs.SetTabs("General", "Advanced");
 /// tabs.Tabs[0].Open();
 /// </code></summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public class UITabStrip : UIElement
 {
     private readonly List<UITab> _tabs = new();

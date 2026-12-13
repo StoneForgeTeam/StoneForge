@@ -30,6 +30,7 @@ namespace StoneForge;
 /// (<see cref="UIScrollArea"/>, <see cref="UITabStrip"/>, <see cref="UIButtonRow"/>...). <see cref="UISettingsWindow"/>
 /// is one laid out as the game's Settings menu. Each <see cref="Open"/> empties <see cref="Content"/> and builds it
 /// anew.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public class UIWindow : UIElement
 {
     // Open windows; and each one's stand-in in the game's escape list (o_stonemod_modal), by its id.

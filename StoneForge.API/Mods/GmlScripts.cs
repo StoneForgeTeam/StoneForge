@@ -2,6 +2,7 @@ namespace StoneForge;
 
 /// <summary>Runtime gateway for generated GML bindings (a mod's <c>Gml</c> class). GML runs directly in the game,
 /// outside the C# mod restrictions. Use the generated class instead of calling this yourself.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class GmlScripts
 {
     // By mod folder name; its owner is the mod (its ID) loaded from that folder.

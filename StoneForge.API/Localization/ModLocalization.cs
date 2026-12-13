@@ -159,6 +159,7 @@ public sealed class ModLocalization
     /// <summary>Refreshes a target immediately and whenever translations change. Use a callback that does not
     /// capture the target; the weak reference allows discarded controls to be collected. Dispose what it returns to
     /// stop refreshing it.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public IDisposable Bind<T>(T target, Action<T> refresh) where T : class
     {
         ArgumentNullException.ThrowIfNull(target);

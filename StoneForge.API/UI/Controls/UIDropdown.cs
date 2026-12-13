@@ -2,6 +2,7 @@ namespace StoneForge;
 
 /// <summary>A dropdown, as the game's Settings comboboxes: shows the chosen option; click it for the list
 /// (drawn over everything), pick one with the mouse (the wheel scrolls a long list).</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public class UIDropdown : UIElement
 {
     private int _selected = -1;

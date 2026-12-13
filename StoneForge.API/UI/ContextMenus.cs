@@ -8,6 +8,7 @@ namespace StoneForge;
 /// ContextMenus.Add(context, "Follow", target => target.Get("object_index").AsInt == myObject, target => Follow(target));
 /// ContextMenus.OnOpen(context, menu => menu.Remove("Explore"));
 /// </code></example>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class ContextMenus
 {
     // (The game's: the menu, and its buttons.)

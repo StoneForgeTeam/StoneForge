@@ -1,6 +1,7 @@
 namespace StoneForge;
 
 /// <summary>A custom contract template registered by a mod. Its instances use the game's native contract list.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class CustomContractType
 {
     internal readonly ModContext Context;
@@ -16,6 +17,7 @@ public sealed class CustomContractType
 }
 
 /// <summary>One generated contract: accepting and claiming rewards follow the game's own scripts.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class CustomContract
 {
     private readonly CustomContractType _type;
@@ -99,6 +101,7 @@ public sealed class CustomContract
 
 /// <summary>Contracts accessed through <see cref="ModContext.Contracts"/>: the mod's custom contract definitions, which
 /// go with the mod.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class ModContracts
 {
     private readonly ModContext _context;

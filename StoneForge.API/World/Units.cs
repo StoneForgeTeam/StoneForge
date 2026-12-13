@@ -56,6 +56,7 @@ public static class Units
     /// <summary>Whether a unit may take a cell in the position grid: it's free, or it's the unit's own. Another unit there
     /// (the player, an area unit, for a moment) would be overwritten in it, and the game would then read the wrong unit
     /// there.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static bool CanTake(Instance unit, Cell cell)
     {
         if (Current() is not { } grids)
@@ -73,6 +74,7 @@ public static class Units
     /// grid and the position grid (and a big unit's extra cells). Its drawn x / y follow only for a jump of more than two
     /// cells - for a short move, it walks there by its own step - or always with <paramref name="snap"/> (a unit drawn
     /// from elsewhere, which never walks). Check <see cref="CanTake"/> first: this takes the cell whoever's on it.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static void Move(Instance unit, Cell cell, bool snap = false)
     {
         if (Current() is { } grids)
@@ -82,6 +84,7 @@ public static class Units
     /// <summary>As <see cref="Move(Instance, Cell, bool)"/>, with the room's grids already found
     /// (<see cref="Current"/>) and whether it's a big unit (is_poly_cell: it never changes) if that's known - for moving
     /// many units.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static void Move(Instance unit, Cell cell, Grids grids, bool? poly = null, bool snap = false)
     {
         if (!unit.Exists)
@@ -154,6 +157,7 @@ public static class Units
 
     /// <summary>The free cell nearest one, for <paramref name="unit"/> to stand on, as the game finds one (its collision
     /// grid: scr_mpgridFindNearestFreeCell); null if there's none, or no game.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static Cell? NearestFreeCell(Instance unit, Cell cell)
     {
         if (Current() is not { } grids)
@@ -218,6 +222,7 @@ public static class Units
 
     /// <summary>Gives a unit one of the game's mob records (scr_param: its type, stats, resistances, icons - "Caravan
     /// Dummy", "Bandit Thug"...), as the game sets a mob up.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static void SetRecord(Instance unit, string record) => Game.CallScript("scr_param", unit, record);
 
     /// <summary>Whether a unit is the player, as the game tells (is_player: the player's character, whichever object
@@ -226,16 +231,19 @@ public static class Units
 
     /// <summary>Ends a unit's turn, as its own actions end it (scr_unitTurnNext), after <paramref name="delay"/> frames
     /// (the game's TurnDelay; null: it, or 3 for a unit out of sight, as the game does).</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static void EndTurn(Instance unit, double? delay = null)
         => Game.CallScript("scr_unitTurnNext", unit, delay ?? (unit.Get("visible").AsBool ? Game.Global["TurnDelay"].AsReal : 3));
 
     /// <summary>How many units the player's list of units to run each turn holds (-1 with no player).</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static int TurnsCount()
         => Player() is { IsNone: false } player && player.Get("enemylist").AsDsList is { } units ? units.Count : -1;
 
     /// <summary>Takes units out of the player's list of units to run each turn (o_player's enemylist): their AI isn't run
     /// - a unit another game runs. With <paramref name="betweenTurnsOnly"/>, only between turns (its enemy_iteration 0),
     /// never while the turn walks the list.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static void RemoveFromTurns(Func<Instance, bool> remove, bool betweenTurnsOnly = true)
     {
         Instance player = Player();
@@ -249,6 +257,7 @@ public static class Units
     /// <summary>Gives units back their own turns: their AI on, and in the player's list of units to run each turn again
     /// (each once) - units another game ran, now ours to run. Their references to units that are gone (a target they
     /// fought while the other game ran them) are cleared first. False with no player.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static bool ReturnToTurns(IEnumerable<Instance> units)
     {
         Instance player = Player();

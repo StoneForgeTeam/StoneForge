@@ -6,6 +6,7 @@ namespace StoneForge;
 /// <code>
 /// GameDialogs.Confirm(context, "Leave the game?", () => Rooms.ToMainMenu());
 /// </code></summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class GameDialogs
 {
     private sealed record Open(string Mod, Instance Panel, Action OnYes, Action? OnNo);

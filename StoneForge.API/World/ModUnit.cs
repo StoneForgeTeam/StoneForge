@@ -11,6 +11,7 @@ namespace StoneForge;
 /// <para>Each one is the game's own object for its record (a wolf's o_wolf), with the mod's record in place of the
 /// game's: what the game does with that object - its AI, its sounds, its attacks - it does with this. Saved and loaded
 /// with the place it's in, it stays this kind; with its mod gone, it loads as the game's.</para></summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public abstract class ModUnit
 {
     private readonly Dictionary<string, string> _stats = new(StringComparer.Ordinal);
@@ -146,6 +147,7 @@ public abstract class ModUnit
 /// }
 /// // In Load: context.UnitTypes.Add(new FrostWolf());
 /// </code></summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public abstract class ModEnemy : ModUnit
 {
     /// <summary>A type starting as <paramref name="basedOn"/>, a record in the game's mob table ("Wolf").</summary>
@@ -173,6 +175,7 @@ public abstract class ModEnemy : ModUnit
 ///     public Hermit() : base("Hermit") { DisplayName = "Old Hermit"; Sprite = "hermit.png"; }
 /// }
 /// </code></summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public abstract class ModNpc : ModUnit
 {
     /// <summary>An NPC type starting as a village peasant (<paramref name="female"/>: a woman) with the game's NPC

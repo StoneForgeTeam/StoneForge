@@ -3,6 +3,7 @@ namespace StoneForge;
 /// <summary>Registers a synchronous static void method as a selectable dialogue action, named modid:key.
 /// The method takes no arguments, or one <see cref="DialogOptionContext"/>.</summary>
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = false)]
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class DialogOptionAttribute : Attribute
 {
     public DialogOptionAttribute(string key) { ModIdentity.CheckKey(key, "dialogue action"); Key = key; }
@@ -11,6 +12,7 @@ public sealed class DialogOptionAttribute : Attribute
 }
 
 /// <summary>The mod and native NPC conversation whose code option the player selected.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class DialogOptionContext
 {
     internal DialogOptionContext(ModContext mod, string id, Instance speaker, Instance panel)

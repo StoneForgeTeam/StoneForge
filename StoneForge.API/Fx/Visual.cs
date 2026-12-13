@@ -1,6 +1,7 @@
 namespace StoneForge;
 
 /// <summary>An animation playing on a unit (<see cref="Fx.Play(GameInstance, int, FxOptions?)"/>).</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class Visual
 {
     internal Visual(int id) => Id = id;

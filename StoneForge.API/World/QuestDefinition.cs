@@ -1,6 +1,7 @@
 namespace StoneForge;
 
 /// <summary>A named objective in a custom quest or contract. Progress is supplied by the mod's game events.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class QuestObjective
 {
     public QuestObjective(string key, string text, int targetCount = 1)
@@ -20,6 +21,7 @@ public sealed class QuestObjective
 }
 
 /// <summary>A custom quest definition. Register it during Load with context.Quests.Add.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class QuestDefinition
 {
     public QuestDefinition(string key, string title, string description)

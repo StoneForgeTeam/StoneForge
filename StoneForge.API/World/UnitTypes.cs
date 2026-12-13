@@ -9,6 +9,7 @@ namespace StoneForge;
 /// <c>SetStat</c>s) and each one of it the game's object for that record, given the mod's record as it's made: the
 /// game's own Create reads it, so its stats, name and faction are the game's way. Saved with its place, it's marked
 /// with its type, and loads as it again.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class UnitTypes
 {
     private sealed class Entry
@@ -475,6 +476,7 @@ public static class UnitTypes
 }
 
 /// <summary>Unit types accessed through <see cref="ModContext.UnitTypes"/>: registrations belong to that context.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class ModUnitTypes
 {
     private readonly ModContext _context;

@@ -8,6 +8,7 @@ namespace StoneForge;
 /// foreach (var effect in UnitEffects.On(enemy).Where(e => e.Shown))
 ///     Game.Log($"{effect.Name}: {effect.Duration} turns");
 /// </code></summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class UnitEffects
 {
     private static readonly Dictionary<int, (string Name, bool Shown, bool Harmful)> Kinds = new();

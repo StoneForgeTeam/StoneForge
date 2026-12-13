@@ -1,6 +1,7 @@
 namespace StoneForge;
 
 /// <summary>How an animation plays (<see cref="Fx.Play(GameInstance, int, FxOptions?)"/>).</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class FxOptions
 {
     /// <summary>Frames per game frame (the game's effects mostly play at 0.5).</summary>

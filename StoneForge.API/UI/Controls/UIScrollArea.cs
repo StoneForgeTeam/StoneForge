@@ -5,6 +5,7 @@ namespace StoneForge;
 /// with the game's scrollbar at its right - the wheel over it, the arrows, the thumb (drag it) and the track.
 /// <see cref="UISettingsWindow.Page"/> is one; <see cref="AddHeader"/>, <see cref="AddText"/>... fill it as a settings
 /// page.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public class UIScrollArea : UIElement
 {
     // The scrollbar beside the content (as the settings menu's): its track's width, the thumb's height, the

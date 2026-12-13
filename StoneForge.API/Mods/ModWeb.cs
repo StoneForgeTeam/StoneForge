@@ -5,6 +5,7 @@ namespace StoneForge;
 
 /// <summary>What a web request got: its HTTP status (0 if it never got an answer), the body as text, and why it failed
 /// (null if it got an answer).</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed record WebResponse(int Status, string Body, string? Error)
 {
     /// <summary>Whether it got an answer with a 2xx status.</summary>
@@ -16,6 +17,7 @@ public sealed record WebResponse(int Status, string Body, string? Error)
 /// <c>done</c> on the game's thread, at the start of a frame, as any of the mod's handlers (its errors caught and shown
 /// as theirs). http and https only, 30 seconds at most, answers up to 8 MB. A request still under way when the mod is
 /// switched off is dropped.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class ModWeb
 {
     internal const string Permission = "network";
@@ -78,6 +80,7 @@ public sealed class ModWeb
 
 /// <summary>The system clipboard's text, for a mod with the "clipboard" permission (mod.json
 /// <c>"permissions": ["clipboard"]</c>, allowed by the player).</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class ModClipboard
 {
     internal const string Permission = "clipboard";

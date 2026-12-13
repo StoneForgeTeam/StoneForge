@@ -1,6 +1,7 @@
 namespace StoneForge;
 
 /// <summary>One transient conversation. Save persistent outcomes through quests or ModData, not in State.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public sealed class DialogueConversation
 {
     internal readonly RegisteredDialogue Dialogue;

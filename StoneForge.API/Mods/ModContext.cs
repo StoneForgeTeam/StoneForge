@@ -79,9 +79,11 @@ public sealed class ModContext
     public ModSkills Skills { get; }
 
     /// <summary>The mod's kinds of unit - enemies, animals, NPCs (<see cref="ModEnemy"/>, <see cref="ModNpc"/>).</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public ModUnitTypes UnitTypes { get; }
 
     /// <summary>Traders: what they sell, their prices, what they buy, and the player's trades with them.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public ModTraders Traders { get; }
 
     /// <summary>The mod's own game objects (<see cref="GameObject"/>).</summary>
@@ -90,8 +92,10 @@ public sealed class ModContext
     /// <summary>Custom saved quests owned by this mod.</summary>
     public ModQuests Quests { get; }
     /// <summary>Custom contracts owned by this mod.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public ModContracts Contracts { get; }
     /// <summary>Branching NPC conversations owned by this mod.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public ModDialogues Dialogues { get; }
 
     /// <summary>The other mods running now, to find one by its ID and use what it offers (<see cref="ModList"/>; its
@@ -117,15 +121,18 @@ public sealed class ModContext
     }
 
     /// <summary>Web requests - with the "network" permission (mod.json "permissions"), which the player allows.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public ModWeb Web => _web ??= new ModWeb(this);
     private ModWeb? _web;
 
     /// <summary>The clipboard's text - with the "clipboard" permission (mod.json "permissions").</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public ModClipboard Clipboard => _clipboard ??= new ModClipboard(this);
     private ModClipboard? _clipboard;
 
     /// <summary>Opens an http or https page in the player's browser - with the "browser" permission (mod.json
     /// "permissions").</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public void OpenUrl(string url)
     {
         if (!Manifest.Has("browser"))

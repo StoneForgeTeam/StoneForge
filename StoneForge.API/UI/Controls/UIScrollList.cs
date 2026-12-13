@@ -3,6 +3,7 @@ namespace StoneForge;
 /// <summary>A list of elements stacked top to bottom (add them as children), scrolled a row at a time with
 /// the wheel or the game's scrollbar, which shows when they don't all fit. Rows that don't fit aren't drawn,
 /// so give it rows that are each shorter than the list.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public class UIScrollList : UIElement
 {
     private const double BarWidth = 11, ArrowSize = 9, ThumbHeight = 21;

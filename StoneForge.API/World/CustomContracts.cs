@@ -14,6 +14,7 @@ public static partial class Contracts
 
     /// <summary>Adds a mod's custom contract to the game's generation pool, deferred until its tables are loaded. IDs are
     /// qualified by the mod.</summary>
+    [System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
     public static CustomContractType Add(ModContext context, ContractDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(context); ArgumentNullException.ThrowIfNull(definition);

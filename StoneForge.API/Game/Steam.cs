@@ -1,6 +1,7 @@
 namespace StoneForge;
 
 /// <summary>Steam, as the game sees it.</summary>
+[System.Diagnostics.CodeAnalysis.Experimental(Experiments.Id, UrlFormat = Experiments.Url)]
 public static class Steam
 {
     /// <summary>The logged-in player's 32-bit Steam account ID; zero when Steam is unavailable.</summary>
