@@ -26,15 +26,39 @@ internal sealed record ModClassDeclaration(string Key, string BaseType, string? 
     /// objects stay so saves with them still load once their mod's gone. By key, the mods' winning; sorted.</summary>
     public static List<ModClassDeclaration> WithKnown(List<ModClassDeclaration> declared, string knownFile)
     {
-        var byKey = new SortedDictionary<string, ModClassDeclaration>(StringComparer.Ordinal);
+        // (By kind and key: a mod's skill and consumable - or object - can share a key, each its own object. What
+        // never gets an object - items, units, buffs, windows - isn't kept, so it can't take a key from one that does.)
+        var byKey = new SortedDictionary<(string Kind, string Key), ModClassDeclaration>(Comparer<(string Kind, string Key)>.Create((a, b) =>
+        {
+            int byKeyFirst = string.CompareOrdinal(a.Key, b.Key);
+            return byKeyFirst != 0 ? byKeyFirst : string.CompareOrdinal(a.Kind, b.Kind);
+        }));
         if (File.Exists(knownFile))
             foreach (string line in File.ReadAllLines(knownFile))
-                if (Parse(line) is { } known)
-                    byKey[known.Key] = known;
+                if (Parse(line) is { } known && KindOf(known.BaseType) is { } knownKind)
+                    byKey[(knownKind, known.Key)] = known;
         foreach (var declaration in declared)
-            byKey[declaration.Key] = declaration;
+            if (KindOf(declaration.BaseType) is { } kind)
+                byKey[(kind, declaration.Key)] = declaration;
         return byKey.Values.ToList();
     }
+
+    // StoneForge's own bases that take a key but never get an object in the game data.
+    private static readonly HashSet<string> NoObject = new(StringComparer.Ordinal)
+    {
+        "ModItem", "Weapon", "Armor", "ModBuff", "ModUnit", "ModEnemy", "ModNpc", "ModSetting", "ModSkillBase",
+        "DialogueDefinition", "CustomQuest", "CustomContractType",
+    };
+
+    /// <summary>What kind of object a declaration gets: "skill" (ModSkill, ModPassive), "object" (GameObject),
+    /// "consumable" (Consumable, or a game consumable's class) - or null, none (an item, unit, buff, UI element...).</summary>
+    internal static string? KindOf(string baseType) => baseType switch
+    {
+        "ModSkill" or "ModPassive" => "skill",
+        "GameObject" => "object",
+        _ when NoObject.Contains(baseType) || (baseType.StartsWith("UI", StringComparison.Ordinal) && baseType.Length > 2 && char.IsUpper(baseType[2])) => null,
+        _ => "consumable",
+    };
 
     /// <summary>The ones of a kind the game data now has objects for, kept for every build after.</summary>
     public static void Remember(string knownFile, List<ModClassDeclaration> added)

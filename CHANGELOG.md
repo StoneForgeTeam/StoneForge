@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **A mod's skill, consumable and object can share a key.** Before, the patcher merged them by key alone, so one of a
+  `ModSkill("fireball")` and a `Consumable("fireball")` got no game object. Items, units, buffs and UI windows no longer
+  take part at all (they never get an object), so they can't knock one out either.
 - **Saves holding a removed mod's consumables load cleanly.** Before, each stack popped up the game's "no stats" box
   and had no weight or price, unless the mod was switched off while the game was running. Now, at start, every
   consumable the game data has an object for whose mod isn't loaded gets a stand-in row (a copy of the game consumable

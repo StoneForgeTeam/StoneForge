@@ -49,6 +49,40 @@ public class DeclarationTests
         finally { Directory.Delete(mods, true); }
     }
 
+    [Fact]
+    public void A_skill_and_a_consumable_can_share_a_key()
+    {
+        string mods = Path.Combine(Path.GetTempPath(), "StoneForgeDeclarations-" + Guid.NewGuid().ToString("N"));
+        string known = Path.Combine(mods, "known.txt");
+        try
+        {
+            Mod(mods, "Fire", """{ "id": "fire", "name": "Fire", "version": "1" }""",
+                "class Ball : ModSkill { public Ball() : base(\"fireball\", \"jolt\") { } }\n"
+                + "class Scroll : Consumable { public Scroll() : base(\"fireball\", \"scroll_fire\") { } }\n"
+                + "class Ghost : GameObject { public Ghost() : base(\"fireball\", \"o_enemy\") { } }\n"
+                + "class Sword : Weapon { public Sword() : base(\"fireball\", \"Sword\") { } }\n"
+                + "class Win : UIWindow { public Win() : base(\"fireball\") { } }");
+            File.WriteAllLines(known, new[] { "old__gone|Consumable|wine", "fire__fireball|Consumable|wine" });
+            var all = ModClassDeclaration.WithKnown(ModClassDeclaration.Declared(mods), known);
+            Assert.Equal(new[] { ("fire__fireball", "Consumable", "scroll_fire"), ("fire__fireball", "GameObject", "o_enemy"), ("fire__fireball", "ModSkill", "jolt"), ("old__gone", "Consumable", "wine") },
+                all.Select(d => (d.Key, d.BaseType, d.BasedOn ?? "")));
+        }
+        finally { Directory.Delete(mods, true); }
+    }
+
+    [Theory]
+    [InlineData("ModSkill", "skill")]
+    [InlineData("ModPassive", "skill")]
+    [InlineData("GameObject", "object")]
+    [InlineData("Consumable", "consumable")]
+    [InlineData("Wine", "consumable")]
+    [InlineData("UIntegrity", "consumable")]
+    [InlineData("Weapon", null)]
+    [InlineData("ModBuff", null)]
+    [InlineData("ModNpc", null)]
+    [InlineData("UIWindow", null)]
+    public void Kinds(string baseType, string? kind) => Assert.Equal(kind, ModClassDeclaration.KindOf(baseType));
+
     private static void Mod(string mods, string folder, string? manifest, string source)
     {
         string dir = Path.Combine(mods, folder);
