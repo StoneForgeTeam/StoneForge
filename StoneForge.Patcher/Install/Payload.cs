@@ -24,26 +24,144 @@ internal static class Payload
     }
 
     /// <summary>The release's files copied into the game (over an older StoneForge), what it no longer ships
-    /// removed, the manifest written.</summary>
+    /// removed, the manifest written. All or nothing: every file it replaces or removes is backed up first
+    /// (dotnet\stoneforge-backup\), and put back if anything fails - or, if the install was stopped (killed, power
+    /// lost), at the next start (<see cref="RepairInterrupted"/>).</summary>
     public static void Install(string releaseRoot, GameFolder game)
     {
+        RepairInterrupted(game);
         var files = Directory.GetFiles(releaseRoot, "*", SearchOption.AllDirectories)
             .Select(f => Path.GetRelativePath(releaseRoot, f))
             .OrderBy(f => f, StringComparer.OrdinalIgnoreCase)
             .ToList();
         var earlier = ReadManifest(game);
-        foreach (string file in files)
+        var dropped = earlier.Except(files, StringComparer.OrdinalIgnoreCase).ToList();
+        string manifest = Path.GetRelativePath(game.Dir, game.Manifest);
+        Backup(game, files.Concat(dropped).Append(manifest).Distinct(StringComparer.OrdinalIgnoreCase).ToList(), files);
+        int removed = 0;
+        try
         {
-            string target = Path.Combine(game.Dir, file);
-            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-            File.Copy(Path.Combine(releaseRoot, file), target, overwrite: true);
+            foreach (string file in files)
+                Replace(Path.Combine(releaseRoot, file), Path.Combine(game.Dir, file));
+            foreach (string file in dropped)
+                removed += Delete(Path.Combine(game.Dir, file)) ? 1 : 0;
+            Directory.CreateDirectory(game.Mods);
+            string written = game.Manifest + ".new";
+            File.WriteAllLines(written, files);
+            File.Move(written, game.Manifest, overwrite: true);
         }
-        int dropped = 0;
-        foreach (string file in earlier.Except(files, StringComparer.OrdinalIgnoreCase))
-            dropped += Delete(Path.Combine(game.Dir, file)) ? 1 : 0;
-        Directory.CreateDirectory(game.Mods);
-        File.WriteAllLines(game.Manifest, files);
-        PatcherConsole.Log($"Copied StoneForge's {files.Count} files into {game.Dir}" + (dropped > 0 ? $" (and removed {dropped} it no longer uses)" : ""));
+        catch (Exception e)
+        {
+            PatcherConsole.Log("The install failed (" + e.Message + ") - putting back the StoneForge that was there...");
+            Restore(game);
+            throw;
+        }
+        DeleteBackup(game);
+        PatcherConsole.Log($"Copied StoneForge's {files.Count} files into {game.Dir}" + (removed > 0 ? $" (and removed {removed} it no longer uses)" : ""));
+    }
+
+    private static string BackupDir(GameFolder game) => Path.Combine(game.Dotnet, "stoneforge-backup");
+    // Written once the backup's complete, deleted once the install is: there while files are being replaced.
+    private static string Incomplete(GameFolder game) => Path.Combine(BackupDir(game), "install-incomplete");
+
+    /// <summary>An install that was stopped part way (its backup still marked incomplete): the files from before it,
+    /// put back. Run at each start (run) and before each install. Whether it put anything back.</summary>
+    public static bool RepairInterrupted(GameFolder game)
+    {
+        if (!File.Exists(Incomplete(game)))
+        {
+            // (A backup that never got as far as being complete: nothing was replaced yet.)
+            if (Directory.Exists(BackupDir(game)))
+                DeleteBackup(game);
+            return false;
+        }
+        PatcherConsole.Show();
+        PatcherConsole.Log("An install or update of StoneForge was stopped part way - putting back the StoneForge that was there...");
+        Restore(game);
+        return true;
+    }
+
+    // Each file there now (or, moved out of the way by the updater because it was in use, its .old) copied into the
+    // backup, with the lists of what was backed up and what the install adds; then marked complete.
+    internal static void Backup(GameFolder game, List<string> touched, List<string> installing)
+    {
+        string dir = BackupDir(game);
+        if (Directory.Exists(dir))
+            Directory.Delete(dir, recursive: true);
+        Directory.CreateDirectory(dir);
+        var kept = new List<string>();
+        foreach (string file in touched)
+        {
+            string path = Path.Combine(game.Dir, file);
+            string? from = File.Exists(path) ? path : File.Exists(path + ".old") ? path + ".old" : null;
+            if (from == null)
+                continue;
+            string to = Path.Combine(dir, "files", file);
+            Directory.CreateDirectory(Path.GetDirectoryName(to)!);
+            File.Copy(from, to, overwrite: true);
+            kept.Add(file);
+        }
+        File.WriteAllLines(Path.Combine(dir, "kept.txt"), kept);
+        File.WriteAllLines(Path.Combine(dir, "added.txt"), installing.Except(kept, StringComparer.OrdinalIgnoreCase));
+        File.WriteAllText(Incomplete(game), DateTime.UtcNow.ToString("o"));
+    }
+
+    // The backup put back: what it kept copied back, what the install added removed. A file that can't be is logged,
+    // and the rest still done.
+    private static void Restore(GameFolder game)
+    {
+        string dir = BackupDir(game);
+        int failed = 0;
+        void Try(string what, Action action)
+        {
+            try { action(); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                failed++;
+                PatcherConsole.Log($"  couldn't put back {what}: {e.Message}");
+            }
+        }
+        foreach (string file in ReadLines(Path.Combine(dir, "added.txt")))
+            Try(file, () => Delete(Path.Combine(game.Dir, file)));
+        foreach (string file in ReadLines(Path.Combine(dir, "kept.txt")))
+            Try(file, () => Replace(Path.Combine(dir, "files", file), Path.Combine(game.Dir, file)));
+        if (failed == 0)
+        {
+            DeleteBackup(game);
+            PatcherConsole.Log("Put back the StoneForge that was installed before.");
+        }
+        else
+            PatcherConsole.Log($"{failed} file(s) couldn't be put back - the backup stays in {dir}, and is tried again at the next start.");
+    }
+
+    private static IEnumerable<string> ReadLines(string file) => File.Exists(file) ? File.ReadAllLines(file).Where(l => l.Length > 0) : Array.Empty<string>();
+
+    private static void DeleteBackup(GameFolder game)
+    {
+        try
+        {
+            // (The mark first: a backup half deleted is never taken for one to put back.)
+            if (File.Exists(Incomplete(game)))
+                File.Delete(Incomplete(game));
+            if (Directory.Exists(BackupDir(game)))
+                Directory.Delete(BackupDir(game), recursive: true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+    }
+
+    /// <summary>A file put in place whole or not at all: copied beside it, then renamed over it. One in use (a running
+    /// exe, its loaded DLLs) renamed out of the way to .old first (deleted at the next start).</summary>
+    internal static void Replace(string source, string target)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        string written = target + ".new";
+        File.Copy(source, written, overwrite: true);
+        try { File.Move(written, target, overwrite: true); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            File.Move(target, target + ".old", overwrite: true);
+            File.Move(written, target);
+        }
     }
 
     /// <summary>Everything StoneForge installed, gone (mods\ and the loader's settings kept). What's in use - this
@@ -61,6 +179,7 @@ internal static class Payload
             try { Delete(path); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { inUse.Add(path); }
         }
+        DeleteBackup(game);
         RemoveEmptyFolders(game);
         if (inUse.Count > 0)
             DeleteAfterExit(inUse, game);

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **A stopped update can't leave StoneForge half installed.** The installer backs up every file it replaces or
+  removes (`dotnet\stoneforge-backup\`), replaces each one whole (copy beside, then rename), and puts the backup back if
+  anything fails. If the install is killed or the power goes, the next start puts it back. During an auto-update there's
+  now always a patcher at Steam's launch option path.
 - **Security: auto-updates are checked before they're installed.** The patcher compares the downloaded release zip
   with the SHA-256 GitHub lists for it, and doesn't install it if they differ or GitHub lists none.
 - **Security: a mod can no longer give itself permissions or full access.** Before, a sandboxed mod could rewrite its own

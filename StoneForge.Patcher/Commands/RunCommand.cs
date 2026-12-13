@@ -17,6 +17,9 @@ internal static class RunCommand
         if (command.Length == 0)
             throw new ArgumentException("usage: StoneForge.Patcher run [--update] <the game's exe> [its arguments] (as Steam's launch option: run %command%)");
         var game = new GameFolder(Path.GetDirectoryName(Path.GetFullPath(command[0]))!);
+        // (An update stopped part way: the StoneForge from before it put back, before anything runs.)
+        try { Payload.RepairInterrupted(game); }
+        catch (Exception e) { PatcherConsole.Log("Couldn't check for a stopped install: " + e.Message); }
         Updater.RemoveLeftovers(game);
         if (update && File.Exists(game.AurieCore))
             Updater.Run(game);

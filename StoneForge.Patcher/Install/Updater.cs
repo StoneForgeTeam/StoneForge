@@ -157,7 +157,7 @@ internal static class Updater
     private static CancellationToken Cancel(TimeSpan after) => new CancellationTokenSource(after).Token;
 
     // Windows lets a running exe and its loaded DLLs be renamed, not overwritten: each the installer couldn't replace,
-    // renamed.
+    // renamed, and a copy put where it was.
     private static List<(string From, string To)> MoveInUseAside(GameFolder game)
     {
         var moved = new List<(string, string)>();
@@ -171,6 +171,9 @@ internal static class Updater
             if (File.Exists(aside))
                 File.Delete(aside);
             File.Move(file, aside);
+            // (A copy back in its place - not in use, so the installer can replace it - so there's always a patcher
+            // there for Steam's launch option, whenever this is stopped.)
+            File.Copy(aside, file);
             moved.Add((file, aside));
         }
         return moved;
@@ -191,7 +194,7 @@ internal static class Updater
     {
         foreach (var (from, to) in moved)
             if (!File.Exists(from))
-                File.Move(to, from);
+                File.Copy(to, from);
     }
 
     // The installer in this console, nobody asked to press a key (its input closed).
