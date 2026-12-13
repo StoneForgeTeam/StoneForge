@@ -7,7 +7,8 @@ https://github.com/ModShardTeam/ModShardLauncher/tree/35fec305aaa2b676b054db5d76
 
 The hash below pins the actual bundled binary. It is a different build from the older local MSL install with
 revision `2703478b5b1272e41d3c78fe6170a9b3cea26984`; those binaries must not share a checksum entry.
-The legacy UndertaleModLib and UndertaleModTool binaries are retained unchanged from the MSL install.
+The legacy UndertaleModLib and UndertaleModTool binaries are retained unchanged from the MSL install. They're GPL-3.0
+too, and their source is the UndertaleModTool that MSL builds with at the revision above.
 
 | File | SHA-256 |
 | --- | --- |
