@@ -29,6 +29,7 @@ internal static class GameDataBuilder
         var skills = ModClassDeclaration.WithKnown(declared, game.KnownSkills);
         var objects = ModClassDeclaration.WithKnown(declared, game.KnownObjects);
         var gml = GmlCatalog.Read(game.Mods);
+        var sounds = ModSoundReplacements.Read(game);
         var sml = SmlCatalog.Read(game.Mods, Path.Combine(game.Dotnet, "mods.json"));
         var metadata = new Dictionary<string, SmlMetadata>();
         string smlState = Path.Combine(game.Dotnet, SmlCatalog.StateFile);
@@ -45,8 +46,9 @@ internal static class GameDataBuilder
         }
         var smlRuntime = SmlRuntimeSelection.Select(game, sml);
         sml = smlRuntime.OrderPackages(sml);
+        bool manageAudio = smlRuntime.Enhanced || sounds.Any;
         string smlKey = SmlCatalog.Fingerprint(sml) + (sml.Any(p => p.Enabled) ? SmlPatches.HostKey() + smlRuntime.Key : "")
-            + SmlAudioFiles.Fingerprint(game, smlRuntime.Enhanced);
+            + SmlAudioFiles.Fingerprint(game, manageAudio) + sounds.Fingerprint;
         string key = Key(newBase ? game.Data : game.BaseData, hooks, consumables, skills, objects) + gml.Fingerprint + smlKey;
         if (!newBase && key == builtFrom && File.Exists(Path.Combine(game.Dotnet, "stoneforge-gml.txt")) && File.Exists(game.HookedScripts) && File.Exists(Path.Combine(game.Dotnet, SmlCatalog.StateFile)))
         {
@@ -57,7 +59,7 @@ internal static class GameDataBuilder
         }
 
         PatcherConsole.Show();
-        using var audio = new SmlAudioFiles(game, smlRuntime.Enhanced);
+        using var audio = new SmlAudioFiles(game, manageAudio);
         PatcherConsole.Log("Updating Stoneshard's game data for mods - once, until the mods or the game change...");
         UndertaleData? gameData = null;
         if (newBase)
@@ -122,6 +124,12 @@ internal static class GameDataBuilder
             ModGmlPatches.Apply(editor, gml);
         }
 
+        if (sounds.Any)
+        {
+            int replaced = sounds.Apply(gameData, audio);
+            PatcherConsole.Log($"  {replaced} of the game's sound(s) replaced by mods");
+        }
+
         string temp = game.Data + ".tmp";
         PatcherConsole.Log("Saving game data...");
         using (var output = File.Create(temp))
@@ -130,7 +138,7 @@ internal static class GameDataBuilder
         File.Delete(temp);
         // Audio outputs and their preserved originals now contribute to the stable next-start key.
         smlKey = SmlCatalog.Fingerprint(sml) + (sml.Any(p => p.Enabled) ? SmlPatches.HostKey() + smlRuntime.Key : "")
-            + SmlAudioFiles.Fingerprint(game, smlRuntime.Enhanced);
+            + SmlAudioFiles.Fingerprint(game, manageAudio) + sounds.Fingerprint;
         key = Key(game.BaseData, hooks, consumables, skills, objects) + gml.Fingerprint + smlKey;
         File.WriteAllLines(Path.Combine(game.Dotnet, "stoneforge-gml.txt"),
             new[] { Stamp(game.Data) }.Concat(gml.Projects.Values.Select(p => p.Name + "|" + p.Fingerprint)));

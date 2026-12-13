@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Mods can replace the game's own sprites and sounds, and use their own fonts** (`ModContext.Assets`), on par with
+  MSL Enhanced's asset loaders.
+  - **Sprites**, while the game runs, on both branches: `Assets.ReplaceSprite("s_name", "file.png")`, or simply a file
+    `Assets\Replace\Sprites\s_name.png`, applied as the mod loads (a strip of the game's frame count, its origin
+    kept). The game's picture comes back when the mod is switched off, and two mods replacing one sprite unwind in
+    whatever order they're switched off.
+  - **Sounds**: `Assets.Sound("click")` plays `Assets\Sounds\click.ogg`. To replace one of the game's sounds, put
+    `Assets\Replace\Sounds\snd_name.ogg` in the mod: the patcher writes it into the game's audio group file (where
+    nearly all of its sounds are), from the preserved original, and puts the original back when the file or the mod
+    goes. Ogg for the game's compressed sounds, WAV for its uncompressed ones; mods switched off aren't included.
+  - **Fonts**: `Assets.Font("font.ttf", 12)` and pixel fonts from a strip of glyphs (`Assets.SpriteFont`), released
+    when the mod is switched off.
+  - Not shaders: the game on Windows runs them compiled for Direct3D, which needs GameMaker's own shader compiler.
+
 - **MSL mods are patched in StoneForge's own sandbox.** The helper that runs MSL and MSL Enhanced packages' code
   while patching now runs confined by Windows: in a job that allows it no other processes and caps its memory
   (16 GB), with no access to the clipboard or other programs' windows, and at low integrity, so it can write only

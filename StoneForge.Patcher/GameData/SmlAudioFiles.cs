@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 namespace StoneForge.Patcher;
 
 // Audio groups, fonts and shader exports are rebuilt from preserved originals. The helper sees staging files only.
+// (Kept for MSL Enhanced's audio, and for the game's sounds C# mods replace: ModSoundReplacements.)
 internal sealed class SmlAudioFiles : IDisposable
 {
     private sealed record Entry(bool Original, string Written);
@@ -38,10 +39,10 @@ internal sealed class SmlAudioFiles : IDisposable
         catch (ArgumentException error) { throw new InvalidDataException("Duplicate MSL resource state entries.", error); }
     }
 
-    internal static string Fingerprint(GameFolder game, bool enhanced)
+    internal static string Fingerprint(GameFolder game, bool manage)
     {
         string state = Path.Combine(game.Dotnet, "msl-audio.json");
-        if (!enhanced && !File.Exists(state)) return "";
+        if (!manage && !File.Exists(state)) return "";
         var managed = ReadState(game);
         var files = Groups(game.Dir).Concat(managed.Keys.Select(n => IsGroup(n) ? Path.Combine(game.Dir, n) : Path.Combine(game.UserData, n)).Where(File.Exists))
             .Concat(managed.Keys.Select(n => Path.Combine(game.Dotnet, "msl-audio-base", n)).Where(File.Exists))
@@ -49,13 +50,14 @@ internal sealed class SmlAudioFiles : IDisposable
         return string.Join("|", files.Select(p => Path.GetRelativePath(game.Dir, p) + ":" + SmlRuntimeSelection.Hash(p)));
     }
 
-    internal SmlAudioFiles(GameFolder game, bool enhanced = false)
+    // manage: the groups are to be rebuilt (MSL Enhanced is running, or mods replace the game's sounds).
+    internal SmlAudioFiles(GameFolder game, bool manage = false)
     {
         _game = game;
         _previous = ReadState(game);
         _work = Path.Combine(game.Dotnet, "msl-work", "audio-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Path.Combine(_work, "clean"));
-        if (!enhanced && _previous.Count == 0) return;
+        if (!manage && _previous.Count == 0) return;
         try
         {
             foreach (string name in Groups(game.Dir).Select(Path.GetFileName).Cast<string>().Concat(_previous.Keys).Distinct(StringComparer.OrdinalIgnoreCase))
@@ -117,6 +119,34 @@ internal sealed class SmlAudioFiles : IDisposable
                 File.Copy(source, target);
                 _patched[name] = target;
             }
+    }
+
+    /// <summary>An audio group rewritten here (C# mods' replaced sounds): from what MSL made of it, or its clean
+    /// original - changed by <paramref name="edit"/>, and committed with the rest. What edit returns (0: nothing changed,
+    /// nothing written). 0 if there's no such group.</summary>
+    internal int Rewrite(string name, Func<UndertaleModLib.UndertaleData, int> edit)
+    {
+        string? source = _patched.GetValueOrDefault(name) ?? _clean.GetValueOrDefault(name);
+        if (source == null)
+        {
+            PatcherConsole.Log($"  {name} isn't there - its sounds can't be replaced");
+            return 0;
+        }
+        UndertaleModLib.UndertaleData group;
+        using (var input = File.OpenRead(source))
+            group = UndertaleModLib.UndertaleIO.Read(input, (_, _) => { }, _ => { });
+        using (group)
+        {
+            int changed = edit(group);
+            if (changed == 0)
+                return 0;
+            Directory.CreateDirectory(Path.Combine(_work, "patched"));
+            string target = Path.Combine(_work, "patched", name + ".stoneforge");
+            using (var output = File.Create(target))
+                UndertaleModLib.UndertaleIO.Write(output, group, _ => { });
+            _patched[name] = target;
+            return changed;
+        }
     }
 
     internal void Commit(string? data = null)

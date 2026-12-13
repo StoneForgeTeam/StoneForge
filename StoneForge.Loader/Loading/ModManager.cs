@@ -442,6 +442,8 @@ internal static class ModManager
             GmlRuntime.Activate(folder, id);
             if (manifest.Trusted) Game.Log($"WARNING: {name}: {ModsWindow.TrustedWarning}");
             if (GmlRuntime.ContainsGml(folder)) Game.Log($"WARNING: {name}: {ModsWindow.GmlWarning}");
+            // (The game's sprites it replaces by folder - Assets\Replace\Sprites - before its own code runs.)
+            modContext.Assets.ApplyReplacements();
             MainMenu.BeginLoad();
             EscMenu.BeginLoad();
             try { mod.Load(modContext); }

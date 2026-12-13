@@ -12,6 +12,9 @@ public abstract unsafe class FakeGame : IDisposable
 
     protected static bool Alive = true, Fail, ReplaceFails;
     protected static int Reads, Adds, Replaces;
+    // Sprite copies made (sprite_duplicate: ids from 700 up), and pictures put back (sprite_assign: target <- source).
+    protected static int Duplicates;
+    protected static readonly List<(int Target, int Source)> Assigned = new();
     protected static readonly List<string> Calls = new();
     // Consumable instances for cleanup tests: instance id -> object index (null: not modelled).
     protected static Dictionary<int, int>? ConsumableInstances;
@@ -910,6 +913,8 @@ public abstract unsafe class FakeGame : IDisposable
             case "asset_get_index": result->Real = 1; break;
             case "sprite_add": Adds++; result->Real = 99; break;
             case "sprite_replace": Replaces++; result->Real = args[0].Real; break;
+            case "sprite_duplicate": result->Real = 700 + Duplicates++; break;
+            case "sprite_assign": Assigned.Add(((int)args[0].Real, (int)args[1].Real)); break;
         }
         return 1;
     }

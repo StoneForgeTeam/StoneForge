@@ -104,6 +104,10 @@ public sealed class ModContext
         return ModContent.LoadSprite(Id, full, frames, xOrigin, yOrigin);
     }
 
+    /// <summary>The game's own sprites replaced, the mod's sounds by name, its fonts (see <see cref="ModAssets"/>).</summary>
+    public ModAssets Assets => _assets ??= new ModAssets(this);
+    private ModAssets? _assets;
+
     /// <summary>Loads an OGG stream from Assets. Stops and releases it when the mod unloads. -1 if missing.</summary>
     public int LoadSound(string relativePath)
     {
