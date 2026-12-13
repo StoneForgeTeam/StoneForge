@@ -25,3 +25,17 @@ public class UpdaterDigestTests
         finally { File.Delete(file); }
     }
 }
+
+public class UpdaterPolicyTests
+{
+    [Theory]
+    [InlineData("1.0.0", "1.0.1", true)]
+    [InlineData("1.0.0", "1.4.2", true)]
+    [InlineData("1.9.0", "2.0.0", false)]
+    [InlineData("1.2.0", "1.1.0", false)]
+    [InlineData("0.9.12", "0.9.13", true)]
+    [InlineData("0.9.18", "0.10.0", false)]
+    [InlineData("0.9.18", "1.0.0", false)]
+    public void Installs_within_the_major_version_from_1_0(string installed, string latest, bool installs)
+        => Assert.Equal(installs, Updater.AutoInstalls(Version.Parse(installed), Version.Parse(latest)));
+}

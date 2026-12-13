@@ -214,7 +214,7 @@ internal static unsafe class Hooks
             throw new ArgumentException("A script hook needs a before or an after handler.");
         // A hook on a script the game data doesn't hook would never be called: said at once, not left silent.
         if (mod != LoaderId && Hookable != null && !Hookable.Contains(scriptName))
-            throw new ArgumentException($"{scriptName} isn't hookable: add [assembly: HookScript(nameof(Scripts.{scriptName}))] to the mod "
+            throw new ArgumentException($"{scriptName} isn't hookable: add [assembly: HookScript(\"{scriptName}\")] to the mod "
                 + "(any of its files), then restart the game - the game data is rebuilt with it hookable.", nameof(scriptName));
         if (!Scripts.TryGetValue(scriptName, out var list))
         {

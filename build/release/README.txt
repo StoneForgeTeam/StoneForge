@@ -85,7 +85,7 @@ To also keep StoneForge up to date, add --update before %command%:
     "<Stoneshard>\dotnet\patcher\StoneForge.Patcher.exe" run --update %command%
 
 As the game starts, it checks GitHub for a newer release (at most once an hour) and installs it if it's the same
-minor version (0.9.12 to 0.9.13). A new minor version (0.10.0) can need mods updated, so it's only announced. If
+major version (1.0.0 to 1.2.1). A new major version (2.0.0) can need mods updated, so it's only announced. If
 the check or the install fails, the game starts with what's installed.
 
 

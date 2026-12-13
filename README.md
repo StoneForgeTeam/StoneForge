@@ -38,8 +38,8 @@ automatically, set Stoneshard's launch options in Steam (right-click Stoneshard 
 ```
 
 To also keep StoneForge up to date, add `--update` before `%command%`. As the game starts, it checks GitHub for a newer
-release (at most once an hour) and installs it if it's the same minor version, such as 0.9.12 to 0.9.13. A new minor
-version, such as 0.10.0, can need mods updated, so it's only announced. If the check or the install fails, the game
+release (at most once an hour) and installs it if it's the same major version, such as 1.0.0 to 1.2.1. A new major
+version, such as 2.0.0, can need mods updated, so it's only announced. If the check or the install fails, the game
 starts with what's installed.
 
 ```

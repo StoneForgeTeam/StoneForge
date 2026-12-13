@@ -8,8 +8,8 @@ using System.Text.Json;
 namespace StoneForge.Patcher;
 
 /// <summary>run --update: before the game starts, StoneForge's latest release on GitHub installed over this one, if it's
-/// newer. Only within the same minor version (0.9.x to a later 0.9.x): a new minor version can change the API mods are
-/// built against, so it's only announced. The download is checked against the SHA-256 GitHub lists for it, and not
+/// newer. Only within the same major version (1.x to a later 1.x; before 1.0, the same minor version): a new major
+/// version can change the API mods are built against, so it's only announced. The download is checked against the SHA-256 GitHub lists for it, and not
 /// installed without one. Asked at most once an hour. Whatever goes wrong - offline, GitHub slow, a
 /// failed install - the game starts with what's installed.</summary>
 internal static class Updater
@@ -62,7 +62,7 @@ internal static class Updater
 
         PatcherConsole.Show();
         string page = release.RootElement.TryGetProperty("html_url", out var url) ? url.GetString() ?? "" : "";
-        if (latest.Major != installed.Major || latest.Minor != installed.Minor)
+        if (!AutoInstalls(installed, latest))
         {
             PatcherConsole.Log($"StoneForge {Short(latest)} is out (you have {Short(installed)}). It may need your mods updated too,");
             PatcherConsole.Log($"so it isn't installed automatically - get it from {page}");
@@ -137,6 +137,12 @@ internal static class Updater
         using var stream = File.OpenRead(file);
         return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant();
     }
+
+    /// <summary>Whether an update is installed by itself: within the same major version from 1.0 on (1.0.0 to 1.4.2 -
+    /// StoneForge keeps mods built against 1.x working through 1.x); before 1.0, within the same minor version (0.9.12
+    /// to 0.9.13). Anything else can need mods updated, so it's only announced.</summary>
+    internal static bool AutoInstalls(Version installed, Version latest)
+        => latest > installed && latest.Major == installed.Major && (installed.Major >= 1 || latest.Minor == installed.Minor);
 
     private static Version Installed()
     {

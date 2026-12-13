@@ -1,7 +1,7 @@
 namespace StoneForge;
 
 /// <summary>One of the game's GML scripts (generated as <c>Scripts.scr_atr</c>...) - every function, those defined in
-/// another script's file too. Hooking it needs the mod to declare it: <c>[assembly: HookScript(nameof(Scripts.scr_atr))]</c>.</summary>
+/// another script's file too. Hooking it needs the mod to declare it: <c>[assembly: HookScript("scr_atr")]</c>.</summary>
 public sealed class Script
 {
     /// <summary>Its name in the game.</summary>

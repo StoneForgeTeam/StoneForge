@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **From 1.0, auto-updates install within the same major version** (1.0.0 to 1.2.1). Before 1.0 it was the same minor
+  version. A new major version is only announced.
+
 - **A switched-off mod is let go.** Its context stayed registered by its ID, so its web replies still ran after it was
   switched off (or went to its reloaded copy), and its code and data stayed in memory. Now it's forgotten when it's
   switched off or fails to load, and a web reply only reaches the copy of the mod that sent the request.
