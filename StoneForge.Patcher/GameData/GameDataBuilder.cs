@@ -25,9 +25,9 @@ internal static class GameDataBuilder
         bool newBase = !File.Exists(game.BaseData) || Stamp(game.Data) != written;
         var hooks = ModSources.DeclaredHooks(game.Mods);
         var declared = ModClassDeclaration.Declared(game.Mods);
-        var consumables = ModClassDeclaration.WithKnown(declared, game.KnownConsumables);
-        var skills = ModClassDeclaration.WithKnown(declared, game.KnownSkills);
-        var objects = ModClassDeclaration.WithKnown(declared, game.KnownObjects);
+        var consumables = ModClassDeclaration.WithKnown(declared, game.KnownConsumables, "consumable");
+        var skills = ModClassDeclaration.WithKnown(declared, game.KnownSkills, "skill");
+        var objects = ModClassDeclaration.WithKnown(declared, game.KnownObjects, "object");
         var gml = GmlCatalog.Read(game.Mods);
         var sounds = ModSoundReplacements.Read(game);
         var sml = SmlCatalog.Read(game.Mods, Path.Combine(game.Dotnet, "mods.json"));

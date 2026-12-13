@@ -57,15 +57,23 @@ public class DeclarationTests
         try
         {
             Mod(mods, "Fire", """{ "id": "fire", "name": "Fire", "version": "1" }""",
-                "class Ball : ModSkill { public Ball() : base(\"fireball\", \"jolt\") { } }\n"
+                "class Ball : ChainLightning { public Ball() : base(\"fireball\") { } }\n"
                 + "class Scroll : Consumable { public Scroll() : base(\"fireball\", \"scroll_fire\") { } }\n"
                 + "class Ghost : GameObject { public Ghost() : base(\"fireball\", \"o_enemy\") { } }\n"
                 + "class Sword : Weapon { public Sword() : base(\"fireball\", \"Sword\") { } }\n"
-                + "class Win : UIWindow { public Win() : base(\"fireball\") { } }");
-            File.WriteAllLines(known, new[] { "old__gone|Consumable|wine", "fire__fireball|Consumable|wine" });
-            var all = ModClassDeclaration.WithKnown(ModClassDeclaration.Declared(mods), known);
-            Assert.Equal(new[] { ("fire__fireball", "Consumable", "scroll_fire"), ("fire__fireball", "GameObject", "o_enemy"), ("fire__fireball", "ModSkill", "jolt"), ("old__gone", "Consumable", "wine") },
-                all.Select(d => (d.Key, d.BaseType, d.BasedOn ?? "")));
+                + "class Win : UIWindow { public Win() : base(\"fireball\") { } }\n"
+                + "class Ale : Wine { public Ale() : base(\"ale\") { } }\n"
+                + "class Zap : ModSkill { public Zap() : base(\"zap\", \"jolt\") { } }");
+            var declared = ModClassDeclaration.Declared(mods);
+            File.WriteAllLines(known, new[] { "old__gone|Consumable|wine", "fire__fireball|Consumable|wine", "fire__ale|Beer|" });
+            Assert.Equal(new[] { "fire__ale|Wine|", "fire__ale|Beer|", "fire__fireball|Consumable|scroll_fire", "old__gone|Consumable|wine" },
+                ModClassDeclaration.WithKnown(declared, known, "consumable").Select(d => d.ToString()));
+            File.WriteAllLines(known, new[] { "fire__zap|ModSkill|jolt", "fire__old|Jolt|" });
+            Assert.Equal(new[] { "fire__ale|Wine|", "fire__fireball|ChainLightning|", "fire__old|Jolt|", "fire__zap|ModSkill|jolt" },
+                ModClassDeclaration.WithKnown(declared, known, "skill").Select(d => d.ToString()));
+            File.Delete(known);
+            Assert.Equal(new[] { "fire__fireball|GameObject|o_enemy" },
+                ModClassDeclaration.WithKnown(declared, known, "object").Select(d => d.ToString()));
         }
         finally { Directory.Delete(mods, true); }
     }
@@ -75,8 +83,9 @@ public class DeclarationTests
     [InlineData("ModPassive", "skill")]
     [InlineData("GameObject", "object")]
     [InlineData("Consumable", "consumable")]
-    [InlineData("Wine", "consumable")]
-    [InlineData("UIntegrity", "consumable")]
+    [InlineData("Wine", "class")]
+    [InlineData("ChainLightning", "class")]
+    [InlineData("UIntegrity", "class")]
     [InlineData("Weapon", null)]
     [InlineData("ModBuff", null)]
     [InlineData("ModNpc", null)]
