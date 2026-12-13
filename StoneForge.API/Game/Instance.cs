@@ -10,7 +10,8 @@ public readonly struct Instance : IEquatable<Instance>
     internal readonly IntPtr Pointer;
     // (Stored plus one, so default(Instance) - a field never set - is none, not instance id 0.)
     private readonly int _idPlusOne;
-    internal int Id => _idPlusOne - 1;
+    /// <summary>The game's instance ID (what <see cref="FromId"/> takes), or -1 for none or an instance without one.</summary>
+    public int Id => _idPlusOne - 1;
     private readonly CallbackLifetime? _lifetime;
     internal unsafe Instance(IntPtr pointer)
     {
@@ -129,8 +130,10 @@ public readonly struct Instance : IEquatable<Instance>
     /// <summary>This instance as the typed wrapper <typeparamref name="T"/>.</summary>
     public T As<T>() where T : GameInstance, new() => GameInstance.Wrap<T>(this);
 
-    public bool Equals(Instance other) => Pointer == other.Pointer && Id == other.Id;
+    // The same instance however it was got - by its ID (FromId, Persist) or from the game (a hook's self): by ID when
+    // both have one, otherwise by pointer.
+    public bool Equals(Instance other) => Id >= 0 || other.Id >= 0 ? Id == other.Id : Pointer == other.Pointer;
     public override bool Equals(object? obj) => obj is Instance other && Equals(other);
-    public override int GetHashCode() => HashCode.Combine(Pointer, Id);
+    public override int GetHashCode() => Id >= 0 ? Id : Pointer.GetHashCode();
     public override string ToString() => Pointer != IntPtr.Zero ? $"Instance 0x{Pointer:X}" : Id >= 0 ? $"Instance id {Id}" : "Instance (none)";
 }

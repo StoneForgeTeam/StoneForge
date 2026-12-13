@@ -9,6 +9,13 @@ change in a minor release. See *Compatibility and versions* in the docs for what
 
 ### Breaking changes for mods
 
+- **Two `Instance`s of the same instance are equal however they were got**, by ID (`Instance.FromId`, `Persist`) or
+  from the game (a hook's `self`), so one instance is one dictionary key. `Instance.Id` is public.
+- **`Draw.Sprite` takes the same arguments for a sprite number as for a game `Sprite`:** frame, then x and y scale,
+  colour and alpha. The number overload used to take scale first, so `Draw.Sprite(sprite, x, y, 2)` meant frame 2 for
+  one and scale 2 for the other.
+- **`GameObject.Instances` is now `AllInstances`.** Inside a `GameObject` subclass the property hid the static
+  `Instances` class, so `Instances.All(...)` didn't compile there.
 - **Some things that were public for StoneForge's own use are now internal:** `HookConflict` and `HookOverlap`, the
   static `Localization.Get` (StoneForge's own text: a mod's is `context.Localization.Get`), and `MainMenu` /
   `EscMenu.RestoreButtons`, which reset every mod's buttons. `RemoveTickable` stops only the calling mod's own, and
