@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Hot reload for mod developers.** With `"hotReload": true` in `dotnet\stoneforge.json`, a running mod whose files
+  change - its C#, `mod.json`, `Assets` or `Localization` - is compiled again in the background and, if it compiles,
+  switched off and on with the new code while you play (the mods that require it come back with it). If it doesn't
+  compile, the running one is kept and the errors go to the log; either way the game's action log says so. Script
+  hooks it newly declares, its GML and replaced sounds still need the game started again.
+
 - **Mods can replace the game's own sprites and sounds, and use their own fonts** (`ModContext.Assets`), on par with
   MSL Enhanced's asset loaders.
   - **Sprites**, while the game runs, on both branches: `Assets.ReplaceSprite("s_name", "file.png")`, or simply a file

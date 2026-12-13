@@ -16,6 +16,9 @@ internal static class LoaderOptions
             // (Windows with the stack trace when a mod throws or C# crashes the game: on unless turned off.)
             if (json.RootElement.TryGetProperty("errorWindows", out var windows) && windows.ValueKind == JsonValueKind.False)
                 ErrorWindows.Enabled = false;
+            // (For mod developers: mods reloaded as their files change - HotReload. Off unless turned on.)
+            if (json.RootElement.TryGetProperty("hotReload", out var reload) && reload.ValueKind == JsonValueKind.True)
+                HotReload.Enabled = true;
         }
         catch (Exception e) { Game.Log("stoneforge.json unreadable; using defaults: " + e.Message); }
     }
