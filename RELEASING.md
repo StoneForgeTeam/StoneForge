@@ -6,25 +6,25 @@ Releases are built and published by the [Release workflow](.github/workflows/rel
 
 To publish a release:
 
-1. Set `<Version>` in `Directory.Build.props`, for example `0.2.0`.
-2. Add a `## 0.2.0 — <title>` section to [CHANGELOG.md](CHANGELOG.md). Its text becomes the release notes.
+1. Set `<Version>` in `Directory.Build.props`, for example `1.1.0`.
+2. Add a `## 1.1.0 — <title>` section to [CHANGELOG.md](CHANGELOG.md). Its text becomes the release notes.
 3. Merge to `main`, then tag the merged commit and push the tag:
 
    ```powershell
    git fetch origin
-   git tag v0.2.0 origin/main
-   git push origin v0.2.0
+   git tag v1.1.0 origin/main
+   git push origin v1.1.0
    ```
 
-The workflow checks that the tag matches `Directory.Build.props`, builds, runs both test projects (failing if the integration tests have no game data), and publishes `StoneForge-<version>.zip` with the changelog notes. Versions with a suffix such as `0.2.0-beta.1` are published as pre-releases. Follow the run under **Actions**; it stays queued until the runner is online.
+The workflow checks that the tag matches `Directory.Build.props`, builds, runs both test projects (failing if the integration tests have no game data), and publishes `StoneForge-<version>.zip` with the changelog notes. Versions with a suffix such as `1.1.0-beta.1` are published as pre-releases. Follow the run under **Actions**; it stays queued until the runner is online.
 
-To fix a failed release, use **Re-run jobs**. If the fix needs a new commit, merge it, then move the tag to it and push it again:
+To fix a failed release, use **Re-run jobs**. If the fix needs a new commit, merge it, then move the tag to it and push it again. Only do this for a release that failed before it was published: once players can have it, the updater may already have installed it, so publish the fix as a new version (1.1.1) instead.
 
 ```powershell
 git fetch origin
-git tag -f v0.2.0 origin/main
-git push origin :refs/tags/v0.2.0
-git push origin v0.2.0
+git tag -f v1.1.0 origin/main
+git push origin :refs/tags/v1.1.0
+git push origin v1.1.0
 ```
 
 ## Release runner
