@@ -132,10 +132,18 @@ internal static class GameDataBuilder
 
         string temp = game.Data + ".tmp";
         PatcherConsole.Log("Saving game data...");
-        using (var output = File.Create(temp))
-            UndertaleIO.Write(output, gameData, _ => { });
-        audio.Commit(temp);
-        File.Delete(temp);
+        try
+        {
+            using (var output = File.Create(temp))
+                UndertaleIO.Write(output, gameData, _ => { });
+            audio.Commit(temp);
+        }
+        finally
+        {
+            // (Gone however that ends: a failed write leaves the game data as it was, and no 160 MB .tmp beside it.)
+            if (File.Exists(temp))
+                File.Delete(temp);
+        }
         // Audio outputs and their preserved originals now contribute to the stable next-start key.
         smlKey = SmlCatalog.Fingerprint(sml) + (sml.Any(p => p.Enabled) ? SmlPatches.HostKey() + smlRuntime.Key : "")
             + SmlAudioFiles.Fingerprint(game, manageAudio) + sounds.Fingerprint;

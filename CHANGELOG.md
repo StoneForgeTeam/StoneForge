@@ -88,6 +88,7 @@ change in a minor release. See *Compatibility and versions* in the docs for what
 
 ### Fixes
 
+- **A failed game data rebuild no longer leaves `data.win.tmp` (about 160 MB) beside the game.**
 - **A mod whose loading fails unexpectedly no longer leaves the loading screen up for good.** It's counted as not
   loaded, with why, and the other mods load.
 - **Saves holding a removed mod's consumables load cleanly.** Before, each stack popped up the game's "no stats" box and
