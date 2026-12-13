@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Patching StoneShard.exe can't leave it half-written.** It's now patched as a copy and put in place once patched, and
+  its backup (`StoneShard.exe.vanilla`) is written whole. Before, a stop part way could leave a broken exe that the next
+  run backed up over the good copy.
+
 - **The MSL sandbox no longer turns itself off.** If Windows won't run MSL's helper at low integrity, patching stops
   and says why, instead of running the packages with your full rights. `"Sandbox": false` in `msl-runtime.json` still
   runs them without it.

@@ -16,7 +16,8 @@ internal static class ExePatcher
         // The game's own exe kept (refreshed when it isn't ours - after a game update, say).
         if (!IsPatched(game))
         {
-            File.Copy(game.Exe, game.ExeBackup, overwrite: true);
+            // (Whole or not at all, so a stop part way never leaves a broken backup.)
+            ReplaceWhole(game.Exe, game.ExeBackup);
             PatcherConsole.Log($"Backed up {Path.GetFileName(game.Exe)} -> {Path.GetFileName(game.ExeBackup)}");
         }
         else
@@ -33,17 +34,25 @@ internal static class ExePatcher
         string aurie = Path.Combine(game.PatcherDir, "AuriePatcher.exe");
         if (!File.Exists(aurie))
             throw new FileNotFoundException("AuriePatcher.exe missing: " + aurie);
+        // Patched as a copy, put in place only once it's patched: a stop part way (killed, power lost) never leaves a
+        // half-written StoneShard.exe - which the next run would take for the game's own and back up.
+        string patching = game.Exe + ".patching";
+        File.Copy(game.Exe, patching, overwrite: true);
         var patcher = Process.Start(new ProcessStartInfo(aurie)
         {
-            ArgumentList = { game.Exe, game.AurieCore, "install" },
+            ArgumentList = { patching, game.AurieCore, "install" },
             UseShellExecute = false,
             RedirectStandardOutput = true,
             CreateNoWindow = true,
         })!;
         string output = patcher.StandardOutput.ReadToEnd();
         patcher.WaitForExit();
-        if (patcher.ExitCode != 0 || !IsPatched(game))
+        if (patcher.ExitCode != 0 || !PeFile.HasSection(patching, ".aurie"))
+        {
+            File.Delete(patching);
             throw new InvalidOperationException("Patching the exe failed: " + output.Trim());
+        }
+        File.Move(patching, game.Exe, overwrite: true);
         PatcherConsole.Log("Patched StoneShard.exe: StoneForge now starts with the game.");
     }
 
@@ -59,8 +68,16 @@ internal static class ExePatcher
         }
         if (!File.Exists(game.ExeBackup))
             throw new FileNotFoundException("No backup of the original exe (" + game.ExeBackup + ") - use Steam's 'Verify integrity of game files' instead.");
-        File.Copy(game.ExeBackup, game.Exe, overwrite: true);
+        ReplaceWhole(game.ExeBackup, game.Exe);
         File.Delete(game.ExeBackup);
         return true;
+    }
+
+    // A file copied over another whole: beside it first, then renamed over it.
+    private static void ReplaceWhole(string source, string target)
+    {
+        string written = target + ".new";
+        File.Copy(source, written, overwrite: true);
+        File.Move(written, target, overwrite: true);
     }
 }
