@@ -164,8 +164,8 @@ public sealed class ModContext
             Hooks.Tickables.Add((Id, tickable));
     }
 
-    /// <summary>Stops ticking <paramref name="tickable"/>.</summary>
-    public void RemoveTickable(ITickable tickable) => Hooks.Tickables.RemoveAll(t => ReferenceEquals(t.Tickable, tickable));
+    /// <summary>Stops ticking <paramref name="tickable"/>, if this mod added it.</summary>
+    public void RemoveTickable(ITickable tickable) => Hooks.Tickables.RemoveAll(t => t.Mod == Id && ReferenceEquals(t.Tickable, tickable));
 
     // Every frame - for the loader's own parts (items, buffs, the main menu). Mods use ITickable instead.
     internal event Action? Frame

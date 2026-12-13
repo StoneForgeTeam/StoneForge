@@ -9,6 +9,10 @@ change in a minor release. See *Compatibility and versions* in the docs for what
 
 ### Breaking changes for mods
 
+- **Some things that were public for StoneForge's own use are now internal:** `HookConflict` and `HookOverlap`, the
+  static `Localization.Get` (StoneForge's own text: a mod's is `context.Localization.Get`), and `MainMenu` /
+  `EscMenu.RestoreButtons`, which reset every mod's buttons. `RemoveTickable` stops only the calling mod's own, and
+  `MapMarkers.CellSize` is a property instead of a constant.
 - **Every registration can be undone.** `OnX` handlers, hooks (`Script.Before` / `After` / `Replace`, `CodeEvent`,
   `OnCode`, `OnScript`), `ContextMenus.Add`, `Traders.Sell`, `Localization.Bind` and dialogue topics return an
   `IDisposable`: disposing it removes just that one. `UIScreen` (from `UI.When`) is disposable too. A mod's are still

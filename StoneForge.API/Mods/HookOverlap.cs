@@ -3,7 +3,7 @@ namespace StoneForge;
 /// <summary>Mods with before hooks on the same script or code entry at the same <see cref="HookOrder"/> - which runs first
 /// is only their load order. Not a conflict yet: one only if two of them replace the same call (<see cref="HookConflict"/>),
 /// which hooks that only watch, or replace only sometimes, may never do.</summary>
-public sealed record HookOverlap(string Name, bool IsScript, int Order, IReadOnlyList<string> Mods)
+internal sealed record HookOverlap(string Name, bool IsScript, int Order, IReadOnlyList<string> Mods)
 {
     /// <summary>What it means, for the log and the Mods window.</summary>
     public string Describe(Func<string, string> modName)

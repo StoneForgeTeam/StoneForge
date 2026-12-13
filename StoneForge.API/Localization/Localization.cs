@@ -29,7 +29,7 @@ public static class Localization
 
     /// <summary>Gets a built-in translation, formatting numbered placeholders with the supplied arguments.
     /// Missing entries fall back to US English, then the key.</summary>
-    public static string Get(string key, params object?[] arguments) => Catalog.Get(Language, key, arguments);
+    internal static string Get(string key, params object?[] arguments) => Catalog.Get(Language, key, arguments);
 
     internal static string GameLanguage(int value) => value switch
     {

@@ -33,8 +33,7 @@ public enum VanillaButton
 /// <see cref="AddAfter(ModContext, MenuButton, string, Action)"/>...): each comes back as a <see cref="MenuButton"/>, to
 /// anchor others on, change its text, or take it out (dispose it). The game's own buttons are added the same way, by
 /// <see cref="VanillaButton"/>, and taken out (<see cref="RemoveButton(ModContext, VanillaButton)"/>).
-/// <see cref="ClearButtons"/> empties the menu, <see cref="RestoreButtons"/> puts it back as it was when the game started,
-/// and <see cref="UndoChanges"/> undoes just this mod's changes since:
+/// <see cref="ClearButtons"/> empties the menu, and <see cref="UndoChanges"/> undoes just this mod's changes:
 /// <code>
 /// MainMenu.ClearButtons(context);
 /// MainMenu.AddButton(context, VanillaButton.Play);
@@ -161,7 +160,7 @@ public static class MainMenu
 
     /// <summary>The menu back as it was when the game started: the game's buttons and what every mod did to the menu
     /// while it loaded - whatever's been cleared, added or moved since is undone.</summary>
-    public static void RestoreButtons(ModContext context)
+    internal static void RestoreButtons(ModContext context)
     {
         UndoSinceStartup();
         Changed();

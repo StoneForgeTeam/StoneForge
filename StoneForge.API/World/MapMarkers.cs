@@ -16,7 +16,7 @@ namespace StoneForge;
 public static class MapMarkers
 {
     /// <summary>The world map's pixels to a cell.</summary>
-    public const int CellSize = 52;
+    public static int CellSize => 52;
 
     /// <summary>The sprites a player chooses a marker from, in the order the map's menu offers them.</summary>
     public static IReadOnlyList<string> Sprites { get; } = new[]

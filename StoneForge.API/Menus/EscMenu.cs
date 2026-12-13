@@ -25,8 +25,8 @@ public enum EscButton
 /// own (<see cref="AddButton(ModContext, string, Action)"/>, above the exit), before or after one of the game's buttons or
 /// one of their own - each comes back as a <see cref="MenuButton"/>, to anchor others on, change its text, or take it out
 /// (dispose it) - add the game's by <see cref="EscButton"/>, take the game's out
-/// (<see cref="RemoveButton(ModContext, EscButton)"/>), empty it (<see cref="ClearButtons"/>), put it back as it was when
-/// the game started (<see cref="RestoreButtons"/>), and undo just their own changes since (<see cref="UndoChanges"/>). A
+/// (<see cref="RemoveButton(ModContext, EscButton)"/>), empty it (<see cref="ClearButtons"/>), and undo just their own
+/// changes (<see cref="UndoChanges"/>). A
 /// client that mustn't save, for one:
 /// <code>
 /// EscMenu.RemoveButton(context, EscButton.SaveAndExit);
@@ -133,7 +133,7 @@ public static class EscMenu
 
     /// <summary>The menu back as it was when the game started: the game's buttons and what every mod did to it while it
     /// loaded - whatever's been cleared, added, moved or taken out since is undone.</summary>
-    public static void RestoreButtons(ModContext context)
+    internal static void RestoreButtons(ModContext context)
     {
         for (int i = Ops.Count - 1; i >= 0; i--)
             if (!Ops[i].FromLoad)

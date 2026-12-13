@@ -2,7 +2,7 @@ namespace StoneForge;
 
 /// <summary>Two mods' before hooks both replacing the same call - a script (its result: <see cref="Winner"/>'s, the one
 /// that ran later) or a code entry (the game's code skipped for both). Found as it happens, once per pair and name.</summary>
-public sealed record HookConflict(string Name, bool IsScript, string Earlier, string Winner)
+internal sealed record HookConflict(string Name, bool IsScript, string Earlier, string Winner)
 {
     /// <summary>What happened, for the log and the Mods window.</summary>
     public string Describe(Func<string, string> modName)
