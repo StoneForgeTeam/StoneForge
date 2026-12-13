@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **MSL mods are patched in StoneForge's own sandbox.** The helper that runs MSL and MSL Enhanced packages' code
+  while patching now runs confined by Windows: in a job that allows it no other processes and caps its memory
+  (16 GB), with no access to the clipboard or other programs' windows, and at low integrity, so it can write only
+  its own work folder - not your files, the game's or Windows'. (It can still read them, and the network isn't cut
+  off.) The patch log says what was applied, as `MSL sandbox: job limits on, low integrity on, Defender scan off`;
+  where Windows refuses a restriction, patching goes on without it and the log says why. In
+  `dotnet/msl-runtime.json`, `"Sandbox": false` turns it off for mods that need more, and `"SandboxMemoryLimitMB"`
+  changes the cap. `"DefenderScan": true` (off by default) has Microsoft Defender scan each package before it runs;
+  a detection stops patching, naming the package, and the game data isn't touched.
+
 - **MSL Enhanced 1.18.** StoneForge now ships MSLE 1.18 for mods that need MSL Enhanced, with its Magick.NET
   security update and its fix for a decompiler quirk that could turn some loops into endless ones. Mods built for
   1.18 can use its new per-function compile fixes (`FixSelfMethodCalls`, `FixWithBlockMethodCalls` and the rest).

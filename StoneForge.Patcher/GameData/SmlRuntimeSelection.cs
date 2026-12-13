@@ -11,7 +11,12 @@ internal sealed record SmlRuntimeSelection(bool Enhanced, string? Directory, Dic
     HashSet<string>? NeedsEnhanced = null, bool Forced = false)
 {
     internal const string ConfigFile = "msl-runtime.json";
-    private sealed record Settings(string Mode = "auto", string? EnhancedDirectory = null, string[]? PackageOrder = null);
+    private sealed record Settings(string Mode = "auto", string? EnhancedDirectory = null, string[]? PackageOrder = null,
+        bool Sandbox = true, bool DefenderScan = false, long? SandboxMemoryLimitMB = null);
+
+    /// <summary>How the helper that runs the packages is confined (msl-runtime.json's Sandbox, DefenderScan and
+    /// SandboxMemoryLimitMB). Not part of Key: it changes how packages are run, not what they make.</summary>
+    internal MslSandboxOptions Sandbox { get; init; } = MslSandboxOptions.Default;
 
     // The MSL Enhanced builds the host has been run against, each by its files' hashes. 1.18 adds its own Msl helpers
     // (FixSelfMethodCalls and the rest - packages built for it call them) and loads a package's code only when asked:
@@ -45,12 +50,16 @@ internal sealed record SmlRuntimeSelection(bool Enhanced, string? Directory, Dic
         if (settings.PackageOrder is { } order && (order.Any(n => string.IsNullOrWhiteSpace(n) || Path.GetFileName(n) != n || !n.EndsWith(".sml", StringComparison.OrdinalIgnoreCase)) ||
             order.Distinct(StringComparer.OrdinalIgnoreCase).Count() != order.Length))
             throw new InvalidDataException("msl-runtime.json PackageOrder must contain unique .sml filenames.");
+        if (settings.SandboxMemoryLimitMB is < 512)
+            throw new InvalidDataException("msl-runtime.json SandboxMemoryLimitMB must be at least 512.");
+        var sandbox = new MslSandboxOptions(settings.Sandbox, settings.DefenderScan,
+            settings.SandboxMemoryLimitMB is { } megabytes ? (ulong)megabytes << 20 : MslSandboxOptions.DefaultMemoryLimit);
         string baseline = Path.Combine(SmlPatches.HostDirectory, "ModShardLauncher.dll");
         var needs = enabled.Where(p => SmlPackageInspection.RequiresEnhanced(SmlPackageInspection.Read(p.Path), baseline))
             .Select(p => p.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
         bool required = needs.Count > 0;
         if (required && mode == "standard") throw new InvalidOperationException("An enabled package requires MSL Enhanced, but msl-runtime.json selects standard MSL.");
-        if (!required && mode != "enhanced") return new(false, null, new(), settings.PackageOrder);
+        if (!required && mode != "enhanced") return new(false, null, new(), settings.PackageOrder) { Sandbox = sandbox };
         string directory = Path.GetFullPath(settings.EnhancedDirectory ?? "msle", game.Dotnet);
         if (!System.IO.Directory.Exists(directory)) throw new DirectoryNotFoundException("MSL Enhanced is required. Set EnhancedDirectory in dotnet/msl-runtime.json to your MSLE installation, or copy it to dotnet/msle.");
         // Pin the supplied fork: same version numbers do not guarantee the adapter's API or headless behavior.
@@ -67,7 +76,7 @@ internal sealed record SmlRuntimeSelection(bool Enhanced, string? Directory, Dic
             .Concat(new[] { "win", "win-x64" }.Select(rid => Path.Combine(directory, "runtimes", rid))
                 .Where(System.IO.Directory.Exists).SelectMany(p => System.IO.Directory.EnumerateFiles(p, "*", SearchOption.AllDirectories)))
             .OrderBy(p => p, StringComparer.Ordinal).ToDictionary(p => Path.GetRelativePath(directory, p), Hash);
-        return new(true, directory, files, settings.PackageOrder, needs, Forced: mode == "enhanced");
+        return new(true, directory, files, settings.PackageOrder, needs, Forced: mode == "enhanced") { Sandbox = sandbox };
     }
 
     /// <summary>The runs of the MSL helper, in order, each with its runtime and its packages (enabled, in order): MSL

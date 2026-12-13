@@ -14,15 +14,31 @@ internal static class SmlPatches
     // CPU use over a second that counts as working (a stuck process uses next to none).
     private static readonly TimeSpan CpuProgress = TimeSpan.FromMilliseconds(100);
 
-    // The helper's CPU time so far (all its threads); zero once it has gone.
-    private static TimeSpan CpuTime(Process process)
+    // The helper's CPU time so far (all its threads).
+    private static TimeSpan CpuTime(HelperProcess process) => process.TotalProcessorTime;
+
+    // Defender scans each staged package before any of it runs. A detection stops patching; a scan that can't run
+    // (Defender off, another antivirus in charge) is logged and patching goes on, as without the setting.
+    private static string Scan(SmlPass pass, List<string> copies, StreamWriter log)
     {
-        try
+        string? scanner = DefenderScan.Find();
+        if (scanner == null)
         {
-            process.Refresh();
-            return process.TotalProcessorTime;
+            log.WriteLine("MSL: Defender scan skipped - MpCmdRun.exe not found.");
+            return "unavailable (Microsoft Defender not found)";
         }
-        catch (InvalidOperationException) { return TimeSpan.Zero; }
+        int failed = 0;
+        for (int i = 0; i < copies.Count; i++)
+        {
+            PatcherConsole.Log("MSL: Scanning " + pass.Packages[i].Name + " with Microsoft Defender...");
+            var result = DefenderScan.Scan(scanner, copies[i], out string output);
+            log.WriteLine($"Defender scan of {pass.Packages[i].Name}: {result}" + (output.Length > 0 ? Environment.NewLine + output : ""));
+            if (result == DefenderScan.Result.Threat)
+                throw new InvalidOperationException($"Microsoft Defender found a threat in the MSL package {pass.Packages[i].Name} ({Path.GetFileName(pass.Packages[i].Path)}). "
+                    + "It was not run and game data was not replaced. Remove or disable it, or check it with your antivirus. See dotnet/msl-patch.log.");
+            if (result == DefenderScan.Result.Failed) failed++;
+        }
+        return failed == 0 ? "on" : $"on ({failed} of {copies.Count} scan(s) couldn't run - see the log)";
     }
 
     private static string Hms(TimeSpan time) => time.TotalHours >= 1 ? time.ToString(@"h\:mm\:ss") : time.ToString(@"m\:ss");
@@ -75,6 +91,11 @@ internal static class SmlPatches
         StreamWriter log, Dictionary<string, SmlMetadata> metadata, bool continuation)
     {
         var runtime = pass.Runtime;
+        var sandbox = runtime.Sandbox;
+        // (Labeled before anything's staged in it, so all of it - and what the helper writes - is writable at low
+        // integrity; nothing else is.)
+        string? integrityProblem = null;
+        bool labeled = sandbox.Enabled && LowIntegrity.Label(work, out integrityProblem);
         string host = Path.Combine(runtime.Stage(work), "StoneForge.MslHost.exe");
         if (runtime.Enhanced) audio.StageTo(work);
         var copies = new List<string>();
@@ -89,22 +110,46 @@ internal static class SmlPatches
             copies.Add(copy);
             PatcherConsole.Log(package.Name + ": " + SmlCatalog.Warning);
         }
+        string defender = sandbox.DefenderScan ? Scan(pass, copies, log) : "off";
         string output = Path.Combine(work, "patched.win");
         string request = Path.Combine(work, "request.json");
         string details = Path.Combine(work, "metadata.json");
         File.WriteAllText(request, JsonSerializer.Serialize(new { Input = input, Output = output, Packages = copies, Metadata = details, Enhanced = runtime.Enhanced, Continuation = continuation }));
-        var start = new ProcessStartInfo(host) { UseShellExecute = false, CreateNoWindow = true,
-            WorkingDirectory = work, RedirectStandardOutput = true, RedirectStandardError = true };
-        start.ArgumentList.Add(request);
         PatcherConsole.Log($"MSL: Using {(runtime.Enhanced ? "MSL Enhanced" : "standard MSL")}. Preparing {copies.Count} package(s). Detailed log: dotnet/msl-patch.log");
         PatcherConsole.Log("MSL: Large packages can take a long time (up to an hour); the game starts once it's done.");
         log.WriteLine($"==== {(runtime.Enhanced ? "MSL Enhanced" : "standard MSL")}: {string.Join(", ", pass.Packages.Select(p => p.Name))}");
         var elapsed = Stopwatch.StartNew();
-        // (The helper dies with us, however we end - the console window closed, killed: it never runs on orphaned.)
-        using var job = new KillOnExitJob();
-        using var process = Process.Start(start) ?? throw new IOException("Could not start MSL helper.");
-        if (!job.Add(process))
+        // (The helper dies with us, however we end - the console window closed, killed: it never runs on orphaned.
+        // Sandboxed, the job also keeps it to one process and caps its memory.)
+        using var job = new KillOnExitJob(sandbox.Enabled ? sandbox.MemoryLimit : null);
+        using var token = labeled ? LowIntegrity.Token(out integrityProblem) : null;
+        // (At low integrity its temporary files go in its work folder too: it can't write the user's temp folder.)
+        string temp = Path.Combine(work, "temp");
+        Directory.CreateDirectory(temp);
+        var environment = token != null ? new Dictionary<string, string> { ["TEMP"] = temp, ["TMP"] = temp } : null;
+        HelperProcess process;
+        bool inJob;
+        try { process = HelperProcess.Start(host, HelperProcess.Quote(request), work, environment, token, job, out inJob); }
+        catch (IOException error) when (token != null)
+        {
+            // (Windows wouldn't start it with the lowered token: run it as the user, as without the sandbox.)
+            integrityProblem = error.Message;
+            token.Dispose();
+            process = HelperProcess.Start(host, HelperProcess.Quote(request), work, null, null, job, out inJob);
+            environment = null;
+        }
+        using var _ = process;
+        if (!inJob)
             PatcherConsole.Log("MSL: (couldn't tie the helper to the patcher - if this window is closed, end StoneForge.MslHost.exe yourself)");
+        bool limited = inJob && job.Limited;
+        bool lowIntegrity = environment != null;
+        string summary = !sandbox.Enabled
+            ? $"MSL sandbox: off (msl-runtime.json Sandbox is false), Defender scan {defender}"
+            : $"MSL sandbox: job limits {(limited ? "on" : "off")}, low integrity {(lowIntegrity ? "on" : "off")}, Defender scan {defender}"
+                + (limited ? $" (memory cap {MslSandboxOptions.Size(sandbox.MemoryLimit)})" : "")
+                + (!lowIntegrity && integrityProblem != null ? " - low integrity unavailable: " + integrityProblem : "");
+        log.WriteLine(summary);
+        PatcherConsole.Log(summary);
         // Drain both pipes concurrently, keeping live console output and the complete diagnostic log.
         object gate = new();
         // Progress: the last time the helper wrote a line or used CPU. No time limit while it makes progress -
@@ -137,7 +182,8 @@ internal static class SmlPatches
                 }
                 if (now - lastProgress >= StallLimit.TotalMilliseconds)
                 {
-                    process.Kill(entireProcessTree: true);
+                    job.Terminate();
+                    process.Kill();
                     process.WaitForExit();
                     Task.WaitAll(stdout, stderr);
                     throw new TimeoutException($"MSL stopped making progress (no output and no CPU use for {StallLimit.TotalMinutes:0} minutes, after {Hms(elapsed.Elapsed)}). Game data was not replaced. See dotnet/msl-patch.log.");
@@ -150,7 +196,15 @@ internal static class SmlPatches
             }
         }
         Task.WaitAll(stdout, stderr);
-        if (process.ExitCode != 0) throw new InvalidOperationException("MSL patching failed. Game data was not replaced. See dotnet/msl-patch.log.");
+        ulong peak = job.PeakMemory();
+        if (peak > 0) log.WriteLine("MSL helper peak memory: " + MslSandboxOptions.Size(peak));
+        if (process.ExitCode != 0)
+        {
+            // (Out of memory near the cap: the cap, most likely, not the machine.)
+            if (limited && peak >= sandbox.MemoryLimit / 10 * 9)
+                throw new InvalidOperationException($"MSL patching failed: the helper reached the sandbox's memory cap ({MslSandboxOptions.Size(sandbox.MemoryLimit)}). Raise SandboxMemoryLimitMB in dotnet/msl-runtime.json. Game data was not replaced. See dotnet/msl-patch.log.");
+            throw new InvalidOperationException("MSL patching failed. Game data was not replaced. See dotnet/msl-patch.log.");
+        }
         if (runtime.Enhanced) audio.Collect(work);
         foreach (var pair in JsonSerializer.Deserialize<Dictionary<string, SmlMetadata>>(File.ReadAllText(details)) ?? new())
             metadata[pair.Key] = pair.Value;
