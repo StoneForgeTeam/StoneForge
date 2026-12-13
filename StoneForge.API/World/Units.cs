@@ -205,9 +205,13 @@ public static class Units
     }
 
     /// <summary>Makes a unit of <paramref name="obj"/> (an enemy, an animal...) on a cell, as the game spawns one
-    /// (scr_enemy_create); none if it wasn't made.</summary>
-    public static Instance Create(int obj, Cell cell)
-        => Instance.Of(Game.CallScript("scr_enemy_create", default, cell.Center.X, cell.Center.Y, obj, false, false));
+    /// (scr_enemy_create); none if it wasn't made. It doesn't check the cell: it takes it whoever's on it (check
+    /// <see cref="CanTake"/> first) - <see cref="UnitTypes.Spawn"/> does.</summary>
+    public static Instance Create(int obj, Cell cell) => Create(obj, cell, checkCell: false);
+
+    // (checkCell: the game's own check - not next to a unit, not a wall or a tile mark - else none.)
+    internal static Instance Create(int obj, Cell cell, bool checkCell)
+        => Instance.Of(Game.CallScript("scr_enemy_create", default, cell.Center.X, cell.Center.Y, obj, checkCell, false));
 
     /// <inheritdoc cref="Create(int, Cell)"/>
     public static Instance Create(GameObjectId obj, Cell cell) => Create((int)obj, cell);

@@ -51,8 +51,9 @@ public static class UnitTypes
     /// <summary>Every type the mods running now have added.</summary>
     public static IReadOnlyList<ModUnit> All => Added.Select(e => e.Type).ToList();
 
-    /// <summary>Makes one of a type on a cell, as the game spawns one (scr_enemy_create); none if it wasn't made (no
-    /// game, the cell taken, or the game's mob table not loaded yet).</summary>
+    /// <summary>Makes one of a type on a cell, as the game spawns one (scr_enemy_create, with its check of the cell);
+    /// none if it wasn't made: no game, the game's mob table not loaded yet, or the cell taken - a unit on it or next to
+    /// it, a wall, a tile mark. (<see cref="Units.NearestFreeCell"/> finds one that's free.)</summary>
     public static Instance Spawn(ModUnit type, Cell cell)
     {
         ArgumentNullException.ThrowIfNull(type);
@@ -67,7 +68,7 @@ public static class UnitTypes
             return default;
         }
         _pending_ = new Pending(type.GameKey, obj);
-        try { return Units.Create(obj, cell); }
+        try { return Units.Create(obj, cell, checkCell: true); }
         finally { _pending_ = null; }
     }
 

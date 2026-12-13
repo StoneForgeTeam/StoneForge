@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **`UnitTypes.Spawn` no longer overwrites whoever is on the cell.** It now uses the game's own check of the cell, and
+  makes nothing if the cell is taken, as its docs said. `Units.Create` still takes the cell as it is, and now says so.
+
 - **From 1.0, auto-updates install within the same major version** (1.0.0 to 1.2.1). Before 1.0 it was the same minor
   version. A new major version is only announced.
 
