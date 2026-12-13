@@ -504,7 +504,7 @@ internal static class ModManager
             () => Hooks.RemoveMod(name), () => ModList.RemoveMod(name), () => MainMenu.RemoveMod(name), () => EscMenu.RemoveMod(name), () => GameDialogs.RemoveMod(name), () => Items.RemoveMod(name),
             () => Consumables.RemoveMod(name), () => LootTables.RemoveMod(name), () => Skills.RemoveMod(name), () => UnitTypes.RemoveMod(name), () => Traders.RemoveMod(name), () => Buffs.RemoveMod(name),
             () => UIWindow.ShutMod(name), () => ModSettings.RemoveMod(name), UITextBox.ReleaseFocus,
-            () => ModContent.RemoveMod(name), () => Hooks.ResetFault(name)
+            () => ModContent.RemoveMod(name), () => Hooks.ResetFault(name), () => ModContext.Forget(name)
         };
         foreach (var release in cleanup)
             try { release(); }

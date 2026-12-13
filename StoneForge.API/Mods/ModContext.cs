@@ -28,6 +28,10 @@ public sealed class ModContext
     private static readonly Dictionary<string, ModContext> Live = new(StringComparer.OrdinalIgnoreCase);
     internal static ModContext? Find(string id) => Live.GetValueOrDefault(id);
 
+    /// <summary>A mod switched off (or failed to load): its context no longer found by its ID, so nothing reaches it
+    /// and it doesn't keep the mod's code loaded.</summary>
+    internal static void Forget(string id) => Live.Remove(id);
+
     /// <summary>Runs when one of this mod's handlers has thrown - the first time each one does (where it was: "Tick",
     /// "scr_effect_create (script after)"..., and what it threw). StoneForge has logged it and shown its error box
     /// already; the game goes on without that handler's work. For a mod to look after its players' data: warn them,

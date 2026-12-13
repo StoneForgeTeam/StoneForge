@@ -54,3 +54,19 @@ public class ModSelfEscalationTests
         finally { ModRegistry.SetAllowed(id, false, false, null); }
     }
 }
+
+// A switched-off mod's context isn't kept: nothing reaches it by its ID.
+public class ModContextLifetimeTests
+{
+    [Fact]
+    public void Forgotten_contexts_are_not_found()
+    {
+        string id = "lifetime_" + Guid.NewGuid().ToString("N");
+        var first = new ModContext(id);
+        Assert.Same(first, ModContext.Find(id));
+        var second = new ModContext(id);
+        Assert.Same(second, ModContext.Find(id));
+        ModContext.Forget(id);
+        Assert.Null(ModContext.Find(id));
+    }
+}

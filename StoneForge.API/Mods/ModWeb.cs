@@ -23,7 +23,7 @@ public sealed class ModWeb
 
     private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromSeconds(30), MaxResponseContentBufferSize = MaxBytes };
     // Answers waiting for the game's thread: the mod, and the call with its answer.
-    private static readonly ConcurrentQueue<(string Mod, Action Done)> Answered = new();
+    private static readonly ConcurrentQueue<(string Mod, ModContext Sender, Action Done)> Answered = new();
 
     private readonly ModContext _context;
 
@@ -51,6 +51,7 @@ public sealed class ModWeb
     {
         ArgumentNullException.ThrowIfNull(done);
         string mod = _context.Id;
+        var sender = _context;
         _ = Task.Run(async () =>
         {
             WebResponse response;
@@ -61,7 +62,7 @@ public sealed class ModWeb
                     response = new WebResponse((int)answer.StatusCode, await answer.Content.ReadAsStringAsync().ConfigureAwait(false), null);
             }
             catch (Exception e) { response = new WebResponse(0, "", e is TaskCanceledException ? "timed out" : e.Message); }
-            Answered.Enqueue((mod, () => done(response)));
+            Answered.Enqueue((mod, sender, () => done(response)));
         });
     }
 
@@ -69,7 +70,8 @@ public sealed class ModWeb
     internal static void Pump()
     {
         while (Answered.TryDequeue(out var answered))
-            if (ModContext.Find(answered.Mod) != null)
+            // (Only the context that asked: not after its mod's switched off, nor to its reloaded copy.)
+            if (ReferenceEquals(ModContext.Find(answered.Mod), answered.Sender))
                 Hooks.Invoke(answered.Mod, "web request (done)", () => { answered.Done(); return true; });
     }
 }

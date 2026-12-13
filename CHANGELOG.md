@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **A switched-off mod is let go.** Its context stayed registered by its ID, so its web replies still ran after it was
+  switched off (or went to its reloaded copy), and its code and data stayed in memory. Now it's forgotten when it's
+  switched off or fails to load, and a web reply only reaches the copy of the mod that sent the request.
+
 - **Breaking: `ModSkill.Cooldown`, `EnergyCost` and `Range` are now `int?` with a protected setter.** They could be
   set by anyone and read by no one. Now the skill sets them (in its constructor, as before), anyone can read them, and
   `null` means the game skill's value.
