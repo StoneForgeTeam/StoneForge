@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.9.17 — Long sessions, MSL mods and Chinese text
+
+- **Fixed: Chinese and Japanese text ran off past its width** (#28) - tooltips worst, a whole sentence on one
+  line off its frame. `Draw.TextWrapped` and `Draw.TextHeight` used the game's wrapping, which only breaks at spaces.
+  In those two languages they now wrap as the game wraps its own hover texts (`scr_stringInsertLineBreaks`): between
+  characters, never starting a line with closing punctuation or splitting a number. Other languages are unchanged.
+
 - **Fixed: the game got slower and slower the longer it ran** (StoneshardMP #38), in single player too. Every game
   array or struct handed to C# was kept for the game under a name never used before. StoneForge's own UI passes do
   that several times a frame, and GameMaker keeps every struct member name it has ever seen, so its table of names
