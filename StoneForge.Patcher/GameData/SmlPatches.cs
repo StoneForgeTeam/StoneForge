@@ -96,6 +96,13 @@ internal static class SmlPatches
     // (Its packages and their order, the game's data, MSL itself. What StoneForge adds after it - mods' hooks, a new
     // StoneForge - starts from the kept result.)
 
+    // The sandbox is on but low integrity can't be had: MSL's packages aren't run with the player's full rights unless
+    // they've said so (msl-runtime.json "Sandbox": false).
+    private static InvalidOperationException Unsandboxed(string? why)
+        => new($"MSL patching stopped: the MSL sandbox couldn't run the helper at low integrity ({why ?? "unknown reason"}). "
+            + "MSL packages were not run and game data was not replaced. To run them with your full user rights instead, set "
+            + "\"Sandbox\": false in dotnet/msl-runtime.json - only for packages you trust.");
+
     internal static string CacheDirectory(GameFolder game) => Path.Combine(game.Dotnet, "msl-cache");
 
     // What MSL's result follows from (null: not kept - MSL Enhanced's passes also make audio and AppData files).
@@ -163,6 +170,8 @@ internal static class SmlPatches
         // integrity; nothing else is.)
         string? integrityProblem = null;
         bool labeled = sandbox.Enabled && LowIntegrity.Label(work, out integrityProblem);
+        if (sandbox.Enabled && !labeled)
+            throw Unsandboxed(integrityProblem);
         string host = Path.Combine(runtime.Stage(work), "StoneForge.MslHost.exe");
         if (runtime.Enhanced) audio.StageTo(work);
         var copies = new List<string>();
@@ -190,6 +199,8 @@ internal static class SmlPatches
         // Sandboxed, the job also keeps it to one process and caps its memory.)
         using var job = new KillOnExitJob(sandbox.Enabled ? sandbox.MemoryLimit : null);
         using var token = labeled ? LowIntegrity.Token(out integrityProblem) : null;
+        if (sandbox.Enabled && token == null)
+            throw Unsandboxed(integrityProblem);
         // (At low integrity its temporary files go in its work folder too: it can't write the user's temp folder.)
         string temp = Path.Combine(work, "temp");
         Directory.CreateDirectory(temp);
@@ -199,11 +210,8 @@ internal static class SmlPatches
         try { process = HelperProcess.Start(host, HelperProcess.Quote(request), work, environment, token, job, out inJob); }
         catch (IOException error) when (token != null)
         {
-            // (Windows wouldn't start it with the lowered token: run it as the user, as without the sandbox.)
-            integrityProblem = error.Message;
-            token.Dispose();
-            process = HelperProcess.Start(host, HelperProcess.Quote(request), work, null, null, job, out inJob);
-            environment = null;
+            // (Windows wouldn't start it with the lowered token: not run as the user instead, unless asked.)
+            throw Unsandboxed(error.Message);
         }
         using var _ = process;
         if (!inJob)

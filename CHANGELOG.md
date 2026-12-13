@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The MSL sandbox no longer turns itself off.** If Windows won't run MSL's helper at low integrity, patching stops
+  and says why, instead of running the packages with your full rights. `"Sandbox": false` in `msl-runtime.json` still
+  runs them without it.
+
 - **A pre-release updates to its release.** The updater dropped `-rc` and other suffixes, so a 1.0.0-rc.1 install never
   got 1.0.0. Uninstall now also removes `msl-patch.log`, the update-check file and MSL's scratch folder.
 
