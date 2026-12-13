@@ -104,6 +104,25 @@ public sealed class ModContext
         return ModContent.LoadSprite(Id, full, frames, xOrigin, yOrigin);
     }
 
+    /// <summary>Web requests - with the "network" permission (mod.json "permissions"), which the player allows.</summary>
+    public ModWeb Web => _web ??= new ModWeb(this);
+    private ModWeb? _web;
+
+    /// <summary>The clipboard's text - with the "clipboard" permission (mod.json "permissions").</summary>
+    public ModClipboard Clipboard => _clipboard ??= new ModClipboard(this);
+    private ModClipboard? _clipboard;
+
+    /// <summary>Opens an http or https page in the player's browser - with the "browser" permission (mod.json
+    /// "permissions").</summary>
+    public void OpenUrl(string url)
+    {
+        if (!Manifest.Has("browser"))
+            throw new UnauthorizedAccessException($"{Name} has no \"browser\" permission (mod.json \"permissions\": [\"browser\"])");
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
+            throw new ArgumentException("Only http and https addresses: " + url, nameof(url));
+        Game.CallBuiltinTrusted("url_open", default, default, uri.AbsoluteUri);
+    }
+
     /// <summary>The game's own sprites replaced, the mod's sounds by name, its fonts (see <see cref="ModAssets"/>).</summary>
     public ModAssets Assets => _assets ??= new ModAssets(this);
     private ModAssets? _assets;

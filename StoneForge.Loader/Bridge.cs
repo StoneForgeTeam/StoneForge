@@ -65,6 +65,8 @@ public static unsafe class Bridge
             ReportWindow.Install(loader);
             // (Mods' changed settings saved each frame.)
             loader.Frame += ModSettings.SaveChanged;
+            // (Mods' web requests answered - on the game's thread.)
+            loader.Frame += ModWeb.Pump;
             // (The loader's own buttons - Mods - are the menu as it starts, as mods' made while they load are: a mod's
             // RestoreButtons keeps them.)
             MainMenu.BeginLoad();

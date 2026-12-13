@@ -112,11 +112,14 @@ internal sealed class ModsWindow : UISettingsWindow
                 { Enabled = DialogueEditor.CanEnable(mod.Id) });
             Page.AddText(Localization.Get("mods.dev_hint"), Draw.Muted);
         }
-        if (mod.IsSml || mod.Trusted || mod.ContainsGml)
+        if (mod.IsSml || mod.NeedsAllowing || mod.ContainsGml)
         {
             Page.AddHeader(Localization.Get("mods.warnings"));
             if (mod.IsSml) Page.AddText(Localization.Get("mods.sml_warning"), WarningColour);
             else if (mod.Trusted) Page.AddText(TrustedWarning, ErrorColour);
+            else if (mod.Permissions is { Count: > 0 } asked)
+                Page.AddText(Localization.Get("mods.permissions_warning",
+                    string.Join(", ", asked.Select(p => Localization.Get("mods.permission." + p)))), WarningColour);
             if (mod.ContainsGml) Page.AddText(GmlWarning, WarningColour);
         }
         if (mod.IsSml)
@@ -214,19 +217,19 @@ internal sealed class ModsWindow : UISettingsWindow
     {
         // (A trusted mod is never allowed in bulk: only by its own checkbox, under its warning.)
         foreach (var mod in _mods)
-            if (IsEnabled(mod) != on && !(on && mod.Trusted))
+            if (IsEnabled(mod) != on && !(on && mod.NeedsAllowing))
                 SetEnabled(mod, on);
         if (_enabled != null && _mods.Count > 0)
             _enabled.Checked = IsEnabled(_mods[Math.Clamp(_lastTab, 0, _mods.Count - 1)]);
         Gm.AudioPlaySound(on ? Sound.snd_checkbox_on : Sound.snd_checkbox_off, 4);
     }
 
-    private static bool IsEnabled(ModInfo mod) => ModRegistry.MayRun(mod.Id, mod.Trusted);
+    private static bool IsEnabled(ModInfo mod) => ModRegistry.MayRun(mod.Id, mod.NeedsAllowing);
 
     // Saved for the next start, and done now (next frame). (A trusted mod switched on is allowed; off, no longer.)
     private static void SetEnabled(ModInfo mod, bool enabled)
     {
-        if (mod.Trusted)
+        if (mod.NeedsAllowing)
             ModRegistry.SetAllowed(mod.Id, enabled);
         ModRegistry.SetEnabled(mod.Id, enabled);
         if (!mod.IsSml) ModManager.Request(mod.Id, enabled);

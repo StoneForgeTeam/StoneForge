@@ -6,7 +6,8 @@ namespace StoneForge;
 /// <summary>A mod's mod.json, as read (shared by the loader's API and the patcher). Requires and After: the mods it needs,
 /// and the ones it loads after if they're there, by ID (null: none given).</summary>
 internal sealed record ManifestData(string Id, string Name, string Version, string Author, string Description, string? StoneForge, bool Trusted = false,
-    IReadOnlyList<string>? Requires = null, IReadOnlyList<string>? After = null, IReadOnlyList<string>? Contributors = null, string? Github = null);
+    IReadOnlyList<string>? Requires = null, IReadOnlyList<string>? After = null, IReadOnlyList<string>? Contributors = null, string? Github = null,
+    IReadOnlyList<string>? Permissions = null);
 
 /// <summary>Who a mod is - its mod.json - and how its content is named: content keyed "key" in the mod "examplemod"
 /// is "examplemod:key" to mods, and "examplemod__key" in the game's data (objects, tables, saves). A mod ID has no
@@ -17,7 +18,12 @@ internal static class ModIdentity
 
     // Lowercase letters and digits, single underscores between them: "examplemod", "failmelon_examplemod".
     private static readonly Regex IdPattern = new("^[a-z][a-z0-9]*(_[a-z0-9]+)*$", RegexOptions.CultureInvariant);
-    private static readonly string[] Keys = { "id", "name", "version", "author", "description", "stoneforge", "trusted", "requires", "after", "contributors", "Contributors", "github" };
+    private static readonly string[] Keys = { "id", "name", "version", "author", "description", "stoneforge", "trusted", "requires", "after", "contributors", "Contributors", "github", "permissions" };
+
+    /// <summary>What a mod may ask for in mod.json's "permissions" - each a door out of StoneForge's sandbox, opened only
+    /// for a mod the player has allowed (as a trusted one is): "network" (ModContext.Web), "clipboard"
+    /// (ModContext.Clipboard), "browser" (ModContext.OpenUrl).</summary>
+    public static readonly IReadOnlyList<string> KnownPermissions = new[] { "network", "clipboard", "browser" };
 
     public static bool IsValidId(string id) => id.Length <= 64 && IdPattern.IsMatch(id);
 
@@ -66,6 +72,7 @@ internal static class ModIdentity
             var values = new Dictionary<string, string>(StringComparer.Ordinal);
             bool trusted = false;
             IReadOnlyList<string>? contributors = null;
+            IReadOnlyList<string>? permissions = null;
             var lists = new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal);
             foreach (var property in root.EnumerateObject())
             {
@@ -86,6 +93,12 @@ internal static class ModIdentity
                         JsonValueKind.False => false,
                         _ => throw new InvalidDataException($"{ManifestFile}: \"trusted\" must be true or false"),
                     };
+                    continue;
+                }
+                // (Ways out of the sandbox, each allowed by the player: ["network", ...].)
+                if (property.Name == "permissions")
+                {
+                    permissions = Permissions(property);
                     continue;
                 }
                 // (Other mods, by ID: ["othermod", ...].)
@@ -114,8 +127,27 @@ internal static class ModIdentity
             if (github != null && !TryGithubRepository(github, out github))
                 throw new InvalidDataException($"{ManifestFile}: github must be owner/repo or https://github.com/owner/repo");
             return new ManifestData(id, Required("name"), Required("version"), values.GetValueOrDefault("author") ?? "",
-                values.GetValueOrDefault("description") ?? "", stoneForge, trusted, lists.GetValueOrDefault("requires"), lists.GetValueOrDefault("after"), contributors, github);
+                values.GetValueOrDefault("description") ?? "", stoneForge, trusted, lists.GetValueOrDefault("requires"), lists.GetValueOrDefault("after"), contributors, github,
+                permissions);
         }
+    }
+
+    // "permissions": known names, each once.
+    private static IReadOnlyList<string> Permissions(JsonProperty property)
+    {
+        if (property.Value.ValueKind != JsonValueKind.Array)
+            throw new InvalidDataException($"{ManifestFile}: \"permissions\" must be a list, e.g. [\"network\"]");
+        var names = new List<string>();
+        foreach (var value in property.Value.EnumerateArray())
+        {
+            string? name = value.ValueKind == JsonValueKind.String ? value.GetString()?.Trim() : null;
+            if (name == null || !KnownPermissions.Contains(name))
+                throw new InvalidDataException($"{ManifestFile}: unknown permission {value} (it can ask for {string.Join(", ", KnownPermissions)})");
+            if (names.Contains(name))
+                throw new InvalidDataException($"{ManifestFile}: permission \"{name}\" is listed twice");
+            names.Add(name);
+        }
+        return names;
     }
 
     // Syntax validation only: submission may still fail for a missing/private repository or BugDrop configuration.

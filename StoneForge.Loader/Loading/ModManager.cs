@@ -268,12 +268,13 @@ internal static class ModManager
             ModRegistry.All.Add(Info(folder, manifest, false, $"Not loaded: mod ID \"{manifest.Id}\" is already used by {Path.GetFileName(taken.Folder)}", idSuffix: "@" + folderName));
             return false;
         }
-        bool enabled = ModRegistry.MayRun(manifest.Id, manifest.Trusted);
+        bool enabled = ModRegistry.MayRun(manifest.Id, manifest.NeedsAllowing);
         ModRegistry.All.Add(Info(folder, manifest, enabled));
         if (enabled)
             return true;
-        if (manifest.Trusted && !ModRegistry.Disabled.Contains(manifest.Id))
-            Game.Log($"{manifest.Name} {manifest.Version} asks for full access (trusted) - not loaded until it's allowed in the Mods window");
+        if (manifest.NeedsAllowing && !ModRegistry.Disabled.Contains(manifest.Id))
+            Game.Log($"{manifest.Name} {manifest.Version} asks for " + (manifest.Trusted ? "full access (trusted)" : "permissions: " + string.Join(", ", manifest.Permissions))
+                + " - not loaded until it's allowed in the Mods window");
         else
             Game.Log($"{manifest.Name} {manifest.Version} is switched off (Mods window) - not loaded");
         return false;
@@ -289,7 +290,7 @@ internal static class ModManager
             var info = ModRegistry.All.FirstOrDefault(m => m.Id == id);
             return (id, info == null ? Missing(id)
                 : $"needs {info.Name} ({id}), which " + (info.Error != null || info.RuntimeError != null ? "didn't load"
-                    : info.Trusted && !ModRegistry.Allowed.Contains(id) ? "isn't allowed yet (it asks for full access)"
+                    : info.NeedsAllowing && !ModRegistry.Allowed.Contains(id) ? "isn't allowed yet (it asks for " + (info.Trusted ? "full access" : "permissions") + ")"
                     : "is switched off"));
         }
         return null;
@@ -326,7 +327,7 @@ internal static class ModManager
 
     private static ModInfo Info(string folder, ModManifest manifest, bool enabled, string? error = null, string idSuffix = "")
         => new(manifest.Id + idSuffix, manifest.Name, manifest.Description, manifest.Author, manifest.Version, enabled, folder,
-            error, ContainsGml: GmlRuntime.ContainsGml(folder), Trusted: manifest.Trusted, Requires: manifest.Requires);
+            error, ContainsGml: GmlRuntime.ContainsGml(folder), Trusted: manifest.Trusted, Requires: manifest.Requires, Permissions: manifest.Permissions);
 
     private static void SwitchOn(string id) => SwitchOn(id, new HashSet<string> { id });
 
@@ -394,9 +395,9 @@ internal static class ModManager
         if (Mods.Any(m => m.Id == id))
             return;
         var info = ModRegistry.All.FirstOrDefault(m => m.Id == id);
-        if (info != null && info.Trusted && !ModRegistry.Allowed.Contains(id))
+        if (info != null && info.NeedsAllowing && !ModRegistry.Allowed.Contains(id))
         {
-            Game.Log($"{info.Name}: asks for full access - allow it in the Mods window first");
+            Game.Log($"{info.Name}: asks for {(info.Trusted ? "full access" : "permissions")} - allow it in the Mods window first");
             return;
         }
         if (info == null || info.Error != null)
@@ -601,7 +602,7 @@ internal static class ModManager
                 ModRegistry.All.Add(new ModInfo(m?.Id ?? folderName, m?.Name ?? folderName, m?.Description ?? "", m?.Author ?? "", m?.Version ?? "?",
                     !ModRegistry.Disabled.Contains(m?.Id ?? folderName), folder,
                     "Not loaded: " + why + string.Concat(details.Take(6).Select(d => "\n" + d)),
-                    ContainsGml: GmlRuntime.ContainsGml(folder), Trusted: m?.Trusted ?? false));
+                    ContainsGml: GmlRuntime.ContainsGml(folder), Trusted: m?.Trusted ?? false, Permissions: m?.Permissions));
             }
         }
         // (No compile happened: a missing or invalid mod.json, or a StoneForge too old for it.)

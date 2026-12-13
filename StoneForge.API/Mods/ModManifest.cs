@@ -34,7 +34,19 @@ public sealed class ModManifest
         After = data.After ?? Array.Empty<string>();
         Contributors = Array.AsReadOnly(data.Contributors?.ToArray() ?? Array.Empty<string>());
         Github = data.Github;
+        Permissions = data.Permissions ?? Array.Empty<string>();
     }
+
+    /// <summary>The ways out of StoneForge's sandbox it asks for (mod.json "permissions": "network", "clipboard",
+    /// "browser"). A mod asking for any runs only once the player has allowed it in the Mods window, as a trusted one.
+    /// (A trusted mod has them all.)</summary>
+    public IReadOnlyList<string> Permissions { get; }
+
+    /// <summary>Whether the player must allow it before it runs: it's trusted, or asks for permissions.</summary>
+    public bool NeedsAllowing => Trusted || Permissions.Count > 0;
+
+    /// <summary>Whether it may use a permission: it asked for it (and so was allowed), or it's trusted.</summary>
+    public bool Has(string permission) => Trusted || Permissions.Contains(permission);
 
     /// <summary>The mod's permanent ID: lowercase letters and digits, single underscores between them.</summary>
     public string Id { get; }

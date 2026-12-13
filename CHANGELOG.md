@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Permissions for C# mods.** A mod can ask for specific ways out of StoneForge's sandbox in `mod.json`, instead of
+  full access: `"permissions": ["network", "clipboard", "browser"]`. Like a trusted mod, it runs only once the player
+  allows it in the Mods window, whose page says in plain words what it asks for. Then it can use `context.Web.Get` /
+  `Post` (http and https, in the background, answered on the game's thread, 30 s and 8 MB at most),
+  `context.Clipboard.Text`, and `context.OpenUrl`. Without the permission each refuses; a trusted mod has them all.
+
 - **Saves remember their mods.** Every save keeps which mods it was made with (C# mods and MSL packages, with their
   versions). Loading one made with a mod that isn't running now keeps a backup of it (never deleted with the other
   backups), logs how many of that mod's things are in the save, and asks whether to go back to the main menu without
