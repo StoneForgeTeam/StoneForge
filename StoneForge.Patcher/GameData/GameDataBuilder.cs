@@ -178,6 +178,7 @@ internal static class GameDataBuilder
         foreach (string known in new[] { game.KnownConsumables, game.KnownSkills, game.KnownObjects, game.HookedScripts })
             if (File.Exists(known))
                 File.Delete(known);
+        SmlPatches.ForgetCache(game);
     }
 
     private static UndertaleData Read(string file)

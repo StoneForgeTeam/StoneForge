@@ -9,6 +9,13 @@
   and `OnSpawned` / `OnLoaded` / `OnDied` react to them. An enemy's `SpawnChance` lets the game's own spawns of its
   base be one of these. They're saved with their place and load as themselves; with their mod gone they load as the
   game's, and become the mod's again when it's back.
+- **Faster MSL patching.** Standard MSL now shares one decompile context per mod, as MSL Enhanced does. Before, it
+  made a new one for every function, which decompiled again every script that function calls: 10-25 seconds each.
+  With katana and StealthMode, a full re-patch took 14 min 32 s and now takes 3 min 15 s; the MSL step itself went from
+  about 13 min 40 s to 2 min, with identical bytecode. MSL's result is also kept in `dotnet\msl-cache`
+  and reused while the MSL packages and the game are unchanged, so a C# mod's new hooks or a StoneForge update no longer
+  run MSL again: that rebuild takes about 1 min. (MSL's DLL is unchanged on disk: the helper rewrites it in memory as it loads. Set
+  `STONEFORGE_MSL_FRESH_CONTEXTS=1` to patch as before.)
 - **Traders.** `context.Traders.Sell(item, count, at: trader => ...)` puts a mod's (or the game's) items in traders'
   stock each time they restock - saved, priced and sold as the game's own. `OnPrices` changes a trader's selling and
   buying prices as the game works them out, `Buys` decides what a trader will buy, and `OnBought` / `OnSold` report

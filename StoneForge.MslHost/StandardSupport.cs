@@ -32,11 +32,14 @@ internal static class StandardSupport
             if (mod.Version != Main.Instance.mslVersion)
                 Log.Warning("Mod {{{0}}} was built with msl {{{1}}} which is different from the current msl {{{2}}}", mod.Name, mod.Version, Main.Instance.mslVersion);
             TextureLoader.LoadTextures(mod);
+            // (A new decompile context for each mod, as MSL Enhanced does.)
+            SharedDecompile.Reset();
             mod.instance.PatchMod();
             foreach (var type in mod.Assembly.GetTypes().Where(t => !t.IsAbstract && t.IsSubclassOf(typeof(Weapon))))
                 ModLoader.LoadWeapon(type);
             mod.PatchStatus = PatchStatus.Success;
         }
+        SharedDecompile.Reset();
         var credits = (System.Collections.Generic.List<(string, string[])>)typeof(ModLoader).GetField("Credits", flags)!.GetValue(null)!;
         EnhancedSupport.Once(continuation, "disclaimer room", () => EnhancedSupport.InvokeMsl("AddDisclaimerRoom",
             credits.Select(c => c.Item1).ToArray(), credits.SelectMany(c => c.Item2).Distinct().ToArray()));

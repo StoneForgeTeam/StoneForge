@@ -61,13 +61,16 @@ internal static class SmlPatches
         string host = Path.Combine(HostDirectory, "StoneForge.MslHost.exe");
         if (!File.Exists(host)) throw new FileNotFoundException("MSL compatibility helper missing. Reinstall the complete StoneForge release.", host);
         Preflight.RequireMslRuntime();
+        // (Each pass on the last one's output: standard MSL's packages, then MSL Enhanced's.)
+        var passes = runtime.Passes(packages);
+        string? key = CacheKey(game, passes);
+        if (key != null && Cached(game, key, out metadata) is { } saved)
+            return saved;
         string work = Path.Combine(game.Dotnet, "msl-work", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(work);
         try
         {
             metadata = new();
-            // (Each pass on the last one's output: standard MSL's packages, then MSL Enhanced's.)
-            var passes = runtime.Passes(packages);
             string input = game.BaseData;
             using var log = new StreamWriter(Path.Combine(game.Dotnet, "msl-patch.log"), false) { AutoFlush = true };
             for (int i = 0; i < passes.Count; i++)
@@ -79,10 +82,74 @@ internal static class SmlPatches
                 input = RunPass(game, passes[i], input, passWork, audio, log, metadata, continuation: i > 0);
             }
             PatcherConsole.Log("MSL: Checking patched game data...");
-            using var stream = File.OpenRead(input);
-            return UndertaleModLib.UndertaleIO.Read(stream);
+            UndertaleModLib.UndertaleData patched;
+            using (var stream = File.OpenRead(input))
+                patched = UndertaleModLib.UndertaleIO.Read(stream);
+            if (key != null)
+                Save(game, key, input, metadata);
+            return patched;
         }
         finally { Directory.Delete(work, recursive: true); }
+    }
+
+    // ---- MSL's result, kept: MSL runs again only when what it patches changes ----
+    // (Its packages and their order, the game's data, MSL itself. What StoneForge adds after it - mods' hooks, a new
+    // StoneForge - starts from the kept result.)
+
+    internal static string CacheDirectory(GameFolder game) => Path.Combine(game.Dotnet, "msl-cache");
+
+    // What MSL's result follows from (null: not kept - MSL Enhanced's passes also make audio and AppData files).
+    private static string? CacheKey(GameFolder game, List<SmlPass> passes)
+    {
+        if (passes.Any(p => p.Runtime.Enhanced && p.Packages.Count > 0))
+            return null;
+        var info = new FileInfo(game.BaseData);
+        return string.Join("\n", new[] { "1", info.Length + "|" + info.LastWriteTimeUtc.Ticks, HostKey() }
+            .Concat(passes.Where(p => p.Packages.Count > 0).Select(p => p.Runtime.Key + "|"
+                + string.Join(",", p.Packages.Select(package => Path.GetFileName(package.Path) + ":" + package.Hash)))));
+    }
+
+    private static UndertaleModLib.UndertaleData? Cached(GameFolder game, string key, out Dictionary<string, SmlMetadata> metadata)
+    {
+        metadata = new();
+        string dir = CacheDirectory(game), data = Path.Combine(dir, "patched.win"), keyFile = Path.Combine(dir, "key.txt");
+        try
+        {
+            if (!File.Exists(data) || !File.Exists(keyFile) || File.ReadAllText(keyFile) != key)
+                return null;
+            metadata = JsonSerializer.Deserialize<Dictionary<string, SmlMetadata>>(File.ReadAllText(Path.Combine(dir, "metadata.json"))) ?? new();
+            PatcherConsole.Log("MSL: The MSL mods and the game are as last time - using MSL's result from then (dotnet/msl-cache).");
+            using var stream = File.OpenRead(data);
+            return UndertaleModLib.UndertaleIO.Read(stream);
+        }
+        catch (Exception error)
+        {
+            PatcherConsole.Log("MSL: Couldn't use the kept result (" + error.Message + ") - patching again.");
+            metadata = new();
+            return null;
+        }
+    }
+
+    private static void Save(GameFolder game, string key, string patched, Dictionary<string, SmlMetadata> metadata)
+    {
+        string dir = CacheDirectory(game), keyFile = Path.Combine(dir, "key.txt");
+        try
+        {
+            Directory.CreateDirectory(dir);
+            // (The key last: a result half-written never matches.)
+            if (File.Exists(keyFile)) File.Delete(keyFile);
+            File.Copy(patched, Path.Combine(dir, "patched.win"), overwrite: true);
+            File.WriteAllText(Path.Combine(dir, "metadata.json"), JsonSerializer.Serialize(metadata));
+            File.WriteAllText(keyFile, key);
+        }
+        catch (Exception error) { PatcherConsole.Log("MSL: Couldn't keep MSL's result for next time: " + error.Message); }
+    }
+
+    /// <summary>Removes the kept result (uninstalling).</summary>
+    internal static void ForgetCache(GameFolder game)
+    {
+        string dir = CacheDirectory(game);
+        if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true);
     }
 
     // One run of the MSL helper: its packages, on its runtime, applied to input - the patched data's path.
