@@ -8,7 +8,8 @@ To publish a release:
 
 1. Set `<Version>` in `Directory.Build.props`, for example `1.1.0`.
 2. Add a `## 1.1.0 — <title>` section to [CHANGELOG.md](CHANGELOG.md). Its text becomes the release notes.
-3. Merge to `main`, then tag the merged commit and push the tag:
+3. Check the version against what changed in [StoneForge.API/PublicAPI.txt](StoneForge.API/PublicAPI.txt) since the last release: lines removed or changed need a new major version (2.0.0); lines only added, a minor one (1.1.0); none, a patch (1.0.1). Lines starting `[SF0001]` are experimental and may change in a minor release.
+4. Merge to `main`, then tag the merged commit and push the tag:
 
    ```powershell
    git fetch origin

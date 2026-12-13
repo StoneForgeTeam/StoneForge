@@ -1,0 +1,2489 @@
+StoneForge.Alarms.Item[System.Int32 index] : System.Int32 { get; set; }
+StoneForge.ArmorColumn.Slot = 1
+StoneForge.ArmorColumn.Tier = 0
+StoneForge.Attack.Attacker : StoneForge.GameInstance { get; }
+StoneForge.Attack.ByPlayer : System.Boolean { get; }
+StoneForge.Attack.Damage : System.Double { get; }
+StoneForge.Attack.DealExtraDamage(System.Double amount) -> System.Void
+StoneForge.Attack.IsHit : System.Boolean { get; }
+StoneForge.Attack.IsRanged : System.Boolean { get; }
+StoneForge.Attack.Killed : System.Boolean { get; }
+StoneForge.Attack.OnPlayer : System.Boolean { get; }
+StoneForge.Attack.Result : StoneForge.AttackResult { get; }
+StoneForge.Attack.Target : StoneForge.GameInstance { get; }
+StoneForge.AttackResult.Block = 2
+StoneForge.AttackResult.Crit = 1
+StoneForge.AttackResult.Dodge = 3
+StoneForge.AttackResult.Fumble = 4
+StoneForge.AttackResult.Hit = 0
+StoneForge.BuffKind.Buff = 0
+StoneForge.BuffKind.Debuff = 1
+StoneForge.BuffStat.AGL = 0
+StoneForge.BuffStat.Abilities_Energy_Cost = 1
+StoneForge.BuffStat.Arcane_Resistance = 2
+StoneForge.BuffStat.Arcanistic_Distance = 3
+StoneForge.BuffStat.Arcanistic_Power = 4
+StoneForge.BuffStat.Armor_Damage = 5
+StoneForge.BuffStat.Armor_Piercing = 6
+StoneForge.BuffStat.Arms_DEF = 7
+StoneForge.BuffStat.Astromantic_Power = 8
+StoneForge.BuffStat.Avoiding_Trap = 9
+StoneForge.BuffStat.Backfire_Damage_Change = 10
+StoneForge.BuffStat.Bleeding_Chance = 11
+StoneForge.BuffStat.Bleeding_Resistance = 12
+StoneForge.BuffStat.Bleeding_Resistance_Hands = 13
+StoneForge.BuffStat.Bleeding_Resistance_Head = 14
+StoneForge.BuffStat.Bleeding_Resistance_Legs = 15
+StoneForge.BuffStat.Bleeding_Resistance_Tors = 16
+StoneForge.BuffStat.Block_Power = 17
+StoneForge.BuffStat.Block_Recovery = 18
+StoneForge.BuffStat.Blunt_Resistance = 19
+StoneForge.BuffStat.Body_DEF = 20
+StoneForge.BuffStat.Bodypart_Damage = 21
+StoneForge.BuffStat.Bonus_Range = 22
+StoneForge.BuffStat.CRT = 23
+StoneForge.BuffStat.CRTD = 24
+StoneForge.BuffStat.CTA = 25
+StoneForge.BuffStat.Caustic_Resistance = 26
+StoneForge.BuffStat.Charge_Distance = 27
+StoneForge.BuffStat.Cooldown_Reduction = 28
+StoneForge.BuffStat.Crit_Avoid = 29
+StoneForge.BuffStat.Cryomantic_Power = 30
+StoneForge.BuffStat.DEF = 31
+StoneForge.BuffStat.Damage_Received = 32
+StoneForge.BuffStat.Damage_Returned = 33
+StoneForge.BuffStat.Daze_Chance = 34
+StoneForge.BuffStat.Duration_Resistance = 35
+StoneForge.BuffStat.EVS = 36
+StoneForge.BuffStat.Electromantic_Power = 37
+StoneForge.BuffStat.FMB = 38
+StoneForge.BuffStat.Fatigue_Change = 39
+StoneForge.BuffStat.Fire_Resistance = 40
+StoneForge.BuffStat.Fortitude = 41
+StoneForge.BuffStat.Frost_Resistance = 42
+StoneForge.BuffStat.Geomantic_Power = 43
+StoneForge.BuffStat.HEAR = 44
+StoneForge.BuffStat.HP_turn = 45
+StoneForge.BuffStat.Head_DEF = 46
+StoneForge.BuffStat.Healing_Received = 47
+StoneForge.BuffStat.Health_Restoration = 48
+StoneForge.BuffStat.Hit_Chance = 49
+StoneForge.BuffStat.Immob_Chance = 50
+StoneForge.BuffStat.Knockback_Chance = 51
+StoneForge.BuffStat.Knockback_Resistance = 52
+StoneForge.BuffStat.Legs_DEF = 53
+StoneForge.BuffStat.Lifesteal = 54
+StoneForge.BuffStat.MP_Restoration = 55
+StoneForge.BuffStat.MP_turn = 56
+StoneForge.BuffStat.Magic_Power = 57
+StoneForge.BuffStat.Magic_Resistance = 58
+StoneForge.BuffStat.Manasteal = 59
+StoneForge.BuffStat.Max_Energy_Threshold = 60
+StoneForge.BuffStat.Miracle_Chance = 61
+StoneForge.BuffStat.Miracle_Power = 62
+StoneForge.BuffStat.Miscast_Chance = 63
+StoneForge.BuffStat.Morale_Factor = 64
+StoneForge.BuffStat.Nature_Resistance = 65
+StoneForge.BuffStat.PRC = 66
+StoneForge.BuffStat.PRR = 67
+StoneForge.BuffStat.Pain_Change = 68
+StoneForge.BuffStat.Pain_Resistance = 69
+StoneForge.BuffStat.Physical_Resistance = 70
+StoneForge.BuffStat.Piercing_Resistance = 71
+StoneForge.BuffStat.Poison_Resistance = 72
+StoneForge.BuffStat.Psimantic_Power = 73
+StoneForge.BuffStat.Psionic_Resistance = 74
+StoneForge.BuffStat.Pyromantic_Power = 75
+StoneForge.BuffStat.Rending_Resistance = 76
+StoneForge.BuffStat.STL = 77
+StoneForge.BuffStat.STR = 78
+StoneForge.BuffStat.Sacred_Resistance = 79
+StoneForge.BuffStat.Savvy = 80
+StoneForge.BuffStat.Shock_Resistance = 81
+StoneForge.BuffStat.Skills_Energy_Cost = 82
+StoneForge.BuffStat.Slashing_Resistance = 83
+StoneForge.BuffStat.Spell_Armor_Piercing = 84
+StoneForge.BuffStat.Spell_Hit_Chance = 85
+StoneForge.BuffStat.Spells_Energy_Cost = 86
+StoneForge.BuffStat.Stagger_Chance = 87
+StoneForge.BuffStat.Stun_Chance = 88
+StoneForge.BuffStat.Stun_Resistance = 89
+StoneForge.BuffStat.Swimming_Cost = 90
+StoneForge.BuffStat.Sword_Duration_Resistance = 91
+StoneForge.BuffStat.Trade_Favorability = 92
+StoneForge.BuffStat.Unholy_Resistance = 93
+StoneForge.BuffStat.VSN = 94
+StoneForge.BuffStat.VSN_Bonus = 95
+StoneForge.BuffStat.Venomantic_Power = 96
+StoneForge.BuffStat.Vitality = 97
+StoneForge.BuffStat.WIL = 98
+StoneForge.BuffStat.Weapon_Damage = 99
+StoneForge.BuffStat.currentVSN = 100
+StoneForge.BuffStat.max_hp = 101
+StoneForge.BuffStat.max_mp = 102
+StoneForge.BuffStat.range = 103
+StoneForge.Cell.Center : StoneForge.Point { get; }
+StoneForge.Cell.Corner : StoneForge.Point { get; }
+StoneForge.Cell.Deconstruct(out System.Int32 X, out System.Int32 Y) -> System.Void
+StoneForge.Cell.DistanceTo(StoneForge.Cell other) -> System.Int32
+StoneForge.Cell.Equals(StoneForge.Cell other) -> System.Boolean
+StoneForge.Cell.IsNextTo(StoneForge.Cell other) -> System.Boolean
+StoneForge.Cell.Neighbours : System.Collections.Generic.IEnumerable<StoneForge.Cell> { get; }
+StoneForge.Cell.Offset(System.Int32 dx, System.Int32 dy) -> StoneForge.Cell
+StoneForge.Cell.X : System.Int32 { get; init; }
+StoneForge.Cell.Y : System.Int32 { get; init; }
+StoneForge.Cell.ctor(System.Int32 X, System.Int32 Y)
+StoneForge.CharacterAttribute.Agility = 1
+StoneForge.CharacterAttribute.Perception = 2
+StoneForge.CharacterAttribute.Strength = 0
+StoneForge.CharacterAttribute.Vitality = 3
+StoneForge.CharacterAttribute.Willpower = 4
+StoneForge.CharacterLook.<Clone>$() -> StoneForge.CharacterLook
+StoneForge.CharacterLook.Body : StoneForge.GmValue { get; init; }
+StoneForge.CharacterLook.Build() -> StoneForge.CharacterSprites
+StoneForge.CharacterLook.Deconstruct(out System.Int32 FramesX, out System.Int32 FramesY, out StoneForge.GmValue Ground, out StoneForge.GmValue Body, out System.Collections.Generic.IReadOnlyList<StoneForge.LookLayer> Layers) -> System.Void
+StoneForge.CharacterLook.Equals(StoneForge.CharacterLook other) -> System.Boolean
+StoneForge.CharacterLook.FramesX : System.Int32 { get; init; }
+StoneForge.CharacterLook.FramesY : System.Int32 { get; init; }
+StoneForge.CharacterLook.Ground : StoneForge.GmValue { get; init; }
+StoneForge.CharacterLook.Layers : System.Collections.Generic.IReadOnlyList<StoneForge.LookLayer> { get; init; }
+StoneForge.CharacterLook.ToJson() -> System.String
+StoneForge.CharacterLook.ctor(System.Int32 FramesX, System.Int32 FramesY, StoneForge.GmValue Ground, StoneForge.GmValue Body, System.Collections.Generic.IReadOnlyList<StoneForge.LookLayer> Layers)
+StoneForge.CharacterSprites.All : System.Collections.Generic.IReadOnlyList<System.Int32> { get; }
+StoneForge.CharacterSprites.Blinking : System.Int32 { get; }
+StoneForge.CharacterSprites.Dispose() -> System.Void
+StoneForge.CharacterSprites.FlashNegative : System.Int32 { get; }
+StoneForge.CharacterSprites.FlashPositive : System.Int32 { get; }
+StoneForge.CharacterSprites.For(System.Double flash, System.Boolean blinking) -> System.Int32
+StoneForge.CharacterSprites.IsDisposed : System.Boolean { get; }
+StoneForge.CharacterSprites.Mask : System.Int32 { get; }
+StoneForge.CharacterSprites.Normal : System.Int32 { get; }
+StoneForge.ChoiceSetting.Options : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+StoneForge.ChoiceSetting.Selected : System.String { get; }
+StoneForge.CodeEvent<T>.After(StoneForge.ModContext context, System.Action<T, StoneForge.Instance> handler, System.Int32 order = 0) -> System.IDisposable
+StoneForge.CodeEvent<T>.After(StoneForge.ModContext context, System.Action<T> handler, System.Int32 order = 0) -> System.IDisposable
+StoneForge.CodeEvent<T>.Before(StoneForge.ModContext context, System.Func<T, StoneForge.Instance, System.Boolean> handler, System.Int32 order = 0) -> System.IDisposable
+StoneForge.CodeEvent<T>.Before(StoneForge.ModContext context, System.Func<T, System.Boolean> handler, System.Int32 order = 0) -> System.IDisposable
+StoneForge.CodeEvent<T>.CodeName : System.String { get; }
+StoneForge.CodeEvent<T>.ctor(System.String codeName)
+StoneForge.Consumable.BasedOn : System.String { get; }
+StoneForge.Consumable.Description : System.String { get; protected set; }
+StoneForge.Consumable.DisplayName : System.String { get; protected set; }
+StoneForge.Consumable.Id : System.String { get; }
+StoneForge.Consumable.InventorySprite : System.String { get; protected set; }
+StoneForge.Consumable.Key : System.String { get; }
+StoneForge.Consumable.LootSprite : System.String { get; protected set; }
+StoneForge.Consumable.ShowModName : System.Boolean { get; protected set; }
+StoneForge.ConsumableColumn.Cat = 3
+StoneForge.ConsumableColumn.EffPrice = 1
+StoneForge.ConsumableColumn.Health_Restoration = 5
+StoneForge.ConsumableColumn.Price = 0
+StoneForge.ConsumableColumn.Weight = 4
+StoneForge.ConsumableColumn.tier = 2
+StoneForge.ContainerItemEvent.Container : StoneForge.OpenContainer { get; }
+StoneForge.ContainerItemEvent.Item : StoneForge.InventoryItem { get; }
+StoneForge.ContextMenu.Add(System.String text, System.Action<StoneForge.Instance> onClick, System.Int32? index = null, System.Boolean enabled = true, System.String hover = null) -> System.String
+StoneForge.ContextMenu.Has(System.String key) -> System.Boolean
+StoneForge.ContextMenu.Items : System.Collections.Generic.IReadOnlyList<StoneForge.ContextMenuItem> { get; }
+StoneForge.ContextMenu.Remove(System.String key) -> System.Boolean
+StoneForge.ContextMenu.SetEnabled(System.String key, System.Boolean enabled) -> System.Boolean
+StoneForge.ContextMenu.SetText(System.String key, System.String text) -> System.Boolean
+StoneForge.ContextMenu.Target : StoneForge.Instance { get; }
+StoneForge.ContextMenuItem.Deconstruct(out System.String Key, out System.String Text, out System.Boolean Enabled, out System.String Hover) -> System.Void
+StoneForge.ContextMenuItem.Enabled : System.Boolean { get; init; }
+StoneForge.ContextMenuItem.Equals(StoneForge.ContextMenuItem other) -> System.Boolean
+StoneForge.ContextMenuItem.Hover : System.String { get; init; }
+StoneForge.ContextMenuItem.Key : System.String { get; init; }
+StoneForge.ContextMenuItem.Text : System.String { get; init; }
+StoneForge.ContextMenuItem.ctor(System.String Key, System.String Text, System.Boolean Enabled, System.String Hover)
+StoneForge.ContractDefinition.BasedOn : System.String { get; }
+StoneForge.ContractDefinition.DeadlineHours : System.Int32? { get; init; }
+StoneForge.ContractDefinition.Description : System.String { get; }
+StoneForge.ContractDefinition.DescriptionKey : System.String { get; init; }
+StoneForge.ContractDefinition.ExpirationHours : System.Int32? { get; init; }
+StoneForge.ContractDefinition.Faction : System.String { get; init; }
+StoneForge.ContractDefinition.GenerateNaturally : System.Boolean { get; init; }
+StoneForge.ContractDefinition.Key : System.String { get; }
+StoneForge.ContractDefinition.Objectives : System.Collections.Generic.List<StoneForge.QuestObjective> { get; }
+StoneForge.ContractDefinition.OnGenerated : System.Action<StoneForge.CustomContract> { get; init; }
+StoneForge.ContractDefinition.OnReward : System.Action<StoneForge.CustomContract> { get; init; }
+StoneForge.ContractDefinition.ReputationReward : System.Int32? { get; init; }
+StoneForge.ContractDefinition.ReturnText : System.String { get; init; }
+StoneForge.ContractDefinition.ReturnTextKey : System.String { get; init; }
+StoneForge.ContractDefinition.RewardCrowns : System.Int32? { get; init; }
+StoneForge.ContractDefinition.Settlement : System.String { get; init; }
+StoneForge.ContractDefinition.Title : System.String { get; }
+StoneForge.ContractDefinition.TitleKey : System.String { get; init; }
+StoneForge.ContractDefinition.TravelText : System.String { get; init; }
+StoneForge.ContractDefinition.TravelTextKey : System.String { get; init; }
+StoneForge.ContractDefinition.ctor(System.String key, System.String basedOn, System.String title, System.String description)
+StoneForge.CustomContract.Accept() -> System.Boolean
+StoneForge.CustomContract.Advance(System.String objective, System.Int32 amount = 1) -> System.Boolean
+StoneForge.CustomContract.ClaimReward() -> System.Boolean
+StoneForge.CustomContract.Data : StoneForge.DsMap { get; }
+StoneForge.CustomContract.Fail() -> System.Boolean
+StoneForge.CustomContract.Id : System.String { get; }
+StoneForge.CustomContract.Index : System.Int32 { get; }
+StoneForge.CustomContract.IsCompleted : System.Boolean { get; }
+StoneForge.CustomContract.IsFailed : System.Boolean { get; }
+StoneForge.CustomContract.IsReady : System.Boolean { get; }
+StoneForge.CustomContract.IsTaken : System.Boolean { get; }
+StoneForge.CustomContract.Progress(System.String objective) -> System.Int32
+StoneForge.CustomContract.SetProgress(System.String objective, System.Int32 count) -> System.Boolean
+StoneForge.CustomContractType.Create(StoneForge.Cell dungeon) -> StoneForge.CustomContract
+StoneForge.CustomContractType.Id : System.String { get; }
+StoneForge.CustomContractType.Instances : System.Collections.Generic.IReadOnlyList<StoneForge.CustomContract> { get; }
+StoneForge.CustomQuest.Advance(System.String objective, System.Int32 amount = 1) -> System.Boolean
+StoneForge.CustomQuest.ClaimReward() -> System.Boolean
+StoneForge.CustomQuest.Complete() -> System.Boolean
+StoneForge.CustomQuest.Data : StoneForge.DsMap? { get; }
+StoneForge.CustomQuest.Fail() -> System.Boolean
+StoneForge.CustomQuest.Id : System.String { get; }
+StoneForge.CustomQuest.IsAvailable : System.Boolean { get; }
+StoneForge.CustomQuest.IsCompleted : System.Boolean { get; }
+StoneForge.CustomQuest.IsFailed : System.Boolean { get; }
+StoneForge.CustomQuest.IsStarted : System.Boolean { get; }
+StoneForge.CustomQuest.Progress(System.String objective) -> System.Int32
+StoneForge.CustomQuest.RewardClaimed : System.Boolean { get; }
+StoneForge.CustomQuest.SetProgress(System.String objective, System.Int32 count) -> System.Boolean
+StoneForge.CustomQuest.Start() -> System.Boolean
+StoneForge.DamageHit.Amount : System.Double { get; }
+StoneForge.DamageHit.Dealt : System.Int32 { get; }
+StoneForge.DamageHit.Source : StoneForge.GameInstance { get; }
+StoneForge.DamageHit.Target : StoneForge.GameInstance { get; }
+StoneForge.DamageHit.Type : StoneForge.DamageType { get; }
+StoneForge.DamageOptions.ArmorPiercing : System.Double { get; init; }
+StoneForge.DamageOptions.Log : System.Boolean { get; init; }
+StoneForge.DamageOptions.Name : System.String { get; init; }
+StoneForge.DamageOptions.ctor()
+StoneForge.DamageType.GameName : System.String { get; }
+StoneForge.DamageType.Name : System.String { get; protected set; }
+StoneForge.DamageType.Resistance : System.String { get; }
+StoneForge.DeathEvent.Killer : StoneForge.Instance { get; }
+StoneForge.DeathEvent.Unit : StoneForge.Instance { get; }
+StoneForge.DialogConditionAttribute.Key : System.String { get; }
+StoneForge.DialogConditionAttribute.ctor(System.String key)
+StoneForge.DialogConditionResult.Enabled = 1
+StoneForge.DialogConditionResult.Hidden = 2
+StoneForge.DialogConditionResult.Visible = 0
+StoneForge.DialogOptionAttribute.Key : System.String { get; }
+StoneForge.DialogOptionAttribute.TextKey : System.String { get; set; }
+StoneForge.DialogOptionAttribute.ctor(System.String key)
+StoneForge.DialogOptionContext.Conversation : StoneForge.DialogueConversation { get; }
+StoneForge.DialogOptionContext.Id : System.String { get; }
+StoneForge.DialogOptionContext.Mod : StoneForge.ModContext { get; }
+StoneForge.DialogOptionContext.Open(StoneForge.RegisteredDialogue dialogue, System.String node = null) -> StoneForge.DialogueConversation
+StoneForge.DialogOptionContext.Panel : StoneForge.Instance { get; }
+StoneForge.DialogOptionContext.Player : StoneForge.Instance { get; }
+StoneForge.DialogOptionContext.Speaker : StoneForge.Instance { get; }
+StoneForge.DialogueChoice.EnabledWhen : System.Func<StoneForge.DialogueConversation, System.Boolean> { get; init; }
+StoneForge.DialogueChoice.Key : System.String { get; }
+StoneForge.DialogueChoice.NextNode : System.String { get; }
+StoneForge.DialogueChoice.OnSelected : System.Action<StoneForge.DialogueConversation> { get; init; }
+StoneForge.DialogueChoice.Text : System.String { get; }
+StoneForge.DialogueChoice.TextArguments : System.Func<StoneForge.DialogueConversation, System.Object[]> { get; init; }
+StoneForge.DialogueChoice.TextKey : System.String { get; init; }
+StoneForge.DialogueChoice.TextProvider : System.Func<StoneForge.DialogueConversation, System.String> { get; init; }
+StoneForge.DialogueChoice.VisibleWhen : System.Func<StoneForge.DialogueConversation, System.Boolean> { get; init; }
+StoneForge.DialogueChoice.ctor(System.String key, System.String text, System.String nextNode = null)
+StoneForge.DialogueCloseReason.CallbackFailed = 5
+StoneForge.DialogueCloseReason.Cancelled = 1
+StoneForge.DialogueCloseReason.Completed = 0
+StoneForge.DialogueCloseReason.ModUnloaded = 4
+StoneForge.DialogueCloseReason.RoomChanged = 3
+StoneForge.DialogueCloseReason.SpeakerUnavailable = 2
+StoneForge.DialogueConversation.Choose(System.String key) -> System.Boolean
+StoneForge.DialogueConversation.Close() -> System.Void
+StoneForge.DialogueConversation.CloseReason : StoneForge.DialogueCloseReason? { get; }
+StoneForge.DialogueConversation.GoTo(System.String node) -> System.Boolean
+StoneForge.DialogueConversation.Id : System.String { get; }
+StoneForge.DialogueConversation.IsOpen : System.Boolean { get; }
+StoneForge.DialogueConversation.NodeKey : System.String { get; }
+StoneForge.DialogueConversation.Refresh() -> System.Void
+StoneForge.DialogueConversation.Responses : System.Collections.Generic.IReadOnlyList<StoneForge.DialogueResponse> { get; }
+StoneForge.DialogueConversation.Speaker : StoneForge.Instance { get; }
+StoneForge.DialogueConversation.SpeakerName : System.String { get; }
+StoneForge.DialogueConversation.State : System.Collections.Generic.IDictionary<System.String, System.Object> { get; }
+StoneForge.DialogueConversation.Text : System.String { get; }
+StoneForge.DialogueDefinition.Key : System.String { get; }
+StoneForge.DialogueDefinition.MaximumDistance : System.Int32? { get; init; }
+StoneForge.DialogueDefinition.Nodes : System.Collections.Generic.List<StoneForge.DialogueNode> { get; }
+StoneForge.DialogueDefinition.OnClosed : System.Action<StoneForge.DialogueConversation> { get; init; }
+StoneForge.DialogueDefinition.StartNode : System.String { get; }
+StoneForge.DialogueDefinition.ctor(System.String key, System.String startNode)
+StoneForge.DialogueNode.Choices : System.Collections.Generic.List<StoneForge.DialogueChoice> { get; }
+StoneForge.DialogueNode.Key : System.String { get; }
+StoneForge.DialogueNode.OnEnter : System.Action<StoneForge.DialogueConversation> { get; init; }
+StoneForge.DialogueNode.Text : System.String { get; }
+StoneForge.DialogueNode.TextArguments : System.Func<StoneForge.DialogueConversation, System.Object[]> { get; init; }
+StoneForge.DialogueNode.TextKey : System.String { get; init; }
+StoneForge.DialogueNode.TextProvider : System.Func<StoneForge.DialogueConversation, System.String> { get; init; }
+StoneForge.DialogueNode.ctor(System.String key, System.String text)
+StoneForge.DialogueResponse.<Clone>$() -> StoneForge.DialogueResponse
+StoneForge.DialogueResponse.Deconstruct(out System.String Key, out System.String Text, out System.Boolean IsEnabled) -> System.Void
+StoneForge.DialogueResponse.Equals(StoneForge.DialogueResponse other) -> System.Boolean
+StoneForge.DialogueResponse.IsEnabled : System.Boolean { get; init; }
+StoneForge.DialogueResponse.Key : System.String { get; init; }
+StoneForge.DialogueResponse.Text : System.String { get; init; }
+StoneForge.DialogueResponse.ctor(System.String Key, System.String Text, System.Boolean IsEnabled)
+StoneForge.DoorEvent.Door : StoneForge.Instance { get; }
+StoneForge.DoorEvent.Opening : System.Boolean { get; }
+StoneForge.DsList.Add(StoneForge.GmValue value) -> System.Void
+StoneForge.DsList.AddList(StoneForge.DsList list) -> System.Void
+StoneForge.DsList.AddMap(StoneForge.DsMap map) -> System.Void
+StoneForge.DsList.AssignFrom(StoneForge.DsList source) -> System.Void
+StoneForge.DsList.Clear() -> System.Void
+StoneForge.DsList.Count : System.Int32 { get; }
+StoneForge.DsList.Destroy() -> System.Void
+StoneForge.DsList.Equals(StoneForge.DsList other) -> System.Boolean
+StoneForge.DsList.Exists : System.Boolean { get; }
+StoneForge.DsList.GetList(System.Int32 index) -> StoneForge.DsList?
+StoneForge.DsList.GetMap(System.Int32 index) -> StoneForge.DsMap?
+StoneForge.DsList.Id : System.Int32 { get; }
+StoneForge.DsList.IsList(System.Int32 index) -> System.Boolean
+StoneForge.DsList.IsMap(System.Int32 index) -> System.Boolean
+StoneForge.DsList.Item[System.Int32 index] : StoneForge.GmValue { get; set; }
+StoneForge.DsList.RemoveAt(System.Int32 index) -> System.Void
+StoneForge.DsList.ToJson() -> System.String
+StoneForge.DsList.ToJsonNode() -> System.Text.Json.Nodes.JsonArray
+StoneForge.DsList.ctor(System.Int32 id)
+StoneForge.DsMap.AddList(StoneForge.GmValue key, StoneForge.DsList list) -> System.Void
+StoneForge.DsMap.AddMap(StoneForge.GmValue key, StoneForge.DsMap map) -> System.Void
+StoneForge.DsMap.AssignFrom(StoneForge.DsMap source) -> System.Void
+StoneForge.DsMap.Count : System.Int32 { get; }
+StoneForge.DsMap.Destroy() -> System.Void
+StoneForge.DsMap.Equals(StoneForge.DsMap other) -> System.Boolean
+StoneForge.DsMap.Exists : System.Boolean { get; }
+StoneForge.DsMap.Get(StoneForge.GmValue key, StoneForge.GmValue fallback) -> StoneForge.GmValue
+StoneForge.DsMap.GetList(StoneForge.GmValue key) -> StoneForge.DsList?
+StoneForge.DsMap.GetMap(StoneForge.GmValue key) -> StoneForge.DsMap?
+StoneForge.DsMap.Has(StoneForge.GmValue key) -> System.Boolean
+StoneForge.DsMap.Id : System.Int32 { get; }
+StoneForge.DsMap.IsList(StoneForge.GmValue key) -> System.Boolean
+StoneForge.DsMap.IsMap(StoneForge.GmValue key) -> System.Boolean
+StoneForge.DsMap.Item[StoneForge.GmValue key] : StoneForge.GmValue { get; set; }
+StoneForge.DsMap.Keys : StoneForge.GmValue[] { get; }
+StoneForge.DsMap.Remove(StoneForge.GmValue key) -> System.Void
+StoneForge.DsMap.ToJson() -> System.String
+StoneForge.DsMap.ToJsonNode() -> System.Text.Json.Nodes.JsonObject
+StoneForge.DsMap.ctor(System.Int32 id)
+StoneForge.Effect.DealDamage(System.Double amount) -> System.Void
+StoneForge.Effect.Duration : System.Int32 { get; set; }
+StoneForge.Effect.Instance : StoneForge.Instance { get; }
+StoneForge.Effect.Owner : StoneForge.GameInstance { get; }
+StoneForge.Effect.Remove() -> System.Void
+StoneForge.Effect.Target : StoneForge.GameInstance { get; }
+StoneForge.Effect.Type : StoneForge.ModBuff { get; }
+StoneForge.EquipEvent.Equipped : System.Boolean { get; }
+StoneForge.EquipEvent.Item : StoneForge.InventoryItem { get; }
+StoneForge.EscButton.Exit = 2
+StoneForge.EscButton.ExitGame = 4
+StoneForge.EscButton.LoadGame = 6
+StoneForge.EscButton.MessageLog = 5
+StoneForge.EscButton.Resume = 0
+StoneForge.EscButton.SaveAndExit = 3
+StoneForge.EscButton.Settings = 1
+StoneForge.FxOptions.Alpha : System.Double { get; init; }
+StoneForge.FxOptions.Colour : System.Int32 { get; init; }
+StoneForge.FxOptions.Light : System.Int32? { get; init; }
+StoneForge.FxOptions.Loop : System.Boolean { get; init; }
+StoneForge.FxOptions.OffsetX : System.Double { get; init; }
+StoneForge.FxOptions.OffsetY : System.Double { get; init; }
+StoneForge.FxOptions.Speed : System.Double { get; init; }
+StoneForge.FxOptions.Under : System.Boolean { get; init; }
+StoneForge.FxOptions.ctor()
+StoneForge.GameCallException.Function : System.String { get; }
+StoneForge.GameDamageTypes.Arcane.ctor()
+StoneForge.GameDamageTypes.Blunt.ctor()
+StoneForge.GameDamageTypes.Caustic.ctor()
+StoneForge.GameDamageTypes.Fire.ctor()
+StoneForge.GameDamageTypes.Frost.ctor()
+StoneForge.GameDamageTypes.Piercing.ctor()
+StoneForge.GameDamageTypes.Poison.ctor()
+StoneForge.GameDamageTypes.Psionic.ctor()
+StoneForge.GameDamageTypes.Pure.ctor()
+StoneForge.GameDamageTypes.Rending.ctor()
+StoneForge.GameDamageTypes.Sacred.ctor()
+StoneForge.GameDamageTypes.Shock.ctor()
+StoneForge.GameDamageTypes.Slashing.ctor()
+StoneForge.GameDamageTypes.Unholy.ctor()
+StoneForge.GameEffect.Deconstruct(out StoneForge.Instance Instance, out System.Int32 Object, out System.String Name, out System.Double Duration, out System.Boolean Shown, out System.Boolean Harmful) -> System.Void
+StoneForge.GameEffect.Duration : System.Double { get; init; }
+StoneForge.GameEffect.Equals(StoneForge.GameEffect other) -> System.Boolean
+StoneForge.GameEffect.Harmful : System.Boolean { get; init; }
+StoneForge.GameEffect.Instance : StoneForge.Instance { get; init; }
+StoneForge.GameEffect.Name : System.String { get; init; }
+StoneForge.GameEffect.Object : System.Int32 { get; init; }
+StoneForge.GameEffect.Shown : System.Boolean { get; init; }
+StoneForge.GameEffect.ctor(StoneForge.Instance Instance, System.Int32 Object, System.String Name, System.Double Duration, System.Boolean Shown, System.Boolean Harmful)
+StoneForge.GameFont.Default = 0
+StoneForge.GameFont.Digits = 1
+StoneForge.GameInstance.Alarm : StoneForge.Alarms { get; }
+StoneForge.GameInstance.Depth : System.Double { get; set; }
+StoneForge.GameInstance.Destroy() -> System.Void
+StoneForge.GameInstance.Exists : System.Boolean { get; }
+StoneForge.GameInstance.Id : System.Int32 { get; }
+StoneForge.GameInstance.ImageAlpha : System.Double { get; set; }
+StoneForge.GameInstance.ImageAngle : System.Double { get; set; }
+StoneForge.GameInstance.ImageIndex : System.Double { get; set; }
+StoneForge.GameInstance.ImageSpeed : System.Double { get; set; }
+StoneForge.GameInstance.ImageXScale : System.Double { get; set; }
+StoneForge.GameInstance.ImageYScale : System.Double { get; set; }
+StoneForge.GameInstance.Instance : StoneForge.Instance { get; }
+StoneForge.GameInstance.IsA(System.Int32 obj) -> System.Boolean
+StoneForge.GameInstance.ObjectIndex : System.Int32 { get; }
+StoneForge.GameInstance.SpriteIndex : System.Double { get; set; }
+StoneForge.GameInstance.Visible : System.Boolean { get; set; }
+StoneForge.GameInstance.X : System.Double { get; set; }
+StoneForge.GameInstance.XPrevious : System.Double { get; }
+StoneForge.GameInstance.Y : System.Double { get; set; }
+StoneForge.GameInstance.YPrevious : System.Double { get; }
+StoneForge.GameInstance.ctor()
+StoneForge.GameObject.AllInstances : System.Collections.Generic.IReadOnlyList<StoneForge.Instance> { get; }
+StoneForge.GameObject.Create(System.Double x, System.Double y, System.Int32 depth = 0) -> StoneForge.Instance
+StoneForge.GameObject.Id : System.String { get; }
+StoneForge.GameObject.Index : System.Int32 { get; }
+StoneForge.GameObject.Key : System.String { get; }
+StoneForge.GameObject.ObjectName : System.String { get; }
+StoneForge.GameObject.Owns(StoneForge.Instance instance) -> System.Boolean
+StoneForge.GameObject.Parent : System.String { get; }
+StoneForge.GameObject.Persistent : System.Boolean { get; protected set; }
+StoneForge.GameObject.Sprite : System.String { get; protected set; }
+StoneForge.GameObject.Visible : System.Boolean { get; protected set; }
+StoneForge.GameObjectId.o_black_overlay = 10
+StoneForge.GameObjectId.o_button = 0
+StoneForge.GameObjectId.o_cameraController = 1
+StoneForge.GameObjectId.o_close_panel = 15
+StoneForge.GameObjectId.o_container_parent = 23
+StoneForge.GameObjectId.o_contract_button = 27
+StoneForge.GameObjectId.o_controller = 13
+StoneForge.GameObjectId.o_cullingController = 9
+StoneForge.GameObjectId.o_cursorController = 24
+StoneForge.GameObjectId.o_cutscene_controller = 25
+StoneForge.GameObjectId.o_dialogue = 11
+StoneForge.GameObjectId.o_enemy = 21
+StoneForge.GameObjectId.o_exit_confirm_panel = 26
+StoneForge.GameObjectId.o_globalmap = 18
+StoneForge.GameObjectId.o_globalmapInteractiveNormal = 20
+StoneForge.GameObjectId.o_globalmapMarkUser = 19
+StoneForge.GameObjectId.o_ingame_menu_button = 16
+StoneForge.GameObjectId.o_inv_slot = 2
+StoneForge.GameObjectId.o_inventory = 22
+StoneForge.GameObjectId.o_loot = 3
+StoneForge.GameObjectId.o_mainMenuButton = 4
+StoneForge.GameObjectId.o_mainMenuNavContainer = 5
+StoneForge.GameObjectId.o_player = 6
+StoneForge.GameObjectId.o_skill_passive = 28
+StoneForge.GameObjectId.o_smoothRoomChanger = 12
+StoneForge.GameObjectId.o_textLoader = 7
+StoneForge.GameObjectId.o_time_controller = 14
+StoneForge.GameObjectId.o_unit = 17
+StoneForge.GameObjectId.o_weapon_loot = 8
+StoneForge.GameObjects.Add<T : StoneForge.GameObject>(T obj) -> T
+StoneForge.GameTime.DayFraction : System.Double { get; }
+StoneForge.GameTime.Days : System.Int32 { get; }
+StoneForge.GameTime.Equals(StoneForge.GameTime other) -> System.Boolean
+StoneForge.GameTime.Hours : System.Int32 { get; }
+StoneForge.GameTime.Minutes : System.Int32 { get; }
+StoneForge.GameTime.Months : System.Int32 { get; }
+StoneForge.GameTime.OfDay : StoneForge.TimeOfDay { get; }
+StoneForge.GameTime.Seconds : System.Int32 { get; }
+StoneForge.GameTime.Timestamp : System.Int64 { get; }
+StoneForge.GameTime.ctor(System.Int32 months, System.Int32 days, System.Int32 hours, System.Int32 minutes, System.Int32 seconds = 0)
+StoneForge.GlobalVariables.Item[System.String name] : StoneForge.GmValue { get; set; }
+StoneForge.GmArray.Delete(System.Int32 index, System.Int32 count = 1) -> System.Void
+StoneForge.GmArray.GetEnumerator() -> System.Collections.Generic.IEnumerator<StoneForge.GmValue>
+StoneForge.GmArray.Insert(System.Int32 index, params StoneForge.GmValue[] values) -> System.Void
+StoneForge.GmArray.Item[System.Int32 index] : StoneForge.GmValue { get; set; }
+StoneForge.GmArray.Length : System.Int32 { get; }
+StoneForge.GmArray.Push(params StoneForge.GmValue[] values) -> System.Void
+StoneForge.GmArray.ToArray() -> StoneForge.GmValue[]
+StoneForge.GmArray.ToJsonNode() -> System.Text.Json.Nodes.JsonArray
+StoneForge.GmKind.Array = 5
+StoneForge.GmKind.Bool = 3
+StoneForge.GmKind.Instance = 4
+StoneForge.GmKind.Real = 1
+StoneForge.GmKind.String = 2
+StoneForge.GmKind.Struct = 6
+StoneForge.GmKind.Undefined = 0
+StoneForge.GmRef.Dispose() -> System.Void
+StoneForge.GmRef.Equals(StoneForge.GmRef other) -> System.Boolean
+StoneForge.GmRef.ToJson() -> System.String
+StoneForge.GmStruct.Count : System.Int32 { get; }
+StoneForge.GmStruct.Has(System.String name) -> System.Boolean
+StoneForge.GmStruct.Item[System.String name] : StoneForge.GmValue { get; set; }
+StoneForge.GmStruct.Names : System.String[] { get; }
+StoneForge.GmStruct.Remove(System.String name) -> System.Void
+StoneForge.GmStruct.ToJsonNode() -> System.Text.Json.Nodes.JsonObject
+StoneForge.GmValue.As<T : StoneForge.GameInstance, new()>() -> T
+StoneForge.GmValue.AsArray : StoneForge.GmArray { get; }
+StoneForge.GmValue.AsBool : System.Boolean { get; }
+StoneForge.GmValue.AsDsList : StoneForge.DsList? { get; }
+StoneForge.GmValue.AsDsMap : StoneForge.DsMap? { get; }
+StoneForge.GmValue.AsInstance : StoneForge.Instance { get; }
+StoneForge.GmValue.AsInt : System.Int32 { get; }
+StoneForge.GmValue.AsReal : System.Double { get; }
+StoneForge.GmValue.AsString : System.String { get; }
+StoneForge.GmValue.AsStruct : StoneForge.GmStruct { get; }
+StoneForge.GmValue.Equals(StoneForge.GmValue other) -> System.Boolean
+StoneForge.GmValue.IsUndefined : System.Boolean { get; }
+StoneForge.GmValue.Kind : StoneForge.GmKind { get; }
+StoneForge.GmValue.ToJsonNode() -> System.Text.Json.Nodes.JsonNode
+StoneForge.GroundItem.Deconstruct(out StoneForge.Instance Instance) -> System.Void
+StoneForge.GroundItem.Equals(StoneForge.GroundItem other) -> System.Boolean
+StoneForge.GroundItem.Flight : StoneForge.ItemFlight? { get; }
+StoneForge.GroundItem.Fly(StoneForge.ItemFlight flight) -> System.Void
+StoneForge.GroundItem.InFlight : System.Boolean { get; }
+StoneForge.GroundItem.Instance : StoneForge.Instance { get; init; }
+StoneForge.GroundItem.IsOnGround : System.Boolean { get; }
+StoneForge.GroundItem.IsStatic : System.Boolean { get; }
+StoneForge.GroundItem.Land() -> System.Void
+StoneForge.GroundItem.ModData(StoneForge.ModContext context) -> StoneForge.ModData
+StoneForge.GroundItem.ObjectName : System.String { get; }
+StoneForge.GroundItem.Save() -> StoneForge.DsMap?
+StoneForge.GroundItem.ToJson() -> System.String
+StoneForge.GroundItem.X : System.Double { get; }
+StoneForge.GroundItem.Y : System.Double { get; }
+StoneForge.GroundItem.ctor(StoneForge.Instance Instance)
+StoneForge.HookScriptAttribute.ScriptName : System.String { get; }
+StoneForge.HookScriptAttribute.ctor(System.String scriptName)
+StoneForge.Instance.Alarm : StoneForge.Alarms { get; }
+StoneForge.Instance.As<T : StoneForge.GameInstance, new()>() -> T
+StoneForge.Instance.Destroy(System.Boolean runDestroyEvent = true) -> System.Void
+StoneForge.Instance.Equals(StoneForge.Instance other) -> System.Boolean
+StoneForge.Instance.Exists : System.Boolean { get; }
+StoneForge.Instance.Get(System.String name) -> StoneForge.GmValue
+StoneForge.Instance.Id : System.Int32 { get; }
+StoneForge.Instance.IsNone : System.Boolean { get; }
+StoneForge.Instance.Item[System.String name] : StoneForge.GmValue { get; set; }
+StoneForge.Instance.ModData(StoneForge.ModContext context) -> StoneForge.ModData
+StoneForge.Instance.Persist() -> StoneForge.Instance
+StoneForge.Instance.Set(System.String name, StoneForge.GmValue value) -> System.Boolean
+StoneForge.InventoryItem.Data(System.String key) -> StoneForge.GmValue
+StoneForge.InventoryItem.Deconstruct(out StoneForge.Instance Slot) -> System.Void
+StoneForge.InventoryItem.Durability : System.Double { get; set; }
+StoneForge.InventoryItem.DurabilityPercent : System.Double { get; set; }
+StoneForge.InventoryItem.Equals(StoneForge.InventoryItem other) -> System.Boolean
+StoneForge.InventoryItem.Exists : System.Boolean { get; }
+StoneForge.InventoryItem.IsEquipped : System.Boolean { get; }
+StoneForge.InventoryItem.IsIdentified : System.Boolean { get; set; }
+StoneForge.InventoryItem.MaxDurability : System.Double { get; }
+StoneForge.InventoryItem.ModData(StoneForge.ModContext context) -> StoneForge.ModData
+StoneForge.InventoryItem.Name : System.String { get; }
+StoneForge.InventoryItem.Owner : StoneForge.Instance { get; }
+StoneForge.InventoryItem.Quality : StoneForge.ItemQuality { get; }
+StoneForge.InventoryItem.SetData(System.String key, StoneForge.GmValue value) -> System.Void
+StoneForge.InventoryItem.Slot : StoneForge.Instance { get; init; }
+StoneForge.InventoryItem.Stack : System.Int32 { get; }
+StoneForge.InventoryItem.ctor(StoneForge.Instance Slot)
+StoneForge.Item.Data(System.String key) -> StoneForge.GmValue
+StoneForge.Item.Durability : System.Double { get; set; }
+StoneForge.Item.DurabilityPercent : System.Double { get; set; }
+StoneForge.Item.Exists : System.Boolean { get; }
+StoneForge.Item.Instance : StoneForge.Instance { get; }
+StoneForge.Item.IsEquipped : System.Boolean { get; }
+StoneForge.Item.MaxDurability : System.Double { get; }
+StoneForge.Item.ModData(StoneForge.ModContext context) -> StoneForge.ModData
+StoneForge.Item.Name : System.String { get; }
+StoneForge.Item.Quality : StoneForge.ItemQuality { get; }
+StoneForge.Item.SetData(System.String key, StoneForge.GmValue value) -> System.Void
+StoneForge.Item.Type : StoneForge.ModItem { get; }
+StoneForge.ItemFlight.Angle : System.Double { get; init; }
+StoneForge.ItemFlight.Deconstruct(out System.Double X, out System.Double Y, out System.Double TargetX, out System.Double TargetY, out System.Double HSpeed, out System.Double VSpeed, out System.Double Gravity, out System.Double DrawY, out System.Double Angle) -> System.Void
+StoneForge.ItemFlight.DrawY : System.Double { get; init; }
+StoneForge.ItemFlight.Equals(StoneForge.ItemFlight other) -> System.Boolean
+StoneForge.ItemFlight.Gravity : System.Double { get; init; }
+StoneForge.ItemFlight.HSpeed : System.Double { get; init; }
+StoneForge.ItemFlight.TargetX : System.Double { get; init; }
+StoneForge.ItemFlight.TargetY : System.Double { get; init; }
+StoneForge.ItemFlight.ToJson() -> System.String
+StoneForge.ItemFlight.VSpeed : System.Double { get; init; }
+StoneForge.ItemFlight.X : System.Double { get; init; }
+StoneForge.ItemFlight.Y : System.Double { get; init; }
+StoneForge.ItemFlight.ctor(System.Double X, System.Double Y, System.Double TargetX, System.Double TargetY, System.Double HSpeed, System.Double VSpeed, System.Double Gravity, System.Double DrawY, System.Double Angle)
+StoneForge.ItemQuality.Common = 1
+StoneForge.ItemQuality.Cursed = 5
+StoneForge.ItemQuality.Enchanted = 2
+StoneForge.ItemQuality.Magical = 3
+StoneForge.ItemQuality.Rolled = -4
+StoneForge.Location.Deconstruct(out System.String Tag) -> System.Void
+StoneForge.Location.Delete() -> System.Void
+StoneForge.Location.Equals(StoneForge.Location other) -> System.Boolean
+StoneForge.Location.Room(StoneForge.GmValue tag) -> StoneForge.LocationRoom?
+StoneForge.Location.Rooms : System.Collections.Generic.IReadOnlyList<StoneForge.GmValue> { get; }
+StoneForge.Location.SetFlags(StoneForge.LocationFlags flags) -> System.Void
+StoneForge.Location.Tag : System.String { get; init; }
+StoneForge.Location.ctor(System.String Tag)
+StoneForge.LocationFlags.ContainersCrime = 1024
+StoneForge.LocationFlags.ContainersGrow = 512
+StoneForge.LocationFlags.ContainersRoom = 256
+StoneForge.LocationFlags.Corpses = 4
+StoneForge.LocationFlags.Doors = 2048
+StoneForge.LocationFlags.Insects = 65536
+StoneForge.LocationFlags.LootDrop = 16
+StoneForge.LocationFlags.LootGrow = 32
+StoneForge.LocationFlags.LootRoom = 8
+StoneForge.LocationFlags.Marks = 8192
+StoneForge.LocationFlags.Mobs = 1
+StoneForge.LocationFlags.None = 0
+StoneForge.LocationFlags.Npc = 2
+StoneForge.LocationFlags.StuffGrow = 128
+StoneForge.LocationFlags.StuffRoom = 64
+StoneForge.LocationFlags.Transitions = 4096
+StoneForge.LocationFlags.Triggers = 16384
+StoneForge.LocationFlags.TriggersAmbush = 32768
+StoneForge.LocationPreset.Delete() -> System.Void
+StoneForge.LocationPreset.Entities : StoneForge.DsMap? { get; }
+StoneForge.LocationPreset.EntitiesJson : System.String { get; }
+StoneForge.LocationPreset.Export() -> StoneForge.LocationState
+StoneForge.LocationPreset.Flags : StoneForge.LocationFlags { get; }
+StoneForge.LocationPreset.HasSaveData : System.Boolean { get; }
+StoneForge.LocationPreset.Location : System.String { get; }
+StoneForge.LocationPreset.ResetFlags() -> System.Void
+StoneForge.LocationPreset.Room : StoneForge.GmValue { get; }
+StoneForge.LocationPreset.SetEntities(StoneForge.DsMap entities) -> System.Void
+StoneForge.LocationPreset.SetFlags(StoneForge.LocationFlags flags) -> System.Void
+StoneForge.LocationPreset.Tag : StoneForge.GmValue { get; }
+StoneForge.LocationPreset.UnsetFlags(StoneForge.LocationFlags flags) -> System.Void
+StoneForge.LocationRoom.Deconstruct(out System.String Location, out StoneForge.GmValue Tag) -> System.Void
+StoneForge.LocationRoom.Delete() -> System.Void
+StoneForge.LocationRoom.Equals(StoneForge.LocationRoom other) -> System.Boolean
+StoneForge.LocationRoom.HasSaveData : System.Boolean { get; }
+StoneForge.LocationRoom.Location : System.String { get; init; }
+StoneForge.LocationRoom.Preset(StoneForge.GmValue tag) -> StoneForge.LocationPreset
+StoneForge.LocationRoom.Presets : System.Collections.Generic.IReadOnlyList<StoneForge.GmValue> { get; }
+StoneForge.LocationRoom.SetFlags(StoneForge.LocationFlags flags) -> System.Void
+StoneForge.LocationRoom.Tag : StoneForge.GmValue { get; init; }
+StoneForge.LocationRoom.ctor(System.String Location, StoneForge.GmValue Tag)
+StoneForge.LocationState.<Clone>$() -> StoneForge.LocationState
+StoneForge.LocationState.Deconstruct(out System.String Location, out StoneForge.GmValue Room, out StoneForge.GmValue Preset, out StoneForge.LocationFlags Flags, out System.String EntitiesJson) -> System.Void
+StoneForge.LocationState.EntitiesJson : System.String { get; init; }
+StoneForge.LocationState.Equals(StoneForge.LocationState other) -> System.Boolean
+StoneForge.LocationState.Flags : StoneForge.LocationFlags { get; init; }
+StoneForge.LocationState.Location : System.String { get; init; }
+StoneForge.LocationState.Preset : StoneForge.GmValue { get; init; }
+StoneForge.LocationState.Room : StoneForge.GmValue { get; init; }
+StoneForge.LocationState.ToJson() -> System.String
+StoneForge.LocationState.ctor(System.String Location, StoneForge.GmValue Room, StoneForge.GmValue Preset, StoneForge.LocationFlags Flags, System.String EntitiesJson)
+StoneForge.LookLayer.<Clone>$() -> StoneForge.LookLayer
+StoneForge.LookLayer.Deconstruct(out System.Collections.Generic.IReadOnlyList<StoneForge.GmValue> Values, out StoneForge.Point SpriteOrigin, out StoneForge.Point MaskOrigin) -> System.Void
+StoneForge.LookLayer.Equals(StoneForge.LookLayer other) -> System.Boolean
+StoneForge.LookLayer.Frame : StoneForge.GmValue { get; }
+StoneForge.LookLayer.Mask : StoneForge.GmValue { get; }
+StoneForge.LookLayer.MaskOrigin : StoneForge.Point { get; init; }
+StoneForge.LookLayer.Sprite : StoneForge.GmValue { get; }
+StoneForge.LookLayer.SpriteOrigin : StoneForge.Point { get; init; }
+StoneForge.LookLayer.Values : System.Collections.Generic.IReadOnlyList<StoneForge.GmValue> { get; init; }
+StoneForge.LookLayer.ctor(System.Collections.Generic.IReadOnlyList<StoneForge.GmValue> Values, StoneForge.Point SpriteOrigin, StoneForge.Point MaskOrigin)
+StoneForge.LootEquipmentSlot.Chance : System.Double { get; set; }
+StoneForge.LootEquipmentSlot.Clear() -> System.Void
+StoneForge.LootEquipmentSlot.Durability : System.ValueTuple<System.Int32, System.Int32> { get; set; }
+StoneForge.LootEquipmentSlot.IsEmpty : System.Boolean { get; }
+StoneForge.LootEquipmentSlot.Kinds : System.Collections.Generic.IReadOnlyList<System.String> { get; set; }
+StoneForge.LootEquipmentSlot.Number : System.Int32 { get; }
+StoneForge.LootEquipmentSlot.Rarities : System.Collections.Generic.IReadOnlyList<System.String> { get; set; }
+StoneForge.LootEquipmentSlot.Tags : System.String { get; set; }
+StoneForge.LootSlot.Chance : System.Double { get; set; }
+StoneForge.LootSlot.Clear() -> System.Void
+StoneForge.LootSlot.Count : System.ValueTuple<System.Int32, System.Int32> { get; set; }
+StoneForge.LootSlot.IsEmpty : System.Boolean { get; }
+StoneForge.LootSlot.IsExtra : System.Boolean { get; }
+StoneForge.LootSlot.Items : System.Collections.Generic.IReadOnlyList<System.String> { get; set; }
+StoneForge.LootSlot.Number : System.Int32 { get; }
+StoneForge.LootSlot.Set(System.String item, System.Double chance, System.Int32 min = 1, System.Int32 max = 1, System.String tags = "") -> System.Void
+StoneForge.LootSlot.Tags : System.String { get; set; }
+StoneForge.LootTable.Add(StoneForge.Consumable consumable, System.Double chance, System.Int32 min = 1, System.Int32 max = 1) -> StoneForge.LootSlot
+StoneForge.LootTable.Add(System.String item, System.Double chance, System.Int32 min = 1, System.Int32 max = 1, System.String tags = "") -> StoneForge.LootSlot
+StoneForge.LootTable.EquipmentSlots : System.Collections.Generic.IReadOnlyList<StoneForge.LootEquipmentSlot> { get; }
+StoneForge.LootTable.Name : System.String { get; }
+StoneForge.LootTable.Slots : System.Collections.Generic.IReadOnlyList<StoneForge.LootSlot> { get; }
+StoneForge.LootTable.TierMod : System.String { get; set; }
+StoneForge.MapMarker.Deconstruct(out System.String Sprite, out System.Int32 Image, out StoneForge.Point Position) -> System.Void
+StoneForge.MapMarker.Equals(StoneForge.MapMarker other) -> System.Boolean
+StoneForge.MapMarker.Image : System.Int32 { get; init; }
+StoneForge.MapMarker.Position : StoneForge.Point { get; init; }
+StoneForge.MapMarker.Sprite : System.String { get; init; }
+StoneForge.MapMarker.Tile : StoneForge.WorldTile { get; }
+StoneForge.MapMarker.ctor(System.String Sprite, System.Int32 Image, StoneForge.Point Position)
+StoneForge.MenuButton.Dispose() -> System.Void
+StoneForge.MenuButton.Text : System.String { get; set; }
+StoneForge.ModAssets.Font(System.String relativePath, System.Int32 size, System.Boolean bold = false, System.Boolean italic = false, System.Int32 firstChar = 32, System.Int32 lastChar = 255) -> System.Int32
+StoneForge.ModAssets.ReplaceSprite(System.String gameSprite, System.String relativePath, System.Int32? frames = null, System.Int32? xOrigin = null, System.Int32? yOrigin = null) -> System.Int32
+StoneForge.ModAssets.Sound(System.String name) -> System.Int32
+StoneForge.ModAssets.SpriteFont(System.String relativePath, System.String glyphs, System.Boolean proportional = true, System.Int32 separation = 1) -> System.Int32
+StoneForge.ModBuff.Active : System.Collections.Generic.IEnumerable<StoneForge.Effect> { get; }
+StoneForge.ModBuff.Description : System.String { get; protected set; }
+StoneForge.ModBuff.DisplayName : System.String { get; protected set; }
+StoneForge.ModBuff.Icon : System.String { get; protected set; }
+StoneForge.ModBuff.Id : System.String { get; }
+StoneForge.ModBuff.Key : System.String { get; }
+StoneForge.ModBuff.Kind : StoneForge.BuffKind { get; }
+StoneForge.ModBuffs.Add<T : StoneForge.ModBuff>(T buff) -> T
+StoneForge.ModBuffs.Apply(StoneForge.ModBuff buff, StoneForge.GameInstance target, System.Int32 turns, StoneForge.GameInstance source = null) -> StoneForge.Effect
+StoneForge.ModBuffs.ApplyGame(System.String effectObject, StoneForge.GameInstance target, System.Int32 turns, StoneForge.GameInstance source = null) -> System.Boolean
+StoneForge.ModBuffs.Has(StoneForge.GameInstance target, StoneForge.ModBuff buff) -> System.Boolean
+StoneForge.ModClipboard.Text : System.String { get; set; }
+StoneForge.ModContext.AddTickable(StoneForge.ITickable tickable) -> System.Void
+StoneForge.ModContext.Assets : StoneForge.ModAssets { get; }
+StoneForge.ModContext.Buffs : StoneForge.ModBuffs { get; }
+StoneForge.ModContext.ContentId(System.String key) -> System.String
+StoneForge.ModContext.Files : StoneForge.ModFiles { get; }
+StoneForge.ModContext.Id : System.String { get; }
+StoneForge.ModContext.IsContributor : System.Boolean { get; }
+StoneForge.ModContext.Items : StoneForge.ModItems { get; }
+StoneForge.ModContext.LoadSound(System.String relativePath) -> System.Int32
+StoneForge.ModContext.LoadSprite(System.String relativePath, System.Int32 frames = 1, System.Int32 xOrigin = 0, System.Int32 yOrigin = 0) -> System.Int32
+StoneForge.ModContext.Localization : StoneForge.ModLocalization { get; }
+StoneForge.ModContext.Log(System.String text) -> System.Void
+StoneForge.ModContext.Manifest : StoneForge.ModManifest { get; }
+StoneForge.ModContext.Mods : StoneForge.ModList { get; }
+StoneForge.ModContext.Name : System.String { get; }
+StoneForge.ModContext.Objects : StoneForge.GameObjects { get; }
+StoneForge.ModContext.OnCode(System.String codeName, System.Func<StoneForge.Instance, StoneForge.Instance, System.Boolean> before = null, System.Action<StoneForge.Instance, StoneForge.Instance> after = null, System.Int32 order = 0) -> System.IDisposable
+StoneForge.ModContext.OnScript(System.String scriptName, System.Func<StoneForge.ScriptCall, System.Boolean> before = null, System.Action<StoneForge.ScriptCall> after = null, System.Int32 order = 0) -> System.IDisposable
+StoneForge.ModContext.Quests : StoneForge.ModQuests { get; }
+StoneForge.ModContext.RemoveTickable(StoneForge.ITickable tickable) -> System.Void
+StoneForge.ModContext.Settings : StoneForge.ModSettings { get; }
+StoneForge.ModContext.Skills : StoneForge.ModSkills { get; }
+StoneForge.ModContext.UI : StoneForge.ModUI { get; }
+StoneForge.ModContracts.Add(StoneForge.ContractDefinition definition) -> StoneForge.CustomContractType
+StoneForge.ModData.GameKey(System.String key) -> System.String
+StoneForge.ModData.Has(System.String key) -> System.Boolean
+StoneForge.ModData.Item[System.String key] : StoneForge.GmValue { get; set; }
+StoneForge.ModData.Keys : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+StoneForge.ModData.Remove(System.String key) -> System.Void
+StoneForge.ModDialogues.Add(StoneForge.DialogueDefinition definition) -> StoneForge.RegisteredDialogue
+StoneForge.ModEnemy.SpawnChance : System.Double { get; protected set; }
+StoneForge.ModFiles.AppendAllText(System.String path, System.String text) -> System.Void
+StoneForge.ModFiles.AssetPath(System.String relativePath) -> System.String
+StoneForge.ModFiles.AssetsFolder : System.String { get; }
+StoneForge.ModFiles.CreateDirectory(System.String path) -> System.Void
+StoneForge.ModFiles.Delete(System.String path) -> System.Void
+StoneForge.ModFiles.DirectoryExists(System.String path) -> System.Boolean
+StoneForge.ModFiles.Exists(System.String path) -> System.Boolean
+StoneForge.ModFiles.ListFiles(System.String folder, System.String pattern = "*") -> System.String[]
+StoneForge.ModFiles.ModFolder : System.String { get; }
+StoneForge.ModFiles.ReadAllBytes(System.String path) -> System.Byte[]
+StoneForge.ModFiles.ReadAllLines(System.String path) -> System.String[]
+StoneForge.ModFiles.ReadAllText(System.String path) -> System.String
+StoneForge.ModFiles.WriteAllBytes(System.String path, System.Byte[] bytes) -> System.Void
+StoneForge.ModFiles.WriteAllText(System.String path, System.String text) -> System.Void
+StoneForge.ModItem.BasedOn : System.String { get; }
+StoneForge.ModItem.CorpseSprite : System.String { get; protected set; }
+StoneForge.ModItem.Description : System.String { get; protected set; }
+StoneForge.ModItem.DisplayName : System.String { get; protected set; }
+StoneForge.ModItem.EquippedSprite : System.String { get; protected set; }
+StoneForge.ModItem.Id : System.String { get; }
+StoneForge.ModItem.InGame : System.Collections.Generic.IEnumerable<StoneForge.Item> { get; }
+StoneForge.ModItem.InRandomLoot : System.Boolean { get; protected set; }
+StoneForge.ModItem.InventoryFrames : System.Int32 { get; protected set; }
+StoneForge.ModItem.InventorySprite : System.String { get; protected set; }
+StoneForge.ModItem.Key : System.String { get; }
+StoneForge.ModItem.LootSprite : System.String { get; protected set; }
+StoneForge.ModItem.ShowModName : System.Boolean { get; protected set; }
+StoneForge.ModItem.WornSprite : System.String { get; protected set; }
+StoneForge.ModItem.WornSpriteFemale : System.String { get; protected set; }
+StoneForge.ModItem.WornUpperSprite : System.String { get; protected set; }
+StoneForge.ModItem.WornUpperSpriteFemale : System.String { get; protected set; }
+StoneForge.ModItems.Add(StoneForge.Consumable consumable) -> StoneForge.Consumable
+StoneForge.ModItems.Add<T : StoneForge.ModItem>(T item) -> T
+StoneForge.ModItems.Exists(System.String name) -> System.Boolean
+StoneForge.ModItems.Get<T : StoneForge.ModItem>() -> T
+StoneForge.ModItems.Give(StoneForge.Consumable consumable, System.Int32 count = 1) -> System.Boolean
+StoneForge.ModItems.Give(StoneForge.ModItem item, StoneForge.ItemQuality quality = Rolled, System.Double? durabilityPercent = null) -> System.Boolean
+StoneForge.ModItems.Give(System.String name, StoneForge.ItemQuality quality = Rolled, System.Double? durabilityPercent = null) -> System.Boolean
+StoneForge.ModItems.Stat(System.String name, StoneForge.ArmorColumn column) -> StoneForge.GmValue
+StoneForge.ModItems.Stat(System.String name, StoneForge.WeaponColumn column) -> StoneForge.GmValue
+StoneForge.ModItems.Stat(System.String name, System.String column) -> StoneForge.GmValue
+StoneForge.ModList.All : System.Collections.Generic.IReadOnlyList<StoneForge.ModManifest> { get; }
+StoneForge.ModList.Get(System.String id) -> StoneForge.IStoneMod
+StoneForge.ModList.Get<T : class>() -> T
+StoneForge.ModList.Get<T : class>(System.String id) -> T
+StoneForge.ModList.IsLoaded(System.String id) -> System.Boolean
+StoneForge.ModList.Manifest(System.String id) -> StoneForge.ModManifest
+StoneForge.ModLocalization.Get(System.String key, params System.Object[] arguments) -> System.String
+StoneForge.ModLocalization.GetTemplate(System.String key) -> System.String
+StoneForge.ModLocalization.Language : System.String { get; }
+StoneForge.ModManifest.After : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+StoneForge.ModManifest.Author : System.String { get; }
+StoneForge.ModManifest.Contributors : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+StoneForge.ModManifest.Description : System.String { get; }
+StoneForge.ModManifest.Github : System.String { get; }
+StoneForge.ModManifest.Has(System.String permission) -> System.Boolean
+StoneForge.ModManifest.Id : System.String { get; }
+StoneForge.ModManifest.InDevelopment : System.Boolean { get; }
+StoneForge.ModManifest.Name : System.String { get; }
+StoneForge.ModManifest.NeedsAllowing : System.Boolean { get; }
+StoneForge.ModManifest.Permissions : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+StoneForge.ModManifest.Requires : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+StoneForge.ModManifest.StoneForge : System.String { get; }
+StoneForge.ModManifest.Trusted : System.Boolean { get; }
+StoneForge.ModManifest.Version : System.String { get; }
+StoneForge.ModNpc.Female : System.Boolean { get; }
+StoneForge.ModPassive.IsLearnt : System.Boolean { get; }
+StoneForge.ModQuests.OnCompleted(System.Action<System.String> handler) -> System.IDisposable
+StoneForge.ModQuests.OnFailed(System.Action<System.String> handler) -> System.IDisposable
+StoneForge.ModQuests.OnProgress(System.Action<StoneForge.QuestProgressEvent> handler) -> System.IDisposable
+StoneForge.ModQuests.OnStarted(System.Action<System.String> handler) -> System.IDisposable
+StoneForge.ModSetting.Key : System.String { get; }
+StoneForge.ModSetting.Label : System.String { get; }
+StoneForge.ModSetting.Tooltip : System.String { get; }
+StoneForge.ModSetting.Visible : System.Boolean { get; set; }
+StoneForge.ModSetting<T>.Default : T { get; }
+StoneForge.ModSetting<T>.Value : T { get; set; }
+StoneForge.ModSettings.All : System.Collections.Generic.IReadOnlyList<StoneForge.ModSetting> { get; }
+StoneForge.ModSettings.Choice(System.String key, System.String label, System.Collections.Generic.IReadOnlyList<System.String> options, System.Int32 defaultIndex = 0, System.String tooltip = null) -> StoneForge.ChoiceSetting
+StoneForge.ModSettings.Number(System.String key, System.String label, System.Int32 defaultValue, System.Int32 min = 0, System.Int32 max = 2147483647, System.String tooltip = null) -> StoneForge.NumberSetting
+StoneForge.ModSettings.ResetAll() -> System.Void
+StoneForge.ModSettings.Slider(System.String key, System.String label, System.Double defaultValue, System.Double min = 0, System.Double max = 1, System.Double step = 0, System.String tooltip = null) -> StoneForge.SliderSetting
+StoneForge.ModSettings.Text(System.String key, System.String label, System.String defaultValue = "", System.Int32 maxLength = 40, System.String tooltip = null) -> StoneForge.TextSetting
+StoneForge.ModSettings.Toggle(System.String key, System.String label, System.Boolean defaultValue = false, System.String tooltip = null) -> StoneForge.ToggleSetting
+StoneForge.ModSkill.BasedOn : System.String { get; }
+StoneForge.ModSkill.Cooldown : System.Int32? { get; protected set; }
+StoneForge.ModSkill.EnergyCost : System.Int32? { get; protected set; }
+StoneForge.ModSkill.KeepGameConditions : System.Boolean { get; protected set; }
+StoneForge.ModSkill.KeepGameEffect : System.Boolean { get; protected set; }
+StoneForge.ModSkill.Range : System.Int32? { get; protected set; }
+StoneForge.ModSkillBase.Description : System.String { get; protected set; }
+StoneForge.ModSkillBase.DisplayName : System.String { get; protected set; }
+StoneForge.ModSkillBase.Group : System.String { get; protected set; }
+StoneForge.ModSkillBase.Icon : System.String { get; protected set; }
+StoneForge.ModSkillBase.Id : System.String { get; }
+StoneForge.ModSkillBase.Key : System.String { get; }
+StoneForge.ModSkillBase.RequiredLevel : System.Int32 { get; protected set; }
+StoneForge.ModSkillBase.Tab : System.String { get; protected set; }
+StoneForge.ModSkills.Add<T : StoneForge.ModSkillBase>(T skill) -> T
+StoneForge.ModSkills.OnUsed(System.Action<StoneForge.SkillCast> handler) -> System.IDisposable
+StoneForge.ModTraders.Buys(System.Func<StoneForge.TradeOffer, System.Boolean?> decide) -> System.IDisposable
+StoneForge.ModTraders.CloseTrade() -> System.Boolean
+StoneForge.ModTraders.Of(StoneForge.Instance npc) -> StoneForge.Trader?
+StoneForge.ModTraders.OnBought(System.Action<StoneForge.TradeEvent> handler) -> System.IDisposable
+StoneForge.ModTraders.OnPrices(System.Action<StoneForge.Trader> adjust) -> System.IDisposable
+StoneForge.ModTraders.OnSold(System.Action<StoneForge.TradeEvent> handler) -> System.IDisposable
+StoneForge.ModTraders.Open : StoneForge.Trader? { get; }
+StoneForge.ModTraders.OpenTrade(StoneForge.Instance npc) -> System.Boolean
+StoneForge.ModTraders.Sell(StoneForge.Consumable consumable, System.Int32 count = 1, System.Func<StoneForge.Trader, System.Boolean> at = null) -> System.IDisposable
+StoneForge.ModTraders.Sell(StoneForge.ModItem item, System.Int32 count = 1, System.Func<StoneForge.Trader, System.Boolean> at = null, StoneForge.ItemQuality quality = Rolled) -> System.IDisposable
+StoneForge.ModTraders.Sell(System.String item, System.Int32 count = 1, System.Func<StoneForge.Trader, System.Boolean> at = null, StoneForge.ItemQuality quality = Rolled) -> System.IDisposable
+StoneForge.ModUI.Always : StoneForge.UIScreen { get; }
+StoneForge.ModUI.Hud : StoneForge.UIScreen { get; }
+StoneForge.ModUI.InGame : StoneForge.UIScreen { get; }
+StoneForge.ModUI.MainMenu : StoneForge.UIScreen { get; }
+StoneForge.ModUI.When(System.Func<System.Boolean> active, StoneForge.UILayer layer = Gui) -> StoneForge.UIScreen
+StoneForge.ModUnit.BasedOn : System.String { get; }
+StoneForge.ModUnit.CorpseSprite : System.String { get; protected set; }
+StoneForge.ModUnit.Description : System.String { get; protected set; }
+StoneForge.ModUnit.DisplayName : System.String { get; protected set; }
+StoneForge.ModUnit.Id : System.String { get; }
+StoneForge.ModUnit.InRoom : System.Collections.Generic.IEnumerable<StoneForge.Instance> { get; }
+StoneForge.ModUnit.Is(StoneForge.Instance unit) -> System.Boolean
+StoneForge.ModUnit.Key : System.String { get; }
+StoneForge.ModUnit.Sprite : System.String { get; protected set; }
+StoneForge.ModUnit.SpriteFrames : System.Int32 { get; protected set; }
+StoneForge.ModUnitTypes.Add<T : StoneForge.ModUnit>(T type) -> T
+StoneForge.ModUnitTypes.All : System.Collections.Generic.IReadOnlyList<StoneForge.ModUnit> { get; }
+StoneForge.ModUnitTypes.Get<T : StoneForge.ModUnit>() -> T
+StoneForge.ModUnitTypes.Spawn(StoneForge.ModUnit type, StoneForge.Cell cell) -> StoneForge.Instance
+StoneForge.ModUnitTypes.TypeOf(StoneForge.Instance unit) -> StoneForge.ModUnit
+StoneForge.ModWeb.Get(System.String url, System.Action<StoneForge.WebResponse> done) -> System.Void
+StoneForge.ModWeb.Post(System.String url, System.String body, System.Action<StoneForge.WebResponse> done, System.String contentType = "application/json") -> System.Void
+StoneForge.NumberSetting.Max : System.Int32 { get; }
+StoneForge.NumberSetting.Min : System.Int32 { get; }
+StoneForge.Objects.o_button.ctor()
+StoneForge.Objects.o_cameraController.ctor()
+StoneForge.Objects.o_close_panel.ctor()
+StoneForge.Objects.o_close_panel.logoY : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_close_panel.textY : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_ingame_menu_button.ctor()
+StoneForge.Objects.o_inv_slot.ctor()
+StoneForge.Objects.o_loot.ctor()
+StoneForge.Objects.o_mainMenuButton.ctor()
+StoneForge.Objects.o_mainMenuNavContainer.buttonsContainer : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_mainMenuNavContainer.buttonsOffset : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_mainMenuNavContainer.ctor()
+StoneForge.Objects.o_mainMenuNavContainer.height : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_mainMenuNavContainer.logoHeight : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_mainMenuNavContainer.logoTextHeight : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_player.HP : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_player.ctor()
+StoneForge.Objects.o_skill_passive.ctor()
+StoneForge.Objects.o_skill_passive.owner : StoneForge.GmValue { get; set; }
+StoneForge.Objects.o_textLoader.ctor()
+StoneForge.Objects.o_weapon_loot.ctor()
+StoneForge.OpenContainer.Add(StoneForge.Consumable consumable, System.Int32 stack = 1, System.Action<StoneForge.InventoryItem> setup = null) -> StoneForge.InventoryItem?
+StoneForge.OpenContainer.Add(System.String name, System.Int32 stack = 1, StoneForge.ItemQuality quality = Rolled, System.Action<StoneForge.InventoryItem> setup = null) -> StoneForge.InventoryItem?
+StoneForge.OpenContainer.Add<T : StoneForge.ModItem>(StoneForge.ItemQuality quality = Rolled, System.Action<StoneForge.InventoryItem> setup = null) -> StoneForge.InventoryItem?
+StoneForge.OpenContainer.Container : StoneForge.Instance { get; }
+StoneForge.OpenContainer.Deconstruct(out StoneForge.Instance Window) -> System.Void
+StoneForge.OpenContainer.Equals(StoneForge.OpenContainer other) -> System.Boolean
+StoneForge.OpenContainer.IsOpen : System.Boolean { get; }
+StoneForge.OpenContainer.Items() -> System.Collections.Generic.IReadOnlyList<StoneForge.InventoryItem>
+StoneForge.OpenContainer.Remove(StoneForge.Consumable consumable, System.Int32 count = 1) -> System.Int32
+StoneForge.OpenContainer.Remove(StoneForge.InventoryItem item) -> System.Void
+StoneForge.OpenContainer.Remove(System.String name, System.Int32 count = 1) -> System.Int32
+StoneForge.OpenContainer.Remove<T : StoneForge.ModItem>(System.Int32 count = 1) -> System.Int32
+StoneForge.OpenContainer.Window : StoneForge.Instance { get; init; }
+StoneForge.OpenContainer.ctor(StoneForge.Instance Window)
+StoneForge.Point.Deconstruct(out System.Double X, out System.Double Y) -> System.Void
+StoneForge.Point.DistanceTo(StoneForge.Point other) -> System.Double
+StoneForge.Point.Equals(StoneForge.Point other) -> System.Boolean
+StoneForge.Point.X : System.Double { get; init; }
+StoneForge.Point.Y : System.Double { get; init; }
+StoneForge.Point.ctor(System.Double X, System.Double Y)
+StoneForge.Profiler.Timing.Average : System.Double { get; init; }
+StoneForge.Profiler.Timing.CallsPerFrame : System.Double { get; init; }
+StoneForge.Profiler.Timing.Deconstruct(out System.String Mod, out System.String Name, out System.Boolean Section, out System.Double Average, out System.Double Worst, out System.Double CallsPerFrame) -> System.Void
+StoneForge.Profiler.Timing.Equals(StoneForge.Profiler.Timing other) -> System.Boolean
+StoneForge.Profiler.Timing.Mod : System.String { get; init; }
+StoneForge.Profiler.Timing.Name : System.String { get; init; }
+StoneForge.Profiler.Timing.Section : System.Boolean { get; init; }
+StoneForge.Profiler.Timing.Worst : System.Double { get; init; }
+StoneForge.Profiler.Timing.ctor(System.String Mod, System.String Name, System.Boolean Section, System.Double Average, System.Double Worst, System.Double CallsPerFrame)
+StoneForge.QuestDefinition.AutoComplete : System.Boolean { get; init; }
+StoneForge.QuestDefinition.DeadlineHours : System.Int32? { get; init; }
+StoneForge.QuestDefinition.Description : System.String { get; }
+StoneForge.QuestDefinition.DescriptionKey : System.String { get; init; }
+StoneForge.QuestDefinition.Key : System.String { get; }
+StoneForge.QuestDefinition.Objectives : System.Collections.Generic.List<StoneForge.QuestObjective> { get; }
+StoneForge.QuestDefinition.OnReward : System.Action<StoneForge.CustomQuest> { get; init; }
+StoneForge.QuestDefinition.RewardCrowns : System.Int32 { get; init; }
+StoneForge.QuestDefinition.RewardExperience : System.Int32 { get; init; }
+StoneForge.QuestDefinition.Title : System.String { get; }
+StoneForge.QuestDefinition.TitleKey : System.String { get; init; }
+StoneForge.QuestDefinition.ctor(System.String key, System.String title, System.String description)
+StoneForge.QuestObjective.Key : System.String { get; }
+StoneForge.QuestObjective.Location : StoneForge.Cell? { get; init; }
+StoneForge.QuestObjective.TargetCount : System.Int32 { get; }
+StoneForge.QuestObjective.Text : System.String { get; }
+StoneForge.QuestObjective.TextKey : System.String { get; init; }
+StoneForge.QuestObjective.ctor(System.String key, System.String text, System.Int32 targetCount = 1)
+StoneForge.QuestProgressEvent.Key : System.String { get; }
+StoneForge.QuestProgressEvent.Quest : System.String { get; }
+StoneForge.QuestProgressEvent.Value : StoneForge.GmValue { get; }
+StoneForge.RegisteredDialogue.AddTopic(System.Func<StoneForge.Instance, System.Boolean> appliesTo, System.Func<StoneForge.Instance, System.String> text, System.Func<StoneForge.Instance, System.String> startNode = null) -> System.IDisposable
+StoneForge.RegisteredDialogue.AddTopic(System.Func<StoneForge.Instance, System.Boolean> appliesTo, System.Func<StoneForge.Instance, System.String> text, System.Int32 position, System.Func<StoneForge.Instance, System.String> startNode = null) -> System.IDisposable
+StoneForge.RegisteredDialogue.Id : System.String { get; }
+StoneForge.RegisteredDialogue.Start(StoneForge.Instance speaker, System.String node = null) -> StoneForge.DialogueConversation
+StoneForge.Room.r_main_menu = 0
+StoneForge.Room.r_main_menu_prologue = 1
+StoneForge.SaveFile.<Clone>$() -> StoneForge.SaveFile
+StoneForge.SaveFile.Deconstruct(out StoneForge.SaveSlot Slot, out System.String Name) -> System.Void
+StoneForge.SaveFile.Equals(StoneForge.SaveFile other) -> System.Boolean
+StoneForge.SaveFile.Info : StoneForge.SaveInfo { get; }
+StoneForge.SaveFile.Kind : StoneForge.SaveKind { get; }
+StoneForge.SaveFile.Name : System.String { get; init; }
+StoneForge.SaveFile.Slot : StoneForge.SaveSlot { get; init; }
+StoneForge.SaveFile.ctor(StoneForge.SaveSlot Slot, System.String Name)
+StoneForge.SaveInfo.<Clone>$() -> StoneForge.SaveInfo
+StoneForge.SaveInfo.Avatar : System.String { get; }
+StoneForge.SaveInfo.CharacterName : System.String { get; }
+StoneForge.SaveInfo.Deconstruct(out System.Collections.Generic.IReadOnlyDictionary<System.String, StoneForge.GmValue> Values) -> System.Void
+StoneForge.SaveInfo.Equals(StoneForge.SaveInfo other) -> System.Boolean
+StoneForge.SaveInfo.IsPermadeath : System.Boolean { get; }
+StoneForge.SaveInfo.IsPrologue : System.Boolean { get; }
+StoneForge.SaveInfo.IsValid : System.Boolean { get; }
+StoneForge.SaveInfo.Item[System.String key] : StoneForge.GmValue { get; }
+StoneForge.SaveInfo.LocationTitleKey : System.String { get; }
+StoneForge.SaveInfo.NameKey : System.String { get; }
+StoneForge.SaveInfo.SavedAt : System.DateTime? { get; }
+StoneForge.SaveInfo.Values : System.Collections.Generic.IReadOnlyDictionary<System.String, StoneForge.GmValue> { get; init; }
+StoneForge.SaveInfo.ctor(System.Collections.Generic.IReadOnlyDictionary<System.String, StoneForge.GmValue> Values)
+StoneForge.SaveInfoEvent.Info : ref StoneForge.DsMap { get; }
+StoneForge.SaveInfoEvent.Slot : StoneForge.SaveSlot { get; }
+StoneForge.SaveKind.Auto = 1
+StoneForge.SaveKind.Exit = 2
+StoneForge.SaveKind.Manual = 0
+StoneForge.SaveKind.Unknown = -4
+StoneForge.SaveMods.Changes.<Clone>$() -> StoneForge.SaveMods.Changes
+StoneForge.SaveMods.Changes.Any : System.Boolean { get; }
+StoneForge.SaveMods.Changes.Changed : System.Collections.Generic.IReadOnlyList<System.ValueTuple<StoneForge.SaveMods.Entry, StoneForge.SaveMods.Entry>> { get; init; }
+StoneForge.SaveMods.Changes.Deconstruct(out System.Collections.Generic.IReadOnlyList<StoneForge.SaveMods.Entry> Missing, out System.Collections.Generic.IReadOnlyList<System.ValueTuple<StoneForge.SaveMods.Entry, StoneForge.SaveMods.Entry>> Changed) -> System.Void
+StoneForge.SaveMods.Changes.Equals(StoneForge.SaveMods.Changes other) -> System.Boolean
+StoneForge.SaveMods.Changes.Missing : System.Collections.Generic.IReadOnlyList<StoneForge.SaveMods.Entry> { get; init; }
+StoneForge.SaveMods.Changes.ctor(System.Collections.Generic.IReadOnlyList<StoneForge.SaveMods.Entry> Missing, System.Collections.Generic.IReadOnlyList<System.ValueTuple<StoneForge.SaveMods.Entry, StoneForge.SaveMods.Entry>> Changed)
+StoneForge.SaveMods.Entry.<Clone>$() -> StoneForge.SaveMods.Entry
+StoneForge.SaveMods.Entry.Deconstruct(out System.String Id, out System.String Name, out System.String Version) -> System.Void
+StoneForge.SaveMods.Entry.Equals(StoneForge.SaveMods.Entry other) -> System.Boolean
+StoneForge.SaveMods.Entry.Id : System.String { get; init; }
+StoneForge.SaveMods.Entry.Name : System.String { get; init; }
+StoneForge.SaveMods.Entry.Version : System.String { get; init; }
+StoneForge.SaveMods.Entry.ctor(System.String Id, System.String Name, System.String Version)
+StoneForge.SaveSlot.<Clone>$() -> StoneForge.SaveSlot
+StoneForge.SaveSlot.Deconstruct(out System.String Name) -> System.Void
+StoneForge.SaveSlot.Equals(StoneForge.SaveSlot other) -> System.Boolean
+StoneForge.SaveSlot.Exists : System.Boolean { get; }
+StoneForge.SaveSlot.Info : StoneForge.SlotInfo { get; }
+StoneForge.SaveSlot.Name : System.String { get; init; }
+StoneForge.SaveSlot.Number : System.Int32 { get; }
+StoneForge.SaveSlot.Saves : System.Collections.Generic.IReadOnlyList<StoneForge.SaveFile> { get; }
+StoneForge.SaveSlot.ctor(System.String Name)
+StoneForge.Script.After(StoneForge.ModContext context, System.Action<StoneForge.ScriptCall> handler, System.Int32 order = 0) -> System.IDisposable
+StoneForge.Script.ArgumentCount : System.Int32 { get; }
+StoneForge.Script.Before(StoneForge.ModContext context, System.Func<StoneForge.ScriptCall, System.Boolean> handler, System.Int32 order = 0) -> System.IDisposable
+StoneForge.Script.Call(StoneForge.GameInstance self = null, params StoneForge.GmValue[] args) -> StoneForge.GmValue
+StoneForge.Script.CallOriginal(StoneForge.GameInstance self = null, params StoneForge.GmValue[] args) -> StoneForge.GmValue
+StoneForge.Script.CallOriginal(StoneForge.ScriptCall call) -> StoneForge.GmValue
+StoneForge.Script.Name : System.String { get; }
+StoneForge.Script.Replace(StoneForge.ModContext context, System.Func<StoneForge.ScriptCall, StoneForge.GmValue> replacement, System.Int32 order = 0) -> System.IDisposable
+StoneForge.Script.ctor(System.String name, System.Int32 argumentCount)
+StoneForge.ScriptCall.Args : StoneForge.GmValue[] { get; }
+StoneForge.ScriptCall.Name : System.String { get; }
+StoneForge.ScriptCall.Other : StoneForge.Instance { get; }
+StoneForge.ScriptCall.Result : StoneForge.GmValue { get; set; }
+StoneForge.ScriptCall.Self : StoneForge.Instance { get; }
+StoneForge.SkillCast.Caster : StoneForge.GameInstance { get; }
+StoneForge.SkillCast.IsCrit : System.Boolean { get; }
+StoneForge.SkillCast.Skill : StoneForge.GameInstance { get; }
+StoneForge.SkillCast.Target : StoneForge.GameInstance { get; }
+StoneForge.SkillCast.X : System.Double { get; }
+StoneForge.SkillCast.Y : System.Double { get; }
+StoneForge.SliderSetting.Format : System.Func<System.Double, System.String> { get; set; }
+StoneForge.SliderSetting.Max : System.Double { get; }
+StoneForge.SliderSetting.Min : System.Double { get; }
+StoneForge.SliderSetting.Step : System.Double { get; }
+StoneForge.SlotInfo.<Clone>$() -> StoneForge.SlotInfo
+StoneForge.SlotInfo.CharacterName : System.String { get; }
+StoneForge.SlotInfo.Deconstruct(out System.Collections.Generic.IReadOnlyDictionary<System.String, StoneForge.GmValue> Values) -> System.Void
+StoneForge.SlotInfo.Equals(StoneForge.SlotInfo other) -> System.Boolean
+StoneForge.SlotInfo.IsPermadeath : System.Boolean { get; }
+StoneForge.SlotInfo.IsPrologue : System.Boolean { get; }
+StoneForge.SlotInfo.Item[System.String key] : StoneForge.GmValue { get; }
+StoneForge.SlotInfo.NameKey : System.String { get; }
+StoneForge.SlotInfo.SavedAt : System.DateTime? { get; }
+StoneForge.SlotInfo.Values : System.Collections.Generic.IReadOnlyDictionary<System.String, StoneForge.GmValue> { get; init; }
+StoneForge.SlotInfo.ctor(System.Collections.Generic.IReadOnlyDictionary<System.String, StoneForge.GmValue> Values)
+StoneForge.Sound.snd_button_click = 0
+StoneForge.Sound.snd_button_enter = 1
+StoneForge.Sound.snd_checkbox_off = 2
+StoneForge.Sound.snd_checkbox_on = 3
+StoneForge.Sound.snd_combobox_off = 4
+StoneForge.Sound.snd_combobox_on = 5
+StoneForge.Sound.snd_ui_menu_push_down_button_release_close_window = 6
+StoneForge.Sound.snd_ui_menu_settings_big_window_st = 7
+StoneForge.Sprite.s_checkbox = 0
+StoneForge.Sprite.s_gui_arrow_down = 1
+StoneForge.Sprite.s_gui_arrow_up = 2
+StoneForge.Sprite.s_gui_close = 3
+StoneForge.Sprite.s_gui_close_small = 4
+StoneForge.Sprite.s_hcorner = 5
+StoneForge.Sprite.s_healthbar = 6
+StoneForge.Sprite.s_holdbar = 7
+StoneForge.Sprite.s_holdbar_mana = 8
+StoneForge.Sprite.s_hp_n = 9
+StoneForge.Sprite.s_music_bar = 10
+StoneForge.Sprite.s_music_slide = 11
+StoneForge.Sprite.s_scrollbar_vertical = 12
+StoneForge.Sprite.s_settings_button_down = 13
+StoneForge.Sprite.s_settings_button_down_deactivated = 14
+StoneForge.Sprite.s_settings_menu = 15
+StoneForge.Sprite.s_settings_scrollbar_track = 16
+StoneForge.Sprite.s_sword_branch = 17
+StoneForge.Sprite.s_weapondamage_electricity = 18
+StoneForge.TextSetting.MaxLength : System.Int32 { get; }
+StoneForge.TileLayer.Any = 0
+StoneForge.TileLayer.Generated = 2
+StoneForge.TileLayer.Saved = 1
+StoneForge.TileSeeds.Containers : System.Double { get; }
+StoneForge.TileSeeds.Growth : System.Double { get; }
+StoneForge.TileSeeds.Item[System.String name] : System.Double { get; }
+StoneForge.TileSeeds.Layout : System.Double { get; }
+StoneForge.TileSeeds.Mobs : System.Double { get; }
+StoneForge.TileSeeds.Preset : System.Double { get; }
+StoneForge.TileSeeds.Trade : System.Double { get; }
+StoneForge.TimeOfDay.Day = 1
+StoneForge.TimeOfDay.Evening = 2
+StoneForge.TimeOfDay.Morning = 0
+StoneForge.TimeOfDay.Night = 3
+StoneForge.TradeEvent.Item : StoneForge.Instance { get; }
+StoneForge.TradeEvent.Price : System.Int32 { get; }
+StoneForge.TradeEvent.Trader : StoneForge.Trader { get; }
+StoneForge.TradeOffer.Item : StoneForge.Instance { get; }
+StoneForge.TradeOffer.Trader : StoneForge.Trader { get; }
+StoneForge.Trader.BuyingPrices : System.Double { get; set; }
+StoneForge.Trader.Equals(StoneForge.Trader other) -> System.Boolean
+StoneForge.Trader.Gold : System.Int32 { get; set; }
+StoneForge.Trader.IdName : System.String { get; }
+StoneForge.Trader.IsOpen : System.Boolean { get; }
+StoneForge.Trader.Name : System.String { get; }
+StoneForge.Trader.Npc : StoneForge.Instance { get; }
+StoneForge.Trader.ObjectName : System.String { get; }
+StoneForge.Trader.SellingPrices : System.Double { get; set; }
+StoneForge.Trader.Stock : System.Collections.Generic.IReadOnlyList<StoneForge.Instance> { get; }
+StoneForge.UIAnchor.Bottom = 7
+StoneForge.UIAnchor.BottomLeft = 6
+StoneForge.UIAnchor.BottomRight = 8
+StoneForge.UIAnchor.Center = 4
+StoneForge.UIAnchor.Left = 3
+StoneForge.UIAnchor.Right = 5
+StoneForge.UIAnchor.Top = 1
+StoneForge.UIAnchor.TopLeft = 0
+StoneForge.UIAnchor.TopRight = 2
+StoneForge.UIBarStyle.Energy = 1
+StoneForge.UIBarStyle.Health = 0
+StoneForge.UIButton.Text : System.String { get; set; }
+StoneForge.UIButton.ctor()
+StoneForge.UIButton.ctor(System.String text, System.Double x, System.Double y, System.Double width = 100, System.Double height = 26, System.Action onClick = null)
+StoneForge.UIButtonRow.Add(System.String text, System.Action onClick = null) -> StoneForge.UIButton
+StoneForge.UIButtonRow.Align : System.Int32 { get; set; }
+StoneForge.UIButtonRow.ButtonWidth : System.Double { get; set; }
+StoneForge.UIButtonRow.Pin(StoneForge.UIElement button, System.Int32 position) -> System.Void
+StoneForge.UIButtonRow.Positions : System.Collections.Generic.IReadOnlyList<System.Double> { get; set; }
+StoneForge.UIButtonRow.Spacing : System.Double { get; set; }
+StoneForge.UIButtonRow.ctor()
+StoneForge.UIButtonRow.ctor(System.Double x, System.Double y, System.Double width, System.Double height = 26)
+StoneForge.UICheckbox.Checked : System.Boolean { get; set; }
+StoneForge.UICheckbox.Text : System.String { get; set; }
+StoneForge.UICheckbox.ctor()
+StoneForge.UICheckbox.ctor(System.String text, System.Double x, System.Double y, System.Boolean isChecked = false)
+StoneForge.UIDropdown.Close() -> System.Void
+StoneForge.UIDropdown.IsOpen : System.Boolean { get; }
+StoneForge.UIDropdown.MaxVisibleRows : System.Int32 { get; set; }
+StoneForge.UIDropdown.Open() -> System.Void
+StoneForge.UIDropdown.Options : System.Collections.Generic.List<System.String> { get; }
+StoneForge.UIDropdown.Selected : System.String { get; }
+StoneForge.UIDropdown.SelectedIndex : System.Int32 { get; set; }
+StoneForge.UIDropdown.ctor()
+StoneForge.UIDropdown.ctor(System.Collections.Generic.IEnumerable<System.String> options, System.Double x, System.Double y, System.Double width = 125, System.Int32 selected = 0)
+StoneForge.UIElement.Add<T : StoneForge.UIElement>(T child) -> T
+StoneForge.UIElement.Anchor : StoneForge.UIAnchor { get; set; }
+StoneForge.UIElement.Children : System.Collections.Generic.IReadOnlyList<StoneForge.UIElement> { get; }
+StoneForge.UIElement.Clear() -> System.Void
+StoneForge.UIElement.ClipChildren : System.Boolean { get; set; }
+StoneForge.UIElement.Contains(System.Double screenX, System.Double screenY) -> System.Boolean
+StoneForge.UIElement.Enabled : System.Boolean { get; set; }
+StoneForge.UIElement.Height : System.Double { get; set; }
+StoneForge.UIElement.HitTest : System.Boolean { get; set; }
+StoneForge.UIElement.IsHovered : System.Boolean { get; }
+StoneForge.UIElement.IsPressed : System.Boolean { get; }
+StoneForge.UIElement.IsShown : System.Boolean { get; }
+StoneForge.UIElement.Parent : StoneForge.UIElement { get; }
+StoneForge.UIElement.Remove(StoneForge.UIElement child) -> System.Void
+StoneForge.UIElement.ScreenX : System.Double { get; }
+StoneForge.UIElement.ScreenY : System.Double { get; }
+StoneForge.UIElement.Tooltip : System.String { get; set; }
+StoneForge.UIElement.Visible : System.Boolean { get; set; }
+StoneForge.UIElement.Width : System.Double { get; set; }
+StoneForge.UIElement.X : System.Double { get; set; }
+StoneForge.UIElement.Y : System.Double { get; set; }
+StoneForge.UIGroup.ctor()
+StoneForge.UIGroup.ctor(System.Double x, System.Double y, System.Double width, System.Double height)
+StoneForge.UIHeader.Text : System.String { get; set; }
+StoneForge.UIHeader.ctor(System.String text = "")
+StoneForge.UIImage.Frame : System.Int32 { get; set; }
+StoneForge.UIImage.Scale : System.Double { get; set; }
+StoneForge.UIImage.Sprite : System.Int32 { get; set; }
+StoneForge.UIImage.ctor()
+StoneForge.UIImage.ctor(System.Int32 sprite, System.Double x = 0, System.Double y = 0, System.Double scale = 1)
+StoneForge.UIInsets.Bottom : System.Double { get; init; }
+StoneForge.UIInsets.Deconstruct(out System.Double Left, out System.Double Top, out System.Double Right, out System.Double Bottom) -> System.Void
+StoneForge.UIInsets.Equals(StoneForge.UIInsets other) -> System.Boolean
+StoneForge.UIInsets.Left : System.Double { get; init; }
+StoneForge.UIInsets.Right : System.Double { get; init; }
+StoneForge.UIInsets.Top : System.Double { get; init; }
+StoneForge.UIInsets.ctor(System.Double Left, System.Double Top, System.Double Right, System.Double Bottom)
+StoneForge.UIInsets.ctor(System.Double all)
+StoneForge.UIInsets.ctor(System.Double horizontal, System.Double vertical)
+StoneForge.UILabel.Align : System.Int32 { get; set; }
+StoneForge.UILabel.Colour : System.Int32? { get; set; }
+StoneForge.UILabel.Text : System.String { get; set; }
+StoneForge.UILabel.Wrap : System.Boolean { get; set; }
+StoneForge.UILabel.ctor()
+StoneForge.UILabel.ctor(System.String text, System.Double x = 0, System.Double y = 0, System.Int32? colour = null)
+StoneForge.UILayer.Gui = 0
+StoneForge.UILayer.Hud = 1
+StoneForge.UIPanel.Alpha : System.Double { get; set; }
+StoneForge.UIPanel.Colour : System.Int32? { get; set; }
+StoneForge.UIPanel.Framed : System.Boolean { get; set; }
+StoneForge.UIPanel.ctor()
+StoneForge.UIPanel.ctor(System.Double x, System.Double y, System.Double width, System.Double height, StoneForge.UIAnchor anchor = TopLeft)
+StoneForge.UIProgressBar.Fraction : System.Double { get; }
+StoneForge.UIProgressBar.Max : System.Double { get; set; }
+StoneForge.UIProgressBar.Smooth : System.Boolean { get; set; }
+StoneForge.UIProgressBar.Style : StoneForge.UIBarStyle { get; set; }
+StoneForge.UIProgressBar.Text : System.String { get; set; }
+StoneForge.UIProgressBar.Value : System.Double { get; set; }
+StoneForge.UIProgressBar.ctor()
+StoneForge.UIProgressBar.ctor(System.Double x, System.Double y, System.Double value = 0, System.Double max = 1, StoneForge.UIBarStyle style = Health, System.Double width = 158)
+StoneForge.UIScreen.Dispose() -> System.Void
+StoneForge.UIScreen.HideOverlay(StoneForge.UIElement overlay) -> System.Void
+StoneForge.UIScreen.IsActive : System.Boolean { get; }
+StoneForge.UIScreen.Layer : StoneForge.UILayer { get; }
+StoneForge.UIScreen.MouseOverUI : System.Boolean { get; }
+StoneForge.UIScreen.ShowOverlay(StoneForge.UIElement overlay, StoneForge.UIElement owner) -> System.Void
+StoneForge.UIScrollArea.AddCheckbox(System.String text, System.Boolean isChecked, System.String tooltip = null) -> StoneForge.UICheckbox
+StoneForge.UIScrollArea.AddHeader(System.String text) -> StoneForge.UIHeader
+StoneForge.UIScrollArea.AddImage(System.Int32 sprite, System.Double box = 64) -> StoneForge.UIImage
+StoneForge.UIScrollArea.AddText(System.String text, System.Int32? colour = null) -> StoneForge.UILabel
+StoneForge.UIScrollArea.CanScroll : System.Boolean { get; }
+StoneForge.UIScrollArea.Clear() -> System.Void
+StoneForge.UIScrollArea.ContentWidth : System.Double { get; }
+StoneForge.UIScrollArea.MaxScroll : System.Double { get; }
+StoneForge.UIScrollArea.Padding : System.Double { get; set; }
+StoneForge.UIScrollArea.ScrollOffset : System.Double { get; set; }
+StoneForge.UIScrollArea.ScrollTo(System.Double offset) -> System.Void
+StoneForge.UIScrollArea.ScrollToShow(StoneForge.UIElement element) -> System.Void
+StoneForge.UIScrollArea.Spacing : System.Double { get; set; }
+StoneForge.UIScrollArea.ctor()
+StoneForge.UIScrollArea.ctor(System.Double x, System.Double y, System.Double width, System.Double height)
+StoneForge.UIScrollList.Background : System.Boolean { get; set; }
+StoneForge.UIScrollList.CanScroll : System.Boolean { get; }
+StoneForge.UIScrollList.FirstVisible : System.Int32 { get; set; }
+StoneForge.UIScrollList.FitWidth : System.Boolean { get; set; }
+StoneForge.UIScrollList.Padding : System.Double { get; set; }
+StoneForge.UIScrollList.Scroll(System.Int32 rows) -> System.Void
+StoneForge.UIScrollList.ScrollTo(StoneForge.UIElement row) -> System.Void
+StoneForge.UIScrollList.Spacing : System.Double { get; set; }
+StoneForge.UIScrollList.ctor()
+StoneForge.UIScrollList.ctor(System.Double x, System.Double y, System.Double width, System.Double height)
+StoneForge.UISettingsWindow.AddButton(System.String text) -> StoneForge.UIButton
+StoneForge.UISettingsWindow.AddCloseButton(System.String text = "Close") -> StoneForge.UIButton
+StoneForge.UISettingsWindow.Buttons : StoneForge.UIButtonRow { get; }
+StoneForge.UISettingsWindow.Page : StoneForge.UIScrollArea { get; }
+StoneForge.UISettingsWindow.SelectedTab : StoneForge.UITab { get; }
+StoneForge.UISettingsWindow.SetTabs(System.Collections.Generic.IEnumerable<System.String> names) -> System.Collections.Generic.IReadOnlyList<StoneForge.UITab>
+StoneForge.UISettingsWindow.SetTabs(params System.String[] names) -> System.Collections.Generic.IReadOnlyList<StoneForge.UITab>
+StoneForge.UISettingsWindow.Tabs : StoneForge.UITabStrip { get; }
+StoneForge.UISettingsWindow.ctor(System.String title)
+StoneForge.UISlider.Format : System.Func<System.Double, System.String> { get; set; }
+StoneForge.UISlider.Fraction : System.Double { get; }
+StoneForge.UISlider.Max : System.Double { get; set; }
+StoneForge.UISlider.Min : System.Double { get; set; }
+StoneForge.UISlider.ShowValue : System.Boolean { get; set; }
+StoneForge.UISlider.Step : System.Double { get; set; }
+StoneForge.UISlider.Value : System.Double { get; set; }
+StoneForge.UISlider.ctor()
+StoneForge.UISlider.ctor(System.Double x, System.Double y, System.Double min = 0, System.Double max = 1, System.Double value = 0, System.Double width = 151)
+StoneForge.UITab.Index : System.Int32 { get; }
+StoneForge.UITab.IsOpen : System.Boolean { get; }
+StoneForge.UITab.Open() -> System.Void
+StoneForge.UITab.Strip : StoneForge.UITabStrip { get; }
+StoneForge.UITab.Text : System.String { get; set; }
+StoneForge.UITabStrip.Selected : StoneForge.UITab { get; }
+StoneForge.UITabStrip.SetTabs(System.Collections.Generic.IEnumerable<System.String> names) -> System.Collections.Generic.IReadOnlyList<StoneForge.UITab>
+StoneForge.UITabStrip.SetTabs(params System.String[] names) -> System.Collections.Generic.IReadOnlyList<StoneForge.UITab>
+StoneForge.UITabStrip.TabHeight : System.Double { get; set; }
+StoneForge.UITabStrip.TabSprite : System.Int32 { get; set; }
+StoneForge.UITabStrip.Tabs : System.Collections.Generic.IReadOnlyList<StoneForge.UITab> { get; }
+StoneForge.UITabStrip.Vertical : System.Boolean { get; set; }
+StoneForge.UITabStrip.ctor()
+StoneForge.UITabStrip.ctor(System.Double x, System.Double y, System.Double width, System.Double height, System.Boolean vertical = true)
+StoneForge.UITextBox.Accepts : System.Func<System.Char, System.Boolean> { get; set; }
+StoneForge.UITextBox.Blur() -> System.Void
+StoneForge.UITextBox.CaretPosition : System.Int32 { get; }
+StoneForge.UITextBox.Focus() -> System.Void
+StoneForge.UITextBox.IsFocused : System.Boolean { get; }
+StoneForge.UITextBox.MaxLength : System.Int32 { get; set; }
+StoneForge.UITextBox.Multiline : System.Boolean { get; set; }
+StoneForge.UITextBox.Placeholder : System.String { get; set; }
+StoneForge.UITextBox.SelectionLength : System.Int32 { get; }
+StoneForge.UITextBox.SelectionStart : System.Int32 { get; }
+StoneForge.UITextBox.Text : System.String { get; set; }
+StoneForge.UITextBox.ctor()
+StoneForge.UITextBox.ctor(System.Double x, System.Double y, System.Double width = 120, System.String text = "", System.String placeholder = "")
+StoneForge.UIWindow.AdaptiveSprite : System.Boolean { get; set; }
+StoneForge.UIWindow.Close() -> System.Void
+StoneForge.UIWindow.CloseButton : StoneForge.UIElement { get; }
+StoneForge.UIWindow.Content : StoneForge.UIElement { get; }
+StoneForge.UIWindow.ContentInsets : StoneForge.UIInsets { get; set; }
+StoneForge.UIWindow.DimBackground : System.Boolean { get; set; }
+StoneForge.UIWindow.Frame : StoneForge.UIElement { get; }
+StoneForge.UIWindow.FrameHeight : System.Double { get; set; }
+StoneForge.UIWindow.FrameSprite : System.Int32 { get; set; }
+StoneForge.UIWindow.FrameWidth : System.Double { get; set; }
+StoneForge.UIWindow.IsOpen : System.Boolean { get; }
+StoneForge.UIWindow.Open() -> System.Void
+StoneForge.UIWindow.Slice : StoneForge.UIInsets? { get; set; }
+StoneForge.UIWindow.Title : System.String { get; set; }
+StoneForge.UIWindow.TitleX : System.Double { get; set; }
+StoneForge.UIWindow.TitleY : System.Double { get; set; }
+StoneForge.UIWindow.ctor(System.String title = "")
+StoneForge.Units.Grids.Collisions : StoneForge.GmValue { get; init; }
+StoneForge.Units.Grids.Controller : StoneForge.Instance { get; init; }
+StoneForge.Units.Grids.Deconstruct(out StoneForge.Instance Controller, out StoneForge.GmValue Collisions, out StoneForge.GmValue Positions) -> System.Void
+StoneForge.Units.Grids.Equals(StoneForge.Units.Grids other) -> System.Boolean
+StoneForge.Units.Grids.Positions : StoneForge.GmValue { get; init; }
+StoneForge.Units.Grids.ctor(StoneForge.Instance Controller, StoneForge.GmValue Collisions, StoneForge.GmValue Positions)
+StoneForge.VanillaButton.Adventure = 8
+StoneForge.VanillaButton.Back = 10
+StoneForge.VanillaButton.Continue = 4
+StoneForge.VanillaButton.Credits = 2
+StoneForge.VanillaButton.Exit = 3
+StoneForge.VanillaButton.LoadGame = 6
+StoneForge.VanillaButton.NewGame = 5
+StoneForge.VanillaButton.Play = 0
+StoneForge.VanillaButton.Prologue = 7
+StoneForge.VanillaButton.Settings = 1
+StoneForge.Visual.Instance : StoneForge.Instance { get; }
+StoneForge.Visual.Playing : System.Boolean { get; }
+StoneForge.Visual.Stop() -> System.Void
+StoneForge.WeaponColumn.Slashing_Damage = 3
+StoneForge.WeaponColumn.Slot = 1
+StoneForge.WeaponColumn.Tier = 0
+StoneForge.WeaponColumn.rarity = 2
+StoneForge.WebResponse.<Clone>$() -> StoneForge.WebResponse
+StoneForge.WebResponse.Body : System.String { get; init; }
+StoneForge.WebResponse.Deconstruct(out System.Int32 Status, out System.String Body, out System.String Error) -> System.Void
+StoneForge.WebResponse.Equals(StoneForge.WebResponse other) -> System.Boolean
+StoneForge.WebResponse.Error : System.String { get; init; }
+StoneForge.WebResponse.Ok : System.Boolean { get; }
+StoneForge.WebResponse.Status : System.Int32 { get; init; }
+StoneForge.WebResponse.ctor(System.Int32 Status, System.String Body, System.String Error)
+StoneForge.WorldDungeon.GetList(System.String key) -> StoneForge.DsList?
+StoneForge.WorldDungeon.GetMap(System.String key) -> StoneForge.DsMap?
+StoneForge.WorldDungeon.Item[System.String key] : StoneForge.GmValue { get; set; }
+StoneForge.WorldDungeon.Keys : System.Collections.Generic.IReadOnlyList<StoneForge.GmValue> { get; }
+StoneForge.WorldDungeon.SetList(System.String key, StoneForge.DsList list) -> System.Void
+StoneForge.WorldDungeon.SetMap(System.String key, StoneForge.DsMap map) -> System.Void
+StoneForge.WorldDungeon.Tile : StoneForge.WorldTile { get; }
+StoneForge.WorldDungeon.Values : StoneForge.DsMap { get; }
+StoneForge.WorldTile.Deconstruct(out System.Int32 X, out System.Int32 Y) -> System.Void
+StoneForge.WorldTile.Dungeon : StoneForge.WorldDungeon { get; }
+StoneForge.WorldTile.Equals(StoneForge.WorldTile other) -> System.Boolean
+StoneForge.WorldTile.Generated : StoneForge.DsMap? { get; }
+StoneForge.WorldTile.Get(System.String key, StoneForge.TileLayer layer = Any) -> StoneForge.GmValue
+StoneForge.WorldTile.Item[System.String key] : StoneForge.GmValue { get; set; }
+StoneForge.WorldTile.Location : System.String { get; }
+StoneForge.WorldTile.Saved : StoneForge.DsMap? { get; }
+StoneForge.WorldTile.Seeds : StoneForge.TileSeeds { get; }
+StoneForge.WorldTile.SetDungeonList(System.String key, StoneForge.DsList list) -> System.Void
+StoneForge.WorldTile.SetDungeonMap(System.String key, StoneForge.DsMap map) -> System.Void
+StoneForge.WorldTile.SetDungeonValue(System.String key, StoneForge.GmValue value) -> System.Void
+StoneForge.WorldTile.Tag : System.String { get; }
+StoneForge.WorldTile.X : System.Int32 { get; init; }
+StoneForge.WorldTile.Y : System.Int32 { get; init; }
+StoneForge.WorldTile.ctor(System.Int32 X, System.Int32 Y)
+[SF0001] StoneForge.Instance.IsCulled : System.Boolean { get; }
+[SF0001] StoneForge.Instance.IsGone : System.Boolean { get; }
+[SF0001] StoneForge.ModContext.Clipboard : StoneForge.ModClipboard { get; }
+[SF0001] StoneForge.ModContext.Contracts : StoneForge.ModContracts { get; }
+[SF0001] StoneForge.ModContext.Dialogues : StoneForge.ModDialogues { get; }
+[SF0001] StoneForge.ModContext.OpenUrl(System.String url) -> System.Void
+[SF0001] StoneForge.ModContext.Traders : StoneForge.ModTraders { get; }
+[SF0001] StoneForge.ModContext.UnitTypes : StoneForge.ModUnitTypes { get; }
+[SF0001] StoneForge.ModContext.Web : StoneForge.ModWeb { get; }
+[SF0001] StoneForge.ModLocalization.Bind<T : class>(T target, System.Action<T> refresh) -> System.IDisposable
+[SF0001] StoneForge.ModQuests.Add(StoneForge.QuestDefinition definition) -> StoneForge.CustomQuest
+[SF0001] abstract class StoneForge.ModEnemy : StoneForge.ModUnit
+[SF0001] abstract class StoneForge.ModNpc : StoneForge.ModUnit
+[SF0001] abstract class StoneForge.ModUnit
+[SF0001] class StoneForge.UIDropdown : StoneForge.UIElement
+[SF0001] class StoneForge.UIScrollArea : StoneForge.UIElement
+[SF0001] class StoneForge.UIScrollList : StoneForge.UIElement
+[SF0001] class StoneForge.UITab : StoneForge.UIElement
+[SF0001] class StoneForge.UITabStrip : StoneForge.UIElement
+[SF0001] class StoneForge.UITextBox : StoneForge.UIElement
+[SF0001] class StoneForge.UIWindow : StoneForge.UIElement
+[SF0001] enum StoneForge.DialogConditionResult : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+[SF0001] enum StoneForge.DialogueCloseReason : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+[SF0001] readonly struct StoneForge.Trader : System.IEquatable<StoneForge.Trader>
+[SF0001] sealed class StoneForge.CharacterLook : System.IEquatable<StoneForge.CharacterLook>
+[SF0001] sealed class StoneForge.CharacterSprites : System.IDisposable
+[SF0001] sealed class StoneForge.ContextMenu
+[SF0001] sealed class StoneForge.ContractDefinition
+[SF0001] sealed class StoneForge.CustomContract
+[SF0001] sealed class StoneForge.CustomContractType
+[SF0001] sealed class StoneForge.CustomQuest
+[SF0001] sealed class StoneForge.DialogConditionAttribute : System.Attribute
+[SF0001] sealed class StoneForge.DialogOptionAttribute : System.Attribute
+[SF0001] sealed class StoneForge.DialogOptionContext
+[SF0001] sealed class StoneForge.DialogueChoice
+[SF0001] sealed class StoneForge.DialogueConversation
+[SF0001] sealed class StoneForge.DialogueDefinition
+[SF0001] sealed class StoneForge.DialogueNode
+[SF0001] sealed class StoneForge.DialogueResponse : System.IEquatable<StoneForge.DialogueResponse>
+[SF0001] sealed class StoneForge.FxOptions
+[SF0001] sealed class StoneForge.LookLayer : System.IEquatable<StoneForge.LookLayer>
+[SF0001] sealed class StoneForge.ModClipboard
+[SF0001] sealed class StoneForge.ModContracts
+[SF0001] sealed class StoneForge.ModDialogues
+[SF0001] sealed class StoneForge.ModTraders
+[SF0001] sealed class StoneForge.ModUnitTypes
+[SF0001] sealed class StoneForge.ModWeb
+[SF0001] sealed class StoneForge.QuestDefinition
+[SF0001] sealed class StoneForge.QuestObjective
+[SF0001] sealed class StoneForge.RegisteredDialogue
+[SF0001] sealed class StoneForge.TradeEvent
+[SF0001] sealed class StoneForge.TradeOffer
+[SF0001] sealed class StoneForge.Visual
+[SF0001] sealed class StoneForge.WebResponse : System.IEquatable<StoneForge.WebResponse>
+[SF0001] static StoneForge.Contracts.Add(StoneForge.ModContext context, StoneForge.ContractDefinition definition) -> StoneForge.CustomContractType
+[SF0001] static StoneForge.Quests.Add(StoneForge.ModContext context, StoneForge.QuestDefinition definition) -> StoneForge.CustomQuest
+[SF0001] static StoneForge.Units.CanTake(StoneForge.Instance unit, StoneForge.Cell cell) -> System.Boolean
+[SF0001] static StoneForge.Units.EndTurn(StoneForge.Instance unit, System.Double? delay = null) -> System.Void
+[SF0001] static StoneForge.Units.Move(StoneForge.Instance unit, StoneForge.Cell cell, StoneForge.Units.Grids grids, System.Boolean? poly = null, System.Boolean snap = false) -> System.Void
+[SF0001] static StoneForge.Units.Move(StoneForge.Instance unit, StoneForge.Cell cell, System.Boolean snap = false) -> System.Void
+[SF0001] static StoneForge.Units.NearestFreeCell(StoneForge.Instance unit, StoneForge.Cell cell) -> StoneForge.Cell?
+[SF0001] static StoneForge.Units.RemoveFromTurns(System.Func<StoneForge.Instance, System.Boolean> remove, System.Boolean betweenTurnsOnly = true) -> System.Void
+[SF0001] static StoneForge.Units.ReturnToTurns(System.Collections.Generic.IEnumerable<StoneForge.Instance> units) -> System.Boolean
+[SF0001] static StoneForge.Units.SetRecord(StoneForge.Instance unit, System.String record) -> System.Void
+[SF0001] static StoneForge.Units.TurnsCount() -> System.Int32
+[SF0001] static class StoneForge.Blackout
+[SF0001] static class StoneForge.ContextMenus
+[SF0001] static class StoneForge.Dialogues
+[SF0001] static class StoneForge.Fx
+[SF0001] static class StoneForge.GameDialogs
+[SF0001] static class StoneForge.GmlScripts
+[SF0001] static class StoneForge.Profiler
+[SF0001] static class StoneForge.Steam
+[SF0001] static class StoneForge.Traders
+[SF0001] static class StoneForge.UnitEffects
+[SF0001] static class StoneForge.UnitTypes
+abstract StoneForge.ModSetting.Reset() -> System.Void
+abstract class StoneForge.Armor : StoneForge.ModItem
+abstract class StoneForge.Consumable
+abstract class StoneForge.DamageType
+abstract class StoneForge.GameObject
+abstract class StoneForge.GmRef : System.IDisposable, System.IEquatable<StoneForge.GmRef>
+abstract class StoneForge.ModBuff
+abstract class StoneForge.ModItem
+abstract class StoneForge.ModPassive : StoneForge.ModSkillBase
+abstract class StoneForge.ModSetting
+abstract class StoneForge.ModSetting<T> : StoneForge.ModSetting
+abstract class StoneForge.ModSkill : StoneForge.ModSkillBase
+abstract class StoneForge.ModSkillBase
+abstract class StoneForge.UIElement
+abstract class StoneForge.Weapon : StoneForge.ModItem
+class StoneForge.GameDamageTypes.Arcane : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Blunt : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Caustic : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Fire : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Frost : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Piercing : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Poison : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Psionic : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Pure : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Rending : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Sacred : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Shock : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Slashing : StoneForge.DamageType
+class StoneForge.GameDamageTypes.Unholy : StoneForge.DamageType
+class StoneForge.GameInstance
+class StoneForge.Objects.o_button : StoneForge.GameInstance
+class StoneForge.Objects.o_cameraController : StoneForge.GameInstance
+class StoneForge.Objects.o_close_panel : StoneForge.GameInstance
+class StoneForge.Objects.o_ingame_menu_button : StoneForge.Objects.o_button
+class StoneForge.Objects.o_inv_slot : StoneForge.GameInstance
+class StoneForge.Objects.o_loot : StoneForge.GameInstance
+class StoneForge.Objects.o_mainMenuButton : StoneForge.Objects.o_button
+class StoneForge.Objects.o_mainMenuNavContainer : StoneForge.GameInstance
+class StoneForge.Objects.o_player : StoneForge.GameInstance
+class StoneForge.Objects.o_skill_passive : StoneForge.GameInstance
+class StoneForge.Objects.o_textLoader : StoneForge.GameInstance
+class StoneForge.Objects.o_weapon_loot : StoneForge.GameInstance
+class StoneForge.UIButton : StoneForge.UIElement
+class StoneForge.UIButtonRow : StoneForge.UIElement
+class StoneForge.UICheckbox : StoneForge.UIElement
+class StoneForge.UIGroup : StoneForge.UIElement
+class StoneForge.UIHeader : StoneForge.UIElement
+class StoneForge.UIImage : StoneForge.UIElement
+class StoneForge.UILabel : StoneForge.UIElement
+class StoneForge.UIPanel : StoneForge.UIElement
+class StoneForge.UIProgressBar : StoneForge.UIElement
+class StoneForge.UISettingsWindow : StoneForge.UIWindow
+class StoneForge.UISlider : StoneForge.UIElement
+const StoneForge.Alarms.Count : System.Int32 = 12
+const StoneForge.Cell.Size : System.Int32 = 26
+const StoneForge.Draw.AlignBottom : System.Int32 = 2
+const StoneForge.Draw.AlignCenter : System.Int32 = 1
+const StoneForge.Draw.AlignLeft : System.Int32 = 0
+const StoneForge.Draw.AlignMiddle : System.Int32 = 1
+const StoneForge.Draw.AlignRight : System.Int32 = 2
+const StoneForge.Draw.AlignTop : System.Int32 = 0
+const StoneForge.GameTime.DaysPerMonth : System.Int32 = 30
+const StoneForge.GameTime.HoursPerDay : System.Int32 = 24
+const StoneForge.GameTime.MinutesPerDay : System.Int32 = 1440
+const StoneForge.GameTime.MinutesPerHour : System.Int32 = 60
+const StoneForge.GameTime.MinutesPerMonth : System.Int32 = 43200
+const StoneForge.HookOrder.Early : System.Int32 = -100
+const StoneForge.HookOrder.First : System.Int32 = -200
+const StoneForge.HookOrder.Last : System.Int32 = 200
+const StoneForge.HookOrder.Late : System.Int32 = 100
+const StoneForge.HookOrder.Normal : System.Int32 = 0
+const StoneForge.Keyboard.Alt : System.Int32 = 18
+const StoneForge.Keyboard.ArrowDown : System.Int32 = 40
+const StoneForge.Keyboard.ArrowLeft : System.Int32 = 37
+const StoneForge.Keyboard.ArrowRight : System.Int32 = 39
+const StoneForge.Keyboard.ArrowUp : System.Int32 = 38
+const StoneForge.Keyboard.Backspace : System.Int32 = 8
+const StoneForge.Keyboard.Control : System.Int32 = 17
+const StoneForge.Keyboard.Delete : System.Int32 = 46
+const StoneForge.Keyboard.Enter : System.Int32 = 13
+const StoneForge.Keyboard.Escape : System.Int32 = 27
+const StoneForge.Keyboard.F1 : System.Int32 = 112
+const StoneForge.Keyboard.F10 : System.Int32 = 121
+const StoneForge.Keyboard.F11 : System.Int32 = 122
+const StoneForge.Keyboard.F12 : System.Int32 = 123
+const StoneForge.Keyboard.F2 : System.Int32 = 113
+const StoneForge.Keyboard.F3 : System.Int32 = 114
+const StoneForge.Keyboard.F4 : System.Int32 = 115
+const StoneForge.Keyboard.F5 : System.Int32 = 116
+const StoneForge.Keyboard.F6 : System.Int32 = 117
+const StoneForge.Keyboard.F7 : System.Int32 = 118
+const StoneForge.Keyboard.F8 : System.Int32 = 119
+const StoneForge.Keyboard.F9 : System.Int32 = 120
+const StoneForge.Keyboard.Shift : System.Int32 = 16
+const StoneForge.Keyboard.Space : System.Int32 = 32
+const StoneForge.Keyboard.Tab : System.Int32 = 9
+const StoneForge.Localization.DefaultLanguage : System.String = en-US
+const StoneForge.LootTable.GameSlots : System.Int32 = 9
+const StoneForge.Mouse.Left : System.Int32 = 1
+const StoneForge.Mouse.Middle : System.Int32 = 3
+const StoneForge.Mouse.Right : System.Int32 = 2
+const StoneForge.SaveBackups.Kept : System.Int32 = 20
+const StoneForge.SkillGroup.Mods : System.String = Mods
+const StoneForge.SkillGroup.Sorcery : System.String = Sorcery
+const StoneForge.SkillGroup.Utility : System.String = Utility
+const StoneForge.SkillGroup.Weaponry : System.String = Weaponry
+enum StoneForge.ArmorColumn : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.AttackResult : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.BuffKind : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.BuffStat : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.CharacterAttribute : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.ConsumableColumn : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.EscButton : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.GameFont : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.GameObjectId : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.GmKind : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.ItemQuality : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.LocationFlags : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.Room : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.SaveKind : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.SkillColumn : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.Sound : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.Sprite : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.TileLayer : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.TimeOfDay : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.UIAnchor : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.UIBarStyle : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.UILayer : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.VanillaButton : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+enum StoneForge.WeaponColumn : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+event StoneForge.ModContext.DrawGui : System.Action
+event StoneForge.ModContext.DrawHud : System.Action
+event StoneForge.ModContext.Failed : System.Action<System.String, System.Exception>
+event StoneForge.ModLocalization.LanguageChanged : System.Action
+event StoneForge.ModLocalization.TranslationsChanged : System.Action
+event StoneForge.ModSetting<T>.Changed : System.Action<T>
+event StoneForge.UICheckbox.Changed : System.Action<System.Boolean>
+event StoneForge.UIDropdown.Changed : System.Action<System.Int32>
+event StoneForge.UIElement.Clicked : System.Action<StoneForge.UIElement>
+event StoneForge.UIScreen.Hidden : System.Action
+event StoneForge.UIScreen.Shown : System.Action
+event StoneForge.UISettingsWindow.TabOpened : System.Action<StoneForge.UITab>
+event StoneForge.UISlider.Changed : System.Action<System.Double>
+event StoneForge.UITab.Opened : System.Action<StoneForge.UITab>
+event StoneForge.UITabStrip.TabOpened : System.Action<StoneForge.UITab>
+event StoneForge.UITextBox.Submitted : System.Action<System.String>
+event StoneForge.UITextBox.TextChanged : System.Action<System.String>
+event StoneForge.UIWindow.Closed : System.Action<StoneForge.UIWindow>
+event StoneForge.UIWindow.Opened : System.Action<StoneForge.UIWindow>
+interface StoneForge.IStoneMod
+interface StoneForge.ITickable
+override StoneForge.Cell.Equals(System.Object obj) -> System.Boolean
+override StoneForge.Cell.GetHashCode() -> System.Int32
+override StoneForge.Cell.ToString() -> System.String
+override StoneForge.CharacterLook.Equals(System.Object obj) -> System.Boolean
+override StoneForge.CharacterLook.GetHashCode() -> System.Int32
+override StoneForge.CharacterLook.ToString() -> System.String
+override StoneForge.CodeEvent<T>.ToString() -> System.String
+override StoneForge.ContextMenuItem.Equals(System.Object obj) -> System.Boolean
+override StoneForge.ContextMenuItem.GetHashCode() -> System.Int32
+override StoneForge.ContextMenuItem.ToString() -> System.String
+override StoneForge.DamageType.ToString() -> System.String
+override StoneForge.DialogueResponse.Equals(System.Object obj) -> System.Boolean
+override StoneForge.DialogueResponse.GetHashCode() -> System.Int32
+override StoneForge.DialogueResponse.ToString() -> System.String
+override StoneForge.DsList.Equals(System.Object obj) -> System.Boolean
+override StoneForge.DsList.GetHashCode() -> System.Int32
+override StoneForge.DsList.ToString() -> System.String
+override StoneForge.DsMap.Equals(System.Object obj) -> System.Boolean
+override StoneForge.DsMap.GetHashCode() -> System.Int32
+override StoneForge.DsMap.ToString() -> System.String
+override StoneForge.GameEffect.Equals(System.Object obj) -> System.Boolean
+override StoneForge.GameEffect.GetHashCode() -> System.Int32
+override StoneForge.GameEffect.ToString() -> System.String
+override StoneForge.GameInstance.ToString() -> System.String
+override StoneForge.GameTime.Equals(System.Object obj) -> System.Boolean
+override StoneForge.GameTime.GetHashCode() -> System.Int32
+override StoneForge.GameTime.ToString() -> System.String
+override StoneForge.GmArray.ToString() -> System.String
+override StoneForge.GmRef.Equals(System.Object obj) -> System.Boolean
+override StoneForge.GmRef.GetHashCode() -> System.Int32
+override StoneForge.GmStruct.ToString() -> System.String
+override StoneForge.GmValue.Equals(System.Object obj) -> System.Boolean
+override StoneForge.GmValue.GetHashCode() -> System.Int32
+override StoneForge.GmValue.ToString() -> System.String
+override StoneForge.GroundItem.Equals(System.Object obj) -> System.Boolean
+override StoneForge.GroundItem.GetHashCode() -> System.Int32
+override StoneForge.GroundItem.ToString() -> System.String
+override StoneForge.Instance.Equals(System.Object obj) -> System.Boolean
+override StoneForge.Instance.GetHashCode() -> System.Int32
+override StoneForge.Instance.ToString() -> System.String
+override StoneForge.InventoryItem.Equals(System.Object obj) -> System.Boolean
+override StoneForge.InventoryItem.GetHashCode() -> System.Int32
+override StoneForge.InventoryItem.ToString() -> System.String
+override StoneForge.Item.ToString() -> System.String
+override StoneForge.ItemFlight.Equals(System.Object obj) -> System.Boolean
+override StoneForge.ItemFlight.GetHashCode() -> System.Int32
+override StoneForge.ItemFlight.ToString() -> System.String
+override StoneForge.Location.Equals(System.Object obj) -> System.Boolean
+override StoneForge.Location.GetHashCode() -> System.Int32
+override StoneForge.Location.ToString() -> System.String
+override StoneForge.LocationRoom.Equals(System.Object obj) -> System.Boolean
+override StoneForge.LocationRoom.GetHashCode() -> System.Int32
+override StoneForge.LocationRoom.ToString() -> System.String
+override StoneForge.LocationState.Equals(System.Object obj) -> System.Boolean
+override StoneForge.LocationState.GetHashCode() -> System.Int32
+override StoneForge.LocationState.ToString() -> System.String
+override StoneForge.LookLayer.Equals(System.Object obj) -> System.Boolean
+override StoneForge.LookLayer.GetHashCode() -> System.Int32
+override StoneForge.LookLayer.ToString() -> System.String
+override StoneForge.LootEquipmentSlot.ToString() -> System.String
+override StoneForge.LootSlot.ToString() -> System.String
+override StoneForge.LootTable.ToString() -> System.String
+override StoneForge.MapMarker.Equals(System.Object obj) -> System.Boolean
+override StoneForge.MapMarker.GetHashCode() -> System.Int32
+override StoneForge.MapMarker.ToString() -> System.String
+override StoneForge.MenuButton.ToString() -> System.String
+override StoneForge.ModSetting<T>.Reset() -> System.Void
+override StoneForge.OpenContainer.Equals(System.Object obj) -> System.Boolean
+override StoneForge.OpenContainer.GetHashCode() -> System.Int32
+override StoneForge.OpenContainer.ToString() -> System.String
+override StoneForge.Point.Equals(System.Object obj) -> System.Boolean
+override StoneForge.Point.GetHashCode() -> System.Int32
+override StoneForge.Point.ToString() -> System.String
+override StoneForge.Profiler.Timing.Equals(System.Object obj) -> System.Boolean
+override StoneForge.Profiler.Timing.GetHashCode() -> System.Int32
+override StoneForge.Profiler.Timing.ToString() -> System.String
+override StoneForge.SaveFile.Equals(System.Object obj) -> System.Boolean
+override StoneForge.SaveFile.GetHashCode() -> System.Int32
+override StoneForge.SaveFile.ToString() -> System.String
+override StoneForge.SaveInfo.Equals(System.Object obj) -> System.Boolean
+override StoneForge.SaveInfo.GetHashCode() -> System.Int32
+override StoneForge.SaveInfo.ToString() -> System.String
+override StoneForge.SaveMods.Changes.Equals(System.Object obj) -> System.Boolean
+override StoneForge.SaveMods.Changes.GetHashCode() -> System.Int32
+override StoneForge.SaveMods.Changes.ToString() -> System.String
+override StoneForge.SaveMods.Entry.Equals(System.Object obj) -> System.Boolean
+override StoneForge.SaveMods.Entry.GetHashCode() -> System.Int32
+override StoneForge.SaveMods.Entry.ToString() -> System.String
+override StoneForge.SaveSlot.Equals(System.Object obj) -> System.Boolean
+override StoneForge.SaveSlot.GetHashCode() -> System.Int32
+override StoneForge.SaveSlot.ToString() -> System.String
+override StoneForge.Script.ToString() -> System.String
+override StoneForge.SlotInfo.Equals(System.Object obj) -> System.Boolean
+override StoneForge.SlotInfo.GetHashCode() -> System.Int32
+override StoneForge.SlotInfo.ToString() -> System.String
+override StoneForge.Trader.Equals(System.Object obj) -> System.Boolean
+override StoneForge.Trader.GetHashCode() -> System.Int32
+override StoneForge.Trader.ToString() -> System.String
+override StoneForge.UIInsets.Equals(System.Object obj) -> System.Boolean
+override StoneForge.UIInsets.GetHashCode() -> System.Int32
+override StoneForge.UIInsets.ToString() -> System.String
+override StoneForge.Units.Grids.Equals(System.Object obj) -> System.Boolean
+override StoneForge.Units.Grids.GetHashCode() -> System.Int32
+override StoneForge.Units.Grids.ToString() -> System.String
+override StoneForge.WebResponse.Equals(System.Object obj) -> System.Boolean
+override StoneForge.WebResponse.GetHashCode() -> System.Int32
+override StoneForge.WebResponse.ToString() -> System.String
+override StoneForge.WorldTile.Equals(System.Object obj) -> System.Boolean
+override StoneForge.WorldTile.GetHashCode() -> System.Int32
+override StoneForge.WorldTile.ToString() -> System.String
+protected StoneForge.Armor.Set(StoneForge.ArmorColumn column, System.Double value) -> System.Void
+protected StoneForge.Armor.Set(StoneForge.ArmorColumn column, System.String value) -> System.Void
+protected StoneForge.Armor.ctor(System.String name, System.String basedOn)
+protected StoneForge.Consumable.Context : StoneForge.ModContext { get; }
+protected StoneForge.Consumable.Set(StoneForge.ConsumableColumn column, System.Double value) -> System.Void
+protected StoneForge.Consumable.Set(StoneForge.ConsumableColumn column, System.String value) -> System.Void
+protected StoneForge.Consumable.ctor(System.String key, System.String basedOn)
+protected StoneForge.GameInstance.Get(System.String name) -> StoneForge.GmValue
+protected StoneForge.GameInstance.Set(System.String name, StoneForge.GmValue value) -> System.Void
+protected StoneForge.GameObject.Context : StoneForge.ModContext { get; }
+protected StoneForge.GameObject.ReplacesDraw : System.Boolean { get; }
+protected StoneForge.GameObject.ctor(System.String key, System.String parent)
+protected StoneForge.ModBuff.Context : StoneForge.ModContext { get; }
+protected StoneForge.ModBuff.Set(StoneForge.BuffStat stat, System.Double value) -> System.Void
+protected StoneForge.ModBuff.SetAura(StoneForge.Sprite sprite, StoneForge.FxOptions options = null) -> System.Void
+protected StoneForge.ModBuff.SetAura(System.String file, System.Int32 frames, StoneForge.FxOptions options = null) -> System.Void
+protected StoneForge.ModBuff.ctor(System.String key, StoneForge.BuffKind kind = Buff)
+protected StoneForge.ModEnemy.ctor(System.String key, System.String basedOn)
+protected StoneForge.ModItem.Context : StoneForge.ModContext { get; }
+protected StoneForge.ModItem.SetWornSprite(System.String character, System.String file) -> System.Void
+protected StoneForge.ModNpc.ctor(System.String key, System.Boolean female = false, System.String basedOn = "Generic NPC")
+protected StoneForge.ModPassive.Set(StoneForge.BuffStat stat, System.Double value) -> System.Void
+protected StoneForge.ModPassive.ctor(System.String key)
+protected StoneForge.ModSkill.Set(StoneForge.SkillColumn column, System.Double value) -> System.Void
+protected StoneForge.ModSkill.Set(StoneForge.SkillColumn column, System.String value) -> System.Void
+protected StoneForge.ModSkill.ctor(System.String key, System.String basedOn)
+protected StoneForge.ModSkillBase.Context : StoneForge.ModContext { get; }
+protected StoneForge.ModSkillBase.RequireAttributes(System.Int32 points, params StoneForge.CharacterAttribute[] attributes) -> System.Void
+protected StoneForge.ModSkillBase.RequireSkill(StoneForge.ModSkillBase skill) -> System.Void
+protected StoneForge.ModSkillBase.RequireSkill(System.String gameSkillId) -> System.Void
+protected StoneForge.ModUnit.AddSkill(System.String skill) -> System.Void
+protected StoneForge.ModUnit.Context : StoneForge.ModContext { get; }
+protected StoneForge.ModUnit.SetStat(System.String column, System.Double value) -> System.Void
+protected StoneForge.ModUnit.SetStat(System.String column, System.String value) -> System.Void
+protected StoneForge.UIElement.ClipArea : System.ValueTuple<System.Double, System.Double, System.Double, System.Double> { get; }
+protected StoneForge.UIElement.Screen : StoneForge.UIScreen { get; }
+protected StoneForge.UIElement.ctor()
+protected StoneForge.UIScrollArea.ClipArea : System.ValueTuple<System.Double, System.Double, System.Double, System.Double> { get; }
+protected StoneForge.Weapon.Set(StoneForge.WeaponColumn column, System.Double value) -> System.Void
+protected StoneForge.Weapon.Set(StoneForge.WeaponColumn column, System.String value) -> System.Void
+protected StoneForge.Weapon.ctor(System.String name, System.String basedOn)
+protected override StoneForge.GmRef.Finalize() -> System.Void
+protected override StoneForge.UIButton.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIButton.OnMouseEnter() -> System.Void
+protected override StoneForge.UIButton.OnPress() -> System.Void
+protected override StoneForge.UIButtonRow.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIButtonRow.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UICheckbox.OnClick() -> System.Void
+protected override StoneForge.UICheckbox.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UICheckbox.OnMouseEnter() -> System.Void
+protected override StoneForge.UIDropdown.OnClick() -> System.Void
+protected override StoneForge.UIDropdown.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIDropdown.OnMouseEnter() -> System.Void
+protected override StoneForge.UIHeader.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIImage.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIImage.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UILabel.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UILabel.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UIPanel.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIProgressBar.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIProgressBar.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UIScrollArea.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIScrollArea.OnDrawAfter(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIScrollArea.OnPress() -> System.Void
+protected override StoneForge.UIScrollArea.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UIScrollArea.OnWheel(System.Int32 delta) -> System.Boolean
+protected override StoneForge.UIScrollList.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIScrollList.OnPress() -> System.Void
+protected override StoneForge.UIScrollList.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UIScrollList.OnWheel(System.Int32 delta) -> System.Boolean
+protected override StoneForge.UISettingsWindow.OnBuild() -> System.Void
+protected override StoneForge.UISettingsWindow.OnFit() -> System.Void
+protected override StoneForge.UISlider.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UISlider.OnMouseEnter() -> System.Void
+protected override StoneForge.UISlider.OnPress() -> System.Void
+protected override StoneForge.UISlider.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UISlider.OnWheel(System.Int32 delta) -> System.Boolean
+protected override StoneForge.UITab.OnClick() -> System.Void
+protected override StoneForge.UITab.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UITab.OnMouseEnter() -> System.Void
+protected override StoneForge.UITab.OnPress() -> System.Void
+protected override StoneForge.UITab.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UITextBox.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UITextBox.OnPress() -> System.Void
+protected override StoneForge.UITextBox.OnUpdate(System.Double deltaTime) -> System.Void
+protected override StoneForge.UIWindow.OnDraw(System.Double x, System.Double y) -> System.Void
+protected override StoneForge.UIWindow.OnUpdate(System.Double deltaTime) -> System.Void
+protected virtual StoneForge.Armor.OnAttacked(StoneForge.Item item, StoneForge.Attack attack) -> System.Void
+protected virtual StoneForge.Armor.OnHitTaken(StoneForge.Item item, StoneForge.Attack attack) -> System.Void
+protected virtual StoneForge.Consumable.OnUse(StoneForge.Instance item) -> System.Void
+protected virtual StoneForge.DamageType.Modify(StoneForge.DamageHit hit) -> System.Double
+protected virtual StoneForge.DamageType.OnDealt(StoneForge.DamageHit hit) -> System.Void
+protected virtual StoneForge.GameObject.OnAlarm(StoneForge.Instance self, System.Int32 alarm) -> System.Void
+protected virtual StoneForge.GameObject.OnBeginStep(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnCleanUp(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnCreate(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnDestroy(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnDraw(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnDrawBegin(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnDrawEnd(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnDrawGui(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnEndStep(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnLeftPressed(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnMouseEnter(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnMouseLeave(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnRightPressed(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnStep(StoneForge.Instance self) -> System.Void
+protected virtual StoneForge.GameObject.OnUserEvent(StoneForge.Instance self, System.Int32 number) -> System.Void
+protected virtual StoneForge.ModBuff.OnApplied(StoneForge.Effect effect) -> System.Void
+protected virtual StoneForge.ModBuff.OnRemoved(StoneForge.Effect effect) -> System.Void
+protected virtual StoneForge.ModBuff.OnTurn(StoneForge.Effect effect) -> System.Void
+protected virtual StoneForge.ModItem.OnCreated(StoneForge.Item item) -> System.Void
+protected virtual StoneForge.ModItem.OnEquip(StoneForge.Item item) -> System.Void
+protected virtual StoneForge.ModItem.OnEquippedTurn(StoneForge.Item item) -> System.Void
+protected virtual StoneForge.ModItem.OnUnequip(StoneForge.Item item) -> System.Void
+protected virtual StoneForge.ModPassive.OnAttack(StoneForge.Attack attack) -> System.Void
+protected virtual StoneForge.ModPassive.OnAttacked(StoneForge.Attack attack) -> System.Void
+protected virtual StoneForge.ModPassive.OnHit(StoneForge.Attack attack) -> System.Void
+protected virtual StoneForge.ModPassive.OnHitTaken(StoneForge.Attack attack) -> System.Void
+protected virtual StoneForge.ModPassive.OnKill(StoneForge.Attack attack) -> System.Void
+protected virtual StoneForge.ModSkill.OnCast(StoneForge.SkillCast cast) -> System.Void
+protected virtual StoneForge.ModUnit.OnDied(StoneForge.Instance unit, StoneForge.Instance killer) -> System.Void
+protected virtual StoneForge.ModUnit.OnLoaded(StoneForge.Instance unit) -> System.Void
+protected virtual StoneForge.ModUnit.OnSpawned(StoneForge.Instance unit) -> System.Void
+protected virtual StoneForge.UIElement.OnClick() -> System.Void
+protected virtual StoneForge.UIElement.OnDraw(System.Double x, System.Double y) -> System.Void
+protected virtual StoneForge.UIElement.OnDrawAfter(System.Double x, System.Double y) -> System.Void
+protected virtual StoneForge.UIElement.OnMouseEnter() -> System.Void
+protected virtual StoneForge.UIElement.OnMouseLeave() -> System.Void
+protected virtual StoneForge.UIElement.OnPress() -> System.Void
+protected virtual StoneForge.UIElement.OnUpdate(System.Double deltaTime) -> System.Void
+protected virtual StoneForge.UIElement.OnWheel(System.Int32 delta) -> System.Boolean
+protected virtual StoneForge.UISettingsWindow.OnTabOpened(StoneForge.UITab tab) -> System.Void
+protected virtual StoneForge.UIWindow.OnBuild() -> System.Void
+protected virtual StoneForge.UIWindow.OnClosed() -> System.Void
+protected virtual StoneForge.UIWindow.OnFit() -> System.Void
+protected virtual StoneForge.UIWindow.OnOpen() -> System.Void
+protected virtual StoneForge.Weapon.OnAttack(StoneForge.Item item, StoneForge.Attack attack) -> System.Void
+protected virtual StoneForge.Weapon.OnHit(StoneForge.Item item, StoneForge.Attack attack) -> System.Void
+readonly struct StoneForge.Cell : System.IEquatable<StoneForge.Cell>
+readonly struct StoneForge.ContextMenuItem : System.IEquatable<StoneForge.ContextMenuItem>
+readonly struct StoneForge.DsList : System.IEquatable<StoneForge.DsList>
+readonly struct StoneForge.DsMap : System.IEquatable<StoneForge.DsMap>
+readonly struct StoneForge.GameEffect : System.IEquatable<StoneForge.GameEffect>
+readonly struct StoneForge.GameTime : System.IEquatable<StoneForge.GameTime>
+readonly struct StoneForge.GmValue : System.IEquatable<StoneForge.GmValue>
+readonly struct StoneForge.GroundItem : System.IEquatable<StoneForge.GroundItem>
+readonly struct StoneForge.Instance : System.IEquatable<StoneForge.Instance>
+readonly struct StoneForge.InventoryItem : System.IEquatable<StoneForge.InventoryItem>
+readonly struct StoneForge.ItemFlight : System.IEquatable<StoneForge.ItemFlight>
+readonly struct StoneForge.Location : System.IEquatable<StoneForge.Location>
+readonly struct StoneForge.LocationRoom : System.IEquatable<StoneForge.LocationRoom>
+readonly struct StoneForge.MapMarker : System.IEquatable<StoneForge.MapMarker>
+readonly struct StoneForge.OpenContainer : System.IEquatable<StoneForge.OpenContainer>
+readonly struct StoneForge.Point : System.IEquatable<StoneForge.Point>
+readonly struct StoneForge.Profiler.Timing : System.IEquatable<StoneForge.Profiler.Timing>
+readonly struct StoneForge.TileSeeds
+readonly struct StoneForge.UIInsets : System.IEquatable<StoneForge.UIInsets>
+readonly struct StoneForge.Units.Grids : System.IEquatable<StoneForge.Units.Grids>
+readonly struct StoneForge.WorldTile : System.IEquatable<StoneForge.WorldTile>
+sealed class StoneForge.Alarms
+sealed class StoneForge.Attack
+sealed class StoneForge.ChoiceSetting : StoneForge.ModSetting<System.Int32>
+sealed class StoneForge.CodeEvent<T>
+sealed class StoneForge.ContainerItemEvent
+sealed class StoneForge.DamageHit
+sealed class StoneForge.DamageOptions
+sealed class StoneForge.DeathEvent
+sealed class StoneForge.DoorEvent
+sealed class StoneForge.Effect
+sealed class StoneForge.EquipEvent
+sealed class StoneForge.GameCallException : System.InvalidOperationException, System.Runtime.Serialization.ISerializable
+sealed class StoneForge.GameObjects
+sealed class StoneForge.GlobalVariables
+sealed class StoneForge.GmArray : StoneForge.GmRef, System.Collections.Generic.IEnumerable<StoneForge.GmValue>, System.Collections.Generic.IReadOnlyCollection<StoneForge.GmValue>, System.Collections.Generic.IReadOnlyList<StoneForge.GmValue>, System.Collections.IEnumerable, System.IDisposable, System.IEquatable<StoneForge.GmRef>
+sealed class StoneForge.GmStruct : StoneForge.GmRef, System.IDisposable, System.IEquatable<StoneForge.GmRef>
+sealed class StoneForge.HookScriptAttribute : System.Attribute
+sealed class StoneForge.Item
+sealed class StoneForge.LocationPreset
+sealed class StoneForge.LocationState : System.IEquatable<StoneForge.LocationState>
+sealed class StoneForge.LootEquipmentSlot
+sealed class StoneForge.LootSlot
+sealed class StoneForge.LootTable
+sealed class StoneForge.MenuButton : System.IDisposable
+sealed class StoneForge.ModAssets
+sealed class StoneForge.ModBuffs
+sealed class StoneForge.ModContext
+sealed class StoneForge.ModData
+sealed class StoneForge.ModFiles
+sealed class StoneForge.ModItems
+sealed class StoneForge.ModList
+sealed class StoneForge.ModLocalization
+sealed class StoneForge.ModManifest
+sealed class StoneForge.ModQuests
+sealed class StoneForge.ModSettings
+sealed class StoneForge.ModSkills
+sealed class StoneForge.ModUI
+sealed class StoneForge.NumberSetting : StoneForge.ModSetting<System.Int32>
+sealed class StoneForge.QuestProgressEvent
+sealed class StoneForge.SaveFile : System.IEquatable<StoneForge.SaveFile>
+sealed class StoneForge.SaveInfo : System.IEquatable<StoneForge.SaveInfo>
+sealed class StoneForge.SaveInfoEvent
+sealed class StoneForge.SaveMods.Changes : System.IEquatable<StoneForge.SaveMods.Changes>
+sealed class StoneForge.SaveMods.Entry : System.IEquatable<StoneForge.SaveMods.Entry>
+sealed class StoneForge.SaveSlot : System.IEquatable<StoneForge.SaveSlot>
+sealed class StoneForge.Script
+sealed class StoneForge.ScriptCall
+sealed class StoneForge.SkillCast
+sealed class StoneForge.SliderSetting : StoneForge.ModSetting<System.Double>
+sealed class StoneForge.SlotInfo : System.IEquatable<StoneForge.SlotInfo>
+sealed class StoneForge.TextSetting : StoneForge.ModSetting<System.String>
+sealed class StoneForge.ToggleSetting : StoneForge.ModSetting<System.Boolean>
+sealed class StoneForge.UIScreen : StoneForge.UIElement, System.IDisposable
+sealed class StoneForge.WorldDungeon
+static StoneForge.ActionsLog.NameOf(StoneForge.Instance unit) -> StoneForge.GmValue
+static StoneForge.ActionsLog.Write(System.String key, params StoneForge.GmValue[] values) -> System.Void
+static StoneForge.Blackout.Hide() -> System.Void
+static StoneForge.Blackout.IsShown : System.Boolean { get; }
+static StoneForge.Blackout.Show(System.String text = null) -> System.Void
+static StoneForge.Blackout.Text : System.String { get; set; }
+static StoneForge.Buffs.Add<T : StoneForge.ModBuff>(StoneForge.ModContext context, T buff) -> T
+static StoneForge.Buffs.Apply(StoneForge.ModBuff buff, StoneForge.GameInstance target, System.Int32 turns, StoneForge.GameInstance source = null) -> StoneForge.Effect
+static StoneForge.Buffs.ApplyGame(System.String effectObject, StoneForge.GameInstance target, System.Int32 turns, StoneForge.GameInstance source = null) -> System.Boolean
+static StoneForge.Buffs.Has(StoneForge.GameInstance target, StoneForge.ModBuff buff) -> System.Boolean
+static StoneForge.Cell.At(StoneForge.Point position) -> StoneForge.Cell
+static StoneForge.Cell.At(System.Double x, System.Double y) -> StoneForge.Cell
+static StoneForge.Cell.op_Addition(StoneForge.Cell a, StoneForge.Cell b) -> StoneForge.Cell
+static StoneForge.Cell.op_Equality(StoneForge.Cell left, StoneForge.Cell right) -> System.Boolean
+static StoneForge.Cell.op_Inequality(StoneForge.Cell left, StoneForge.Cell right) -> System.Boolean
+static StoneForge.Cell.op_Subtraction(StoneForge.Cell a, StoneForge.Cell b) -> StoneForge.Cell
+static StoneForge.CharacterLook.FromJson(System.String json) -> StoneForge.CharacterLook
+static StoneForge.CharacterLook.OfPlayer() -> StoneForge.CharacterLook
+static StoneForge.CharacterLook.op_Equality(StoneForge.CharacterLook left, StoneForge.CharacterLook right) -> System.Boolean
+static StoneForge.CharacterLook.op_Inequality(StoneForge.CharacterLook left, StoneForge.CharacterLook right) -> System.Boolean
+static StoneForge.Combat.AddDamageShare(StoneForge.Instance unit, StoneForge.Instance attacker, System.Double amount = 1) -> System.Void
+static StoneForge.Combat.Attack(StoneForge.Instance attacker, StoneForge.Instance target, System.Boolean forced = false) -> System.Void
+static StoneForge.Combat.Damage(StoneForge.GameInstance target, StoneForge.DamageType type, System.Double amount, StoneForge.GameInstance source = null, StoneForge.DamageOptions options = null) -> System.Int32
+static StoneForge.Combat.Damage(StoneForge.GameInstance target, System.Collections.Generic.IReadOnlyDictionary<StoneForge.DamageType, System.Double> amounts, StoneForge.GameInstance source = null, StoneForge.DamageOptions options = null) -> System.Int32
+static StoneForge.Combat.DamageShare(StoneForge.Instance unit, StoneForge.Instance attacker) -> System.Double
+static StoneForge.Combat.Hit(StoneForge.Instance target, System.Double amount, StoneForge.Instance? source = null) -> System.Void
+static StoneForge.Combat.OnAttack(StoneForge.ModContext context, System.Action<StoneForge.Attack> handler) -> System.IDisposable
+static StoneForge.Combat.OnHit(StoneForge.ModContext context, System.Action<StoneForge.Attack> handler) -> System.IDisposable
+static StoneForge.Containers.AddItem(StoneForge.Instance container, StoneForge.Consumable consumable, System.Int32 stack = 1, System.Action<StoneForge.InventoryItem> setup = null) -> System.Boolean
+static StoneForge.Containers.AddItem(StoneForge.Instance container, System.String name, System.Int32 stack = 1, StoneForge.ItemQuality quality = Rolled, System.Action<StoneForge.InventoryItem> setup = null) -> System.Boolean
+static StoneForge.Containers.AddItem<T : StoneForge.ModItem>(StoneForge.Instance container, StoneForge.ItemQuality quality = Rolled, System.Action<StoneForge.InventoryItem> setup = null) -> System.Boolean
+static StoneForge.Containers.ContentsJson(StoneForge.Instance container) -> System.String
+static StoneForge.Containers.HasBeenOpened(StoneForge.Instance container) -> System.Boolean
+static StoneForge.Containers.IsOpen(StoneForge.Instance container) -> System.Boolean
+static StoneForge.Containers.LootTableOf(StoneForge.Instance container) -> System.ValueTuple<System.String, System.Int32>?
+static StoneForge.Containers.OnClosed(StoneForge.ModContext context, System.Action<StoneForge.Instance> handler) -> System.IDisposable
+static StoneForge.Containers.OnItemAdded(StoneForge.ModContext context, System.Action<StoneForge.ContainerItemEvent> handler) -> System.IDisposable
+static StoneForge.Containers.OnItemRemoved(StoneForge.ModContext context, System.Action<StoneForge.ContainerItemEvent> handler) -> System.IDisposable
+static StoneForge.Containers.OnOpened(StoneForge.ModContext context, System.Action<StoneForge.OpenContainer> handler) -> System.IDisposable
+static StoneForge.Containers.Open() -> System.Collections.Generic.IReadOnlyList<StoneForge.OpenContainer>
+static StoneForge.Containers.RemoveItem(StoneForge.Instance container, StoneForge.Consumable consumable, System.Int32 count = 1) -> System.Int32
+static StoneForge.Containers.RemoveItem(StoneForge.Instance container, System.String name, System.Int32 count = 1) -> System.Int32
+static StoneForge.Containers.RemoveItem<T : StoneForge.ModItem>(StoneForge.Instance container, System.Int32 count = 1) -> System.Int32
+static StoneForge.Containers.SetContents(StoneForge.Instance container, System.String json) -> System.Boolean
+static StoneForge.Containers.SetLootTable(StoneForge.Instance container, System.String key, System.Int32 tier = 0) -> System.Boolean
+static StoneForge.ContextMenuItem.op_Equality(StoneForge.ContextMenuItem left, StoneForge.ContextMenuItem right) -> System.Boolean
+static StoneForge.ContextMenuItem.op_Inequality(StoneForge.ContextMenuItem left, StoneForge.ContextMenuItem right) -> System.Boolean
+static StoneForge.ContextMenus.Add(StoneForge.ModContext context, System.String text, System.Func<StoneForge.Instance, System.Boolean> appliesTo, System.Action<StoneForge.Instance> onClick, System.String hover = null) -> System.IDisposable
+static StoneForge.ContextMenus.OnOpen(StoneForge.ModContext context, System.Action<StoneForge.ContextMenu> handler) -> System.IDisposable
+static StoneForge.Contracts.Delete(StoneForge.DsMap contract) -> System.Void
+static StoneForge.Contracts.DeleteQuestItems(StoneForge.DsMap contract) -> System.Void
+static StoneForge.DamageType.GameTypes : System.Collections.Generic.IReadOnlyList<StoneForge.DamageType> { get; }
+static StoneForge.DialogueResponse.op_Equality(StoneForge.DialogueResponse left, StoneForge.DialogueResponse right) -> System.Boolean
+static StoneForge.DialogueResponse.op_Inequality(StoneForge.DialogueResponse left, StoneForge.DialogueResponse right) -> System.Boolean
+static StoneForge.Dialogues.Active : StoneForge.DialogueConversation { get; }
+static StoneForge.Dialogues.Add(StoneForge.ModContext context, StoneForge.DialogueDefinition definition) -> StoneForge.RegisteredDialogue
+static StoneForge.Doors.All(System.Boolean includeCulled = false) -> System.Collections.Generic.IReadOnlyList<StoneForge.Instance>
+static StoneForge.Doors.IsDoor(StoneForge.Instance instance) -> System.Boolean
+static StoneForge.Doors.IsLocked(StoneForge.Instance door) -> System.Boolean
+static StoneForge.Doors.IsOpen(StoneForge.Instance door) -> System.Boolean
+static StoneForge.Doors.OnChanged(StoneForge.ModContext context, System.Action<StoneForge.DoorEvent> handler) -> System.IDisposable
+static StoneForge.Doors.SetOpen(StoneForge.Instance door, System.Boolean open, System.Boolean unlock = true) -> System.Void
+static StoneForge.Draw.Circle(System.Double x, System.Double y, System.Double radius, System.Int32 colour, System.Boolean outline = false, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.Frame(System.Double x, System.Double y, System.Double width, System.Double height, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.Height : System.Double { get; }
+static StoneForge.Draw.Line(System.Double x1, System.Double y1, System.Double x2, System.Double y2, System.Int32 colour, System.Double width = 1, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.Panel(System.Double x, System.Double y, System.Double width, System.Double height, System.Int32? colour = null, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.PlainText(System.Double x, System.Double y, System.String text, System.Int32 colour, System.Int32 halign = 0, System.Int32 valign = 0, System.Boolean shadow = true) -> System.Void
+static StoneForge.Draw.Rectangle(System.Double x1, System.Double y1, System.Double x2, System.Double y2, System.Int32 colour, System.Double alpha = 1, System.Boolean outline = false) -> System.Void
+static StoneForge.Draw.Rgb(System.Int32 r, System.Int32 g, System.Int32 b) -> System.Int32
+static StoneForge.Draw.Scale : System.Double { get; }
+static StoneForge.Draw.Sprite(StoneForge.Sprite sprite, System.Double x, System.Double y, System.Int32 frame = 0, System.Double xscale = 1, System.Double yscale = 1, System.Int32? colour = null, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.Sprite(System.Int32 sprite, System.Double x, System.Double y, System.Int32 frame = 0, System.Double xscale = 1, System.Double yscale = 1, System.Int32? colour = null, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.SpriteExists(System.Int32 sprite) -> System.Boolean
+static StoneForge.Draw.SpriteExt(System.Int32 sprite, System.Double frame, System.Double x, System.Double y, System.Double xscale = 1, System.Double yscale = 1, System.Double angle = 0, System.Int32? colour = null, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.SpriteHeight(StoneForge.Sprite sprite) -> System.Double
+static StoneForge.Draw.SpriteHeight(System.Int32 sprite) -> System.Double
+static StoneForge.Draw.SpriteName(System.Int32 sprite) -> System.String
+static StoneForge.Draw.SpriteNineSlice(System.Int32 sprite, System.Int32 frame, System.Double x, System.Double y, System.Double width, System.Double height, StoneForge.UIInsets borders, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.SpriteOrigin(System.Int32 sprite) -> StoneForge.Point
+static StoneForge.Draw.SpritePart(System.Int32 sprite, System.Int32 frame, System.Double left, System.Double top, System.Double width, System.Double height, System.Double x, System.Double y, System.Double xscale = 1, System.Double yscale = 1, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.SpriteSliced(System.Int32 sprite, System.Int32 frame, System.Double x, System.Double y, System.Double width, System.Double height, System.Double cap, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.SpriteWidth(StoneForge.Sprite sprite) -> System.Double
+static StoneForge.Draw.SpriteWidth(System.Int32 sprite) -> System.Double
+static StoneForge.Draw.Text(System.Double x, System.Double y, System.String text, System.Int32? colour = null, System.Int32 halign = 0, System.Int32 valign = 0, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.Text(System.Double x, System.Double y, System.String text, System.Int32? colour, System.Int32 halign, System.Int32 valign, StoneForge.GameFont font, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.TextHeight(System.String text, System.Double width) -> System.Double
+static StoneForge.Draw.TextWidth(System.String text) -> System.Double
+static StoneForge.Draw.TextWrapped(System.Double x, System.Double y, System.String text, System.Double width, System.Int32? colour = null) -> System.Void
+static StoneForge.Draw.Triangle(System.Double x1, System.Double y1, System.Double x2, System.Double y2, System.Double x3, System.Double y3, System.Int32 colour, System.Double alpha = 1) -> System.Void
+static StoneForge.Draw.Width : System.Double { get; }
+static StoneForge.DsList.Create() -> StoneForge.DsList
+static StoneForge.DsList.From(StoneForge.GmValue value) -> StoneForge.DsList?
+static StoneForge.DsList.FromJson(System.String json) -> StoneForge.DsList?
+static StoneForge.DsList.op_Equality(StoneForge.DsList a, StoneForge.DsList b) -> System.Boolean
+static StoneForge.DsList.op_Implicit(StoneForge.DsList list) -> StoneForge.GmValue
+static StoneForge.DsList.op_Inequality(StoneForge.DsList a, StoneForge.DsList b) -> System.Boolean
+static StoneForge.DsMap.Create() -> StoneForge.DsMap
+static StoneForge.DsMap.From(StoneForge.GmValue value) -> StoneForge.DsMap?
+static StoneForge.DsMap.FromJson(System.String json) -> StoneForge.DsMap?
+static StoneForge.DsMap.op_Equality(StoneForge.DsMap a, StoneForge.DsMap b) -> System.Boolean
+static StoneForge.DsMap.op_Implicit(StoneForge.DsMap map) -> StoneForge.GmValue
+static StoneForge.DsMap.op_Inequality(StoneForge.DsMap a, StoneForge.DsMap b) -> System.Boolean
+static StoneForge.EscMenu.AddAfter(StoneForge.ModContext context, StoneForge.EscButton anchor, StoneForge.EscButton button) -> System.Void
+static StoneForge.EscMenu.AddAfter(StoneForge.ModContext context, StoneForge.EscButton anchor, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddAfter(StoneForge.ModContext context, StoneForge.EscButton anchor, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddAfter(StoneForge.ModContext context, StoneForge.MenuButton anchor, StoneForge.EscButton button) -> System.Void
+static StoneForge.EscMenu.AddAfter(StoneForge.ModContext context, StoneForge.MenuButton anchor, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddAfter(StoneForge.ModContext context, StoneForge.MenuButton anchor, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddBefore(StoneForge.ModContext context, StoneForge.EscButton anchor, StoneForge.EscButton button) -> System.Void
+static StoneForge.EscMenu.AddBefore(StoneForge.ModContext context, StoneForge.EscButton anchor, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddBefore(StoneForge.ModContext context, StoneForge.EscButton anchor, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddBefore(StoneForge.ModContext context, StoneForge.MenuButton anchor, StoneForge.EscButton button) -> System.Void
+static StoneForge.EscMenu.AddBefore(StoneForge.ModContext context, StoneForge.MenuButton anchor, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddBefore(StoneForge.ModContext context, StoneForge.MenuButton anchor, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddButton(StoneForge.ModContext context, StoneForge.EscButton button) -> System.Void
+static StoneForge.EscMenu.AddButton(StoneForge.ModContext context, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.AddButton(StoneForge.ModContext context, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.EscMenu.ClearButtons(StoneForge.ModContext context) -> System.Void
+static StoneForge.EscMenu.RemoveButton(StoneForge.ModContext context, StoneForge.EscButton button) -> System.Void
+static StoneForge.EscMenu.UndoChanges(StoneForge.ModContext context) -> System.Void
+static StoneForge.Exits.Nearest(StoneForge.Cell cell) -> StoneForge.Instance
+static StoneForge.Exits.Nearest(StoneForge.Point position) -> StoneForge.Instance
+static StoneForge.Exits.Use(StoneForge.Instance exit) -> System.Void
+static StoneForge.Factions.Join(StoneForge.Instance unit) -> System.Void
+static StoneForge.Factions.Leave(StoneForge.Instance unit) -> System.Void
+static StoneForge.Fx.Play(StoneForge.GameInstance on, StoneForge.Sprite sprite, StoneForge.FxOptions options = null) -> StoneForge.Visual
+static StoneForge.Fx.Play(StoneForge.GameInstance on, System.Int32 sprite, StoneForge.FxOptions options = null) -> StoneForge.Visual
+static StoneForge.Game.CallBuiltin(System.String name, params StoneForge.GmValue[] args) -> StoneForge.GmValue
+static StoneForge.Game.CallBuiltinAs(System.String name, StoneForge.Instance self, StoneForge.Instance other, params StoneForge.GmValue[] args) -> StoneForge.GmValue
+static StoneForge.Game.CallBuiltinUnrestricted(System.String name, StoneForge.Instance self, StoneForge.Instance other, params StoneForge.GmValue[] args) -> StoneForge.GmValue
+static StoneForge.Game.CallScript(System.String name, StoneForge.Instance self, params StoneForge.GmValue[] args) -> StoneForge.GmValue
+static StoneForge.Game.Global : StoneForge.GlobalVariables { get; }
+static StoneForge.Game.IsBusy : System.Boolean { get; }
+static StoneForge.Game.IsCutscene : System.Boolean { get; }
+static StoneForge.Game.IsNative : System.Boolean { get; }
+static StoneForge.Game.Log(System.String text) -> System.Void
+static StoneForge.Game.Running : System.Boolean { get; }
+static StoneForge.Game.WithSeed(System.Int64 seed, System.Action action) -> System.Void
+static StoneForge.Game.WithSeed<T>(System.Int64 seed, System.Func<T> action) -> T
+static StoneForge.GameDialogs.Confirm(StoneForge.ModContext context, System.String text, System.Action onYes, System.Action onNo = null) -> System.Boolean
+static StoneForge.GameEffect.op_Equality(StoneForge.GameEffect left, StoneForge.GameEffect right) -> System.Boolean
+static StoneForge.GameEffect.op_Inequality(StoneForge.GameEffect left, StoneForge.GameEffect right) -> System.Boolean
+static StoneForge.GameTime.FromTimestamp(System.Int64 timestamp, System.Int32 seconds = 0) -> StoneForge.GameTime
+static StoneForge.GameTime.op_Equality(StoneForge.GameTime left, StoneForge.GameTime right) -> System.Boolean
+static StoneForge.GameTime.op_Inequality(StoneForge.GameTime left, StoneForge.GameTime right) -> System.Boolean
+static StoneForge.Gm.AssetGetIndex(System.String name) -> System.Int32
+static StoneForge.Gm.AudioPlaySound(StoneForge.Sound sound, System.Int32 priority = 1, System.Boolean loop = false) -> System.Int32
+static StoneForge.Gm.Create<T : StoneForge.GameInstance, new()>(System.Double x, System.Double y, System.Double depth, StoneForge.GameObjectId obj) -> T
+static StoneForge.Gm.CurrentTime : System.Double { get; }
+static StoneForge.Gm.InGame : System.Boolean { get; }
+static StoneForge.Gm.InMainMenu : System.Boolean { get; }
+static StoneForge.Gm.InstanceExists(StoneForge.GameObjectId obj) -> System.Boolean
+static StoneForge.Gm.InstanceNumber(StoneForge.GameObjectId obj) -> System.Int32
+static StoneForge.Gm.Irandom(System.Int32 max) -> System.Int32
+static StoneForge.Gm.IrandomRange(System.Int32 min, System.Int32 max) -> System.Int32
+static StoneForge.Gm.ObjectGetName(System.Int32 obj) -> System.String
+static StoneForge.Gm.ObjectIsAncestor(StoneForge.GameObjectId obj, StoneForge.GameObjectId parent) -> System.Boolean
+static StoneForge.Gm.ObjectIsAncestor(System.Int32 obj, System.Int32 parent) -> System.Boolean
+static StoneForge.Gm.Random(System.Double max) -> System.Double
+static StoneForge.Gm.Room : System.Int32 { get; }
+static StoneForge.Gm.ShowDebugMessage(System.String text) -> System.Void
+static StoneForge.GmArray.Create(System.Int32 length = 0, StoneForge.GmValue fill = null) -> StoneForge.GmArray
+static StoneForge.GmArray.From(System.Collections.Generic.IEnumerable<StoneForge.GmValue> values) -> StoneForge.GmArray
+static StoneForge.GmArray.FromJson(System.String json) -> StoneForge.GmArray
+static StoneForge.GmArray.FromJsonNode(System.Text.Json.Nodes.JsonArray json) -> StoneForge.GmArray
+static StoneForge.GmStruct.Create() -> StoneForge.GmStruct
+static StoneForge.GmStruct.FromJson(System.String json) -> StoneForge.GmStruct
+static StoneForge.GmStruct.FromJsonNode(System.Text.Json.Nodes.JsonObject json) -> StoneForge.GmStruct
+static StoneForge.GmValue.From<TEnum : System.Enum>(TEnum asset) -> StoneForge.GmValue
+static StoneForge.GmValue.FromJsonNode(System.Text.Json.Nodes.JsonNode node) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Addition(StoneForge.GmValue a, StoneForge.GmValue b) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Division(StoneForge.GmValue a, StoneForge.GmValue b) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Equality(StoneForge.GmValue a, StoneForge.GmValue b) -> System.Boolean
+static StoneForge.GmValue.op_GreaterThan(StoneForge.GmValue a, StoneForge.GmValue b) -> System.Boolean
+static StoneForge.GmValue.op_GreaterThanOrEqual(StoneForge.GmValue a, StoneForge.GmValue b) -> System.Boolean
+static StoneForge.GmValue.op_Implicit(StoneForge.GameInstance v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Implicit(StoneForge.GmArray v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Implicit(StoneForge.GmStruct v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Implicit(StoneForge.GmValue v) -> StoneForge.GmArray
+static StoneForge.GmValue.op_Implicit(StoneForge.GmValue v) -> StoneForge.GmStruct
+static StoneForge.GmValue.op_Implicit(StoneForge.GmValue v) -> StoneForge.Instance
+static StoneForge.GmValue.op_Implicit(StoneForge.GmValue v) -> System.Boolean
+static StoneForge.GmValue.op_Implicit(StoneForge.GmValue v) -> System.Double
+static StoneForge.GmValue.op_Implicit(StoneForge.GmValue v) -> System.Int32
+static StoneForge.GmValue.op_Implicit(StoneForge.GmValue v) -> System.String
+static StoneForge.GmValue.op_Implicit(StoneForge.Instance v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Implicit(System.Boolean v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Implicit(System.Double v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Implicit(System.Int32 v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Implicit(System.Single v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Implicit(System.String v) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Inequality(StoneForge.GmValue a, StoneForge.GmValue b) -> System.Boolean
+static StoneForge.GmValue.op_LessThan(StoneForge.GmValue a, StoneForge.GmValue b) -> System.Boolean
+static StoneForge.GmValue.op_LessThanOrEqual(StoneForge.GmValue a, StoneForge.GmValue b) -> System.Boolean
+static StoneForge.GmValue.op_Modulus(StoneForge.GmValue a, StoneForge.GmValue b) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Multiply(StoneForge.GmValue a, StoneForge.GmValue b) -> StoneForge.GmValue
+static StoneForge.GmValue.op_Subtraction(StoneForge.GmValue a, StoneForge.GmValue b) -> StoneForge.GmValue
+static StoneForge.GmValue.op_UnaryNegation(StoneForge.GmValue a) -> StoneForge.GmValue
+static StoneForge.GmlScripts.Call(System.String mod, System.String fingerprint, System.String function, params StoneForge.GmValue[] args) -> StoneForge.GmValue
+static StoneForge.GroundItem.op_Equality(StoneForge.GroundItem left, StoneForge.GroundItem right) -> System.Boolean
+static StoneForge.GroundItem.op_Inequality(StoneForge.GroundItem left, StoneForge.GroundItem right) -> System.Boolean
+static StoneForge.GroundItems.All(System.Boolean includeCulled = true) -> System.Collections.Generic.IReadOnlyList<StoneForge.GroundItem>
+static StoneForge.GroundItems.Create(StoneForge.DsMap saved) -> StoneForge.GroundItem?
+static StoneForge.GroundItems.Create(System.String json) -> StoneForge.GroundItem?
+static StoneForge.GroundItems.OnAdded(StoneForge.ModContext context, System.Action<StoneForge.GroundItem> handler) -> System.IDisposable
+static StoneForge.GroundItems.OnRemoved(StoneForge.ModContext context, System.Action<StoneForge.GroundItem> handler) -> System.IDisposable
+static StoneForge.GroundItems.Spawn(System.String name, System.Double x, System.Double y, System.Boolean hop = false, StoneForge.ItemQuality quality = Rolled) -> StoneForge.GroundItem?
+static StoneForge.HookOrder.Name(System.Int32 order) -> System.String
+static StoneForge.Instance.FromId(System.Int32 id) -> StoneForge.Instance
+static StoneForge.Instance.Of(StoneForge.GmValue value) -> StoneForge.Instance
+static StoneForge.Instances.All(StoneForge.GameObject obj, System.Boolean includeCulled = false) -> System.Collections.Generic.List<StoneForge.Instance>
+static StoneForge.Instances.All(StoneForge.GameObjectId obj, System.Boolean includeCulled = false) -> System.Collections.Generic.List<StoneForge.Instance>
+static StoneForge.Instances.All(System.Int32 objectIndex, System.Boolean includeCulled = false) -> System.Collections.Generic.List<StoneForge.Instance>
+static StoneForge.Instances.All<T : StoneForge.GameInstance, new()>(StoneForge.GameObjectId obj, System.Boolean includeCulled = false) -> System.Collections.Generic.List<T>
+static StoneForge.Instances.Count(System.Int32 objectIndex) -> System.Int32
+static StoneForge.Instances.First<T : StoneForge.GameInstance, new()>(StoneForge.GameObjectId obj) -> T
+static StoneForge.Instances.Nearest(System.Double x, System.Double y, System.Int32 objectIndex) -> StoneForge.Instance
+static StoneForge.Instances.Nearest<T : StoneForge.GameInstance, new()>(System.Double x, System.Double y, StoneForge.GameObjectId obj) -> T
+static StoneForge.Inventory.Add(StoneForge.Consumable consumable, System.Int32 stack = 1, System.Action<StoneForge.InventoryItem> setup = null) -> StoneForge.InventoryItem?
+static StoneForge.Inventory.Add(StoneForge.ModItem item, StoneForge.ItemQuality quality = Rolled, System.Action<StoneForge.InventoryItem> setup = null) -> StoneForge.InventoryItem?
+static StoneForge.Inventory.Add(System.String name, System.Int32 stack = 1, StoneForge.ItemQuality quality = Rolled, System.Action<StoneForge.InventoryItem> setup = null) -> StoneForge.InventoryItem?
+static StoneForge.Inventory.Add<T : StoneForge.ModItem>(StoneForge.ItemQuality quality = Rolled, System.Action<StoneForge.InventoryItem> setup = null) -> StoneForge.InventoryItem?
+static StoneForge.Inventory.Items() -> System.Collections.Generic.IReadOnlyList<StoneForge.InventoryItem>
+static StoneForge.Inventory.OnAdded(StoneForge.ModContext context, System.Action<StoneForge.InventoryItem> handler) -> System.IDisposable
+static StoneForge.Inventory.OnEquipped(StoneForge.ModContext context, System.Action<StoneForge.EquipEvent> handler) -> System.IDisposable
+static StoneForge.Inventory.OnRemoved(StoneForge.ModContext context, System.Action<StoneForge.InventoryItem> handler) -> System.IDisposable
+static StoneForge.Inventory.Owner : StoneForge.Instance { get; }
+static StoneForge.Inventory.Remove(StoneForge.Consumable consumable, System.Int32 count = 1) -> System.Int32
+static StoneForge.Inventory.Remove(StoneForge.InventoryItem item) -> System.Void
+static StoneForge.Inventory.Remove(System.String name, System.Int32 count = 1) -> System.Int32
+static StoneForge.Inventory.Remove<T : StoneForge.ModItem>(System.Int32 count = 1) -> System.Int32
+static StoneForge.InventoryItem.op_Equality(StoneForge.InventoryItem left, StoneForge.InventoryItem right) -> System.Boolean
+static StoneForge.InventoryItem.op_Inequality(StoneForge.InventoryItem left, StoneForge.InventoryItem right) -> System.Boolean
+static StoneForge.ItemFlight.FromJson(System.String json) -> StoneForge.ItemFlight?
+static StoneForge.ItemFlight.op_Equality(StoneForge.ItemFlight left, StoneForge.ItemFlight right) -> System.Boolean
+static StoneForge.ItemFlight.op_Inequality(StoneForge.ItemFlight left, StoneForge.ItemFlight right) -> System.Boolean
+static StoneForge.Items.Add(StoneForge.ModContext context, StoneForge.Consumable consumable) -> StoneForge.Consumable
+static StoneForge.Items.Add<T : StoneForge.ModItem>(StoneForge.ModContext context, T item) -> T
+static StoneForge.Items.Exists(System.String name) -> System.Boolean
+static StoneForge.Items.Get<T : StoneForge.ModItem>() -> T
+static StoneForge.Items.Give(StoneForge.Consumable consumable, System.Int32 count = 1) -> System.Boolean
+static StoneForge.Items.Give(StoneForge.ModItem item, StoneForge.ItemQuality quality = Rolled, System.Double? durabilityPercent = null) -> System.Boolean
+static StoneForge.Items.Give(System.String name, StoneForge.ItemQuality quality = Rolled, System.Double? durabilityPercent = null) -> System.Boolean
+static StoneForge.Items.Stat(System.String name, StoneForge.ArmorColumn column) -> StoneForge.GmValue
+static StoneForge.Items.Stat(System.String name, StoneForge.WeaponColumn column) -> StoneForge.GmValue
+static StoneForge.Items.Stat(System.String name, System.String column) -> StoneForge.GmValue
+static StoneForge.Journal.AddTask(StoneForge.DsList list, System.Int32 index) -> System.Void
+static StoneForge.Journal.Contracts : StoneForge.DsList? { get; }
+static StoneForge.Journal.Data : StoneForge.DsMap? { get; }
+static StoneForge.Journal.DiaryShows(StoneForge.DsMap task) -> System.Boolean
+static StoneForge.Journal.Failed : StoneForge.DsList? { get; }
+static StoneForge.Journal.Lists(StoneForge.DsList list, System.Int32 index) -> System.Boolean
+static StoneForge.Journal.RemoveTask(StoneForge.DsList list, System.Int32 index) -> System.Void
+static StoneForge.Journal.ShowInDiary(StoneForge.DsMap task, System.Boolean asNew = false) -> System.Void
+static StoneForge.Keyboard.Down(System.Int32 key) -> System.Boolean
+static StoneForge.Keyboard.Pressed(System.Int32 key) -> System.Boolean
+static StoneForge.Keyboard.Released(System.Int32 key) -> System.Boolean
+static StoneForge.Keyboard.Typed : System.String { get; set; }
+static StoneForge.Localization.Language : System.String { get; }
+static StoneForge.Location.op_Equality(StoneForge.Location left, StoneForge.Location right) -> System.Boolean
+static StoneForge.Location.op_Inequality(StoneForge.Location left, StoneForge.Location right) -> System.Boolean
+static StoneForge.LocationRoom.op_Equality(StoneForge.LocationRoom left, StoneForge.LocationRoom right) -> System.Boolean
+static StoneForge.LocationRoom.op_Inequality(StoneForge.LocationRoom left, StoneForge.LocationRoom right) -> System.Boolean
+static StoneForge.LocationState.FromJson(System.String json) -> StoneForge.LocationState
+static StoneForge.LocationState.op_Equality(StoneForge.LocationState left, StoneForge.LocationState right) -> System.Boolean
+static StoneForge.LocationState.op_Inequality(StoneForge.LocationState left, StoneForge.LocationState right) -> System.Boolean
+static StoneForge.Locations.At(System.Int32 x, System.Int32 y) -> StoneForge.Location?
+static StoneForge.Locations.Available : System.Boolean { get; }
+static StoneForge.Locations.Exists(System.String tag) -> System.Boolean
+static StoneForge.Locations.Get(System.String tag) -> StoneForge.Location?
+static StoneForge.Locations.Here : System.ValueTuple<System.String, StoneForge.GmValue>? { get; }
+static StoneForge.Locations.OnSaved(StoneForge.ModContext context, System.Action<StoneForge.LocationPreset> handler) -> System.IDisposable
+static StoneForge.Locations.Store(StoneForge.LocationState state) -> System.Boolean
+static StoneForge.Locations.TagAt(System.Int32 x, System.Int32 y) -> System.String
+static StoneForge.Locations.Tags : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+static StoneForge.LookLayer.op_Equality(StoneForge.LookLayer left, StoneForge.LookLayer right) -> System.Boolean
+static StoneForge.LookLayer.op_Inequality(StoneForge.LookLayer left, StoneForge.LookLayer right) -> System.Boolean
+static StoneForge.LootTables.Edit(StoneForge.ModContext context, System.String name, System.Action<StoneForge.LootTable> edit) -> System.Void
+static StoneForge.LootTables.EditAll(StoneForge.ModContext context, System.Func<System.String, System.Boolean> which, System.Action<StoneForge.LootTable> edit) -> System.Void
+static StoneForge.LootTables.Get(System.String name) -> StoneForge.LootTable
+static StoneForge.LootTables.Loaded : System.Boolean { get; }
+static StoneForge.LootTables.Names : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+static StoneForge.MainMenu.AddAfter(StoneForge.ModContext context, StoneForge.MenuButton anchor, StoneForge.VanillaButton button) -> System.Void
+static StoneForge.MainMenu.AddAfter(StoneForge.ModContext context, StoneForge.MenuButton anchor, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddAfter(StoneForge.ModContext context, StoneForge.MenuButton anchor, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddAfter(StoneForge.ModContext context, StoneForge.VanillaButton anchor, StoneForge.VanillaButton button) -> System.Void
+static StoneForge.MainMenu.AddAfter(StoneForge.ModContext context, StoneForge.VanillaButton anchor, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddAfter(StoneForge.ModContext context, StoneForge.VanillaButton anchor, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddBefore(StoneForge.ModContext context, StoneForge.MenuButton anchor, StoneForge.VanillaButton button) -> System.Void
+static StoneForge.MainMenu.AddBefore(StoneForge.ModContext context, StoneForge.MenuButton anchor, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddBefore(StoneForge.ModContext context, StoneForge.MenuButton anchor, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddBefore(StoneForge.ModContext context, StoneForge.VanillaButton anchor, StoneForge.VanillaButton button) -> System.Void
+static StoneForge.MainMenu.AddBefore(StoneForge.ModContext context, StoneForge.VanillaButton anchor, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddBefore(StoneForge.ModContext context, StoneForge.VanillaButton anchor, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddButton(StoneForge.ModContext context, StoneForge.VanillaButton button) -> System.Void
+static StoneForge.MainMenu.AddButton(StoneForge.ModContext context, System.Func<System.String> text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.AddButton(StoneForge.ModContext context, System.String text, System.Action onClick) -> StoneForge.MenuButton
+static StoneForge.MainMenu.ClearButtons(StoneForge.ModContext context) -> System.Void
+static StoneForge.MainMenu.RemoveButton(StoneForge.ModContext context, StoneForge.VanillaButton button) -> System.Void
+static StoneForge.MainMenu.UndoChanges(StoneForge.ModContext context) -> System.Void
+static StoneForge.MapMarker.op_Equality(StoneForge.MapMarker left, StoneForge.MapMarker right) -> System.Boolean
+static StoneForge.MapMarker.op_Inequality(StoneForge.MapMarker left, StoneForge.MapMarker right) -> System.Boolean
+static StoneForge.MapMarkers.Add(StoneForge.MapMarker marker) -> System.Void
+static StoneForge.MapMarkers.All() -> System.Collections.Generic.IReadOnlyList<StoneForge.MapMarker>
+static StoneForge.MapMarkers.CellSize : System.Int32 { get; }
+static StoneForge.MapMarkers.MapOpen : System.Boolean { get; }
+static StoneForge.MapMarkers.OnPlaced(StoneForge.ModContext context, System.Action<StoneForge.MapMarker> handler) -> System.IDisposable
+static StoneForge.MapMarkers.OnRemoved(StoneForge.ModContext context, System.Action<StoneForge.MapMarker> handler) -> System.IDisposable
+static StoneForge.MapMarkers.Remove(StoneForge.MapMarker marker) -> System.Boolean
+static StoneForge.MapMarkers.Set(System.Collections.Generic.IEnumerable<StoneForge.MapMarker> markers) -> System.Void
+static StoneForge.MapMarkers.Sprites : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+static StoneForge.ModFiles.DataFolder : System.String { get; }
+static StoneForge.ModFiles.GameFolder : System.String { get; }
+static StoneForge.ModSetting<T>.op_Implicit(StoneForge.ModSetting<T> setting) -> T
+static StoneForge.Mouse.Cell : StoneForge.Cell { get; }
+static StoneForge.Mouse.ClickedWorld(System.Int32 button = 1) -> System.Boolean
+static StoneForge.Mouse.Down(System.Int32 button = 1) -> System.Boolean
+static StoneForge.Mouse.HasFocus : System.Boolean { get; }
+static StoneForge.Mouse.Over(System.Double x, System.Double y, System.Double width, System.Double height) -> System.Boolean
+static StoneForge.Mouse.OverGameUI : System.Boolean { get; }
+static StoneForge.Mouse.OverModUI : System.Boolean { get; }
+static StoneForge.Mouse.OverUI : System.Boolean { get; }
+static StoneForge.Mouse.Position : StoneForge.Point { get; }
+static StoneForge.Mouse.Pressed(System.Int32 button = 1) -> System.Boolean
+static StoneForge.Mouse.Released(System.Int32 button = 1) -> System.Boolean
+static StoneForge.Mouse.Unit : StoneForge.Instance { get; }
+static StoneForge.Mouse.Wheel : System.Int32 { get; }
+static StoneForge.Mouse.World : StoneForge.Point { get; }
+static StoneForge.Mouse.WorldX : System.Double { get; }
+static StoneForge.Mouse.WorldY : System.Double { get; }
+static StoneForge.Mouse.X : System.Double { get; }
+static StoneForge.Mouse.Y : System.Double { get; }
+static StoneForge.OpenContainer.op_Equality(StoneForge.OpenContainer left, StoneForge.OpenContainer right) -> System.Boolean
+static StoneForge.OpenContainer.op_Inequality(StoneForge.OpenContainer left, StoneForge.OpenContainer right) -> System.Boolean
+static StoneForge.Player.AddStat(System.String stat, System.Double amount = 1) -> System.Void
+static StoneForge.Player.Attribute(System.String name) -> StoneForge.GmValue
+static StoneForge.Player.ChangePsyche(System.String what, System.Double amount, System.String reason) -> System.Void
+static StoneForge.Player.CrossAreaEdge() -> System.Void
+static StoneForge.Player.EnergyCap : System.Double { get; }
+static StoneForge.Player.Exists : System.Boolean { get; }
+static StoneForge.Player.GiveXp(System.Double xp, StoneForge.Instance? killed = null) -> System.Double
+static StoneForge.Player.HealthCap : System.Double { get; }
+static StoneForge.Player.InCombat : System.Boolean { get; }
+static StoneForge.Player.Instance : StoneForge.Instance { get; }
+static StoneForge.Player.IsHuntedBy(StoneForge.Instance unit) -> System.Boolean
+static StoneForge.Player.KillXp(StoneForge.Instance unit) -> System.Double
+static StoneForge.Player.Level : System.Int32 { get; }
+static StoneForge.Player.OnDying(StoneForge.ModContext context, System.Func<System.Boolean> handler) -> System.IDisposable
+static StoneForge.Player.OnLevelUp(StoneForge.ModContext context, System.Action<System.Int32> handler) -> System.IDisposable
+static StoneForge.Player.WalkTo(StoneForge.Cell cell) -> System.Void
+static StoneForge.Point.op_Addition(StoneForge.Point a, StoneForge.Point b) -> StoneForge.Point
+static StoneForge.Point.op_Equality(StoneForge.Point left, StoneForge.Point right) -> System.Boolean
+static StoneForge.Point.op_Inequality(StoneForge.Point left, StoneForge.Point right) -> System.Boolean
+static StoneForge.Point.op_Multiply(StoneForge.Point a, System.Double scale) -> StoneForge.Point
+static StoneForge.Point.op_Subtraction(StoneForge.Point a, StoneForge.Point b) -> StoneForge.Point
+static StoneForge.Profiler.Fps : System.Double { get; }
+static StoneForge.Profiler.Measure(StoneForge.ModContext context, System.String name, System.Action work) -> System.Void
+static StoneForge.Profiler.Measure<T>(StoneForge.ModContext context, System.String name, System.Func<T> work) -> T
+static StoneForge.Profiler.Timing.op_Equality(StoneForge.Profiler.Timing left, StoneForge.Profiler.Timing right) -> System.Boolean
+static StoneForge.Profiler.Timing.op_Inequality(StoneForge.Profiler.Timing left, StoneForge.Profiler.Timing right) -> System.Boolean
+static StoneForge.Profiler.Timings : System.Collections.Generic.IReadOnlyList<StoneForge.Profiler.Timing> { get; }
+static StoneForge.Profiler.Visible : System.Boolean { get; set; }
+static StoneForge.Profiler.WorstFrameMs : System.Double { get; }
+static StoneForge.Quests.Get(System.String quest) -> StoneForge.DsMap?
+static StoneForge.Quests.IsCompleted(System.String quest) -> System.Boolean
+static StoneForge.Quests.IsFailed(System.String quest) -> System.Boolean
+static StoneForge.Quests.IsStarted(System.String quest) -> System.Boolean
+static StoneForge.Quests.OnCompleted(StoneForge.ModContext context, System.Action<System.String> handler) -> System.IDisposable
+static StoneForge.Quests.OnFailed(StoneForge.ModContext context, System.Action<System.String> handler) -> System.IDisposable
+static StoneForge.Quests.OnProgress(StoneForge.ModContext context, System.Action<StoneForge.QuestProgressEvent> handler) -> System.IDisposable
+static StoneForge.Quests.OnStarted(StoneForge.ModContext context, System.Action<System.String> handler) -> System.IDisposable
+static StoneForge.Rooms.Change(System.Int32 room, System.Boolean saveLocation = true, System.Boolean fade = true) -> System.Boolean
+static StoneForge.Rooms.Change(System.String room, System.Boolean saveLocation = true, System.Boolean fade = true) -> System.Boolean
+static StoneForge.Rooms.Current : System.Int32 { get; }
+static StoneForge.Rooms.CurrentName : System.String { get; }
+static StoneForge.Rooms.InMainMenu : System.Boolean { get; }
+static StoneForge.Rooms.IsChanging : System.Boolean { get; }
+static StoneForge.Rooms.LoadSave(StoneForge.SaveFile save) -> System.Boolean
+static StoneForge.Rooms.OnEntered(StoneForge.ModContext context, System.Action<System.Int32> handler) -> System.IDisposable
+static StoneForge.Rooms.OnLeaving(StoneForge.ModContext context, System.Action<System.Int32> handler) -> System.IDisposable
+static StoneForge.Rooms.StartNew(System.Boolean prologue = false, System.Boolean permadeath = false) -> System.Boolean
+static StoneForge.Rooms.ToMainMenu(System.Boolean save = false) -> System.Boolean
+static StoneForge.SaveBackups.Folder : System.String { get; }
+static StoneForge.SaveBackups.Keep(System.String label) -> System.String
+static StoneForge.SaveData.Available : System.Boolean { get; }
+static StoneForge.SaveData.CharacterJson() -> System.String
+static StoneForge.SaveData.Map : StoneForge.DsMap? { get; }
+static StoneForge.SaveData.ModData(StoneForge.ModContext context) -> StoneForge.ModData
+static StoneForge.SaveData.ModMap(System.String key) -> StoneForge.DsMap
+static StoneForge.SaveData.OnLoaded(StoneForge.ModContext context, System.Action<StoneForge.SaveFile> handler) -> System.IDisposable
+static StoneForge.SaveData.OnSaving(StoneForge.ModContext context, System.Action<StoneForge.SaveFile> handler) -> System.IDisposable
+static StoneForge.SaveData.Save(StoneForge.SaveKind kind = Auto) -> System.Void
+static StoneForge.SaveData.Section(System.String name) -> StoneForge.DsMap?
+static StoneForge.SaveData.SectionList(System.String name) -> StoneForge.DsList?
+static StoneForge.SaveData.Sections : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+static StoneForge.SaveData.ToJson() -> System.String
+static StoneForge.SaveData.ToJson(System.Collections.Generic.IEnumerable<System.String> sections) -> System.String
+static StoneForge.SaveData.WorldSections : System.Collections.Generic.IReadOnlyList<System.String> { get; }
+static StoneForge.SaveData.WriteTo(StoneForge.SaveFile save) -> System.Boolean
+static StoneForge.SaveFile.op_Equality(StoneForge.SaveFile left, StoneForge.SaveFile right) -> System.Boolean
+static StoneForge.SaveFile.op_Inequality(StoneForge.SaveFile left, StoneForge.SaveFile right) -> System.Boolean
+static StoneForge.SaveInfo.op_Equality(StoneForge.SaveInfo left, StoneForge.SaveInfo right) -> System.Boolean
+static StoneForge.SaveInfo.op_Inequality(StoneForge.SaveInfo left, StoneForge.SaveInfo right) -> System.Boolean
+static StoneForge.SaveMods.Changes.op_Equality(StoneForge.SaveMods.Changes left, StoneForge.SaveMods.Changes right) -> System.Boolean
+static StoneForge.SaveMods.Changes.op_Inequality(StoneForge.SaveMods.Changes left, StoneForge.SaveMods.Changes right) -> System.Boolean
+static StoneForge.SaveMods.Compare(System.Collections.Generic.IEnumerable<StoneForge.SaveMods.Entry> saved, System.Collections.Generic.IEnumerable<StoneForge.SaveMods.Entry> running) -> StoneForge.SaveMods.Changes
+static StoneForge.SaveMods.Entry.op_Equality(StoneForge.SaveMods.Entry left, StoneForge.SaveMods.Entry right) -> System.Boolean
+static StoneForge.SaveMods.Entry.op_Inequality(StoneForge.SaveMods.Entry left, StoneForge.SaveMods.Entry right) -> System.Boolean
+static StoneForge.SaveMods.Loaded : System.Collections.Generic.IReadOnlyList<StoneForge.SaveMods.Entry> { get; }
+static StoneForge.SaveMods.References(System.String json, System.String modId) -> System.Int32
+static StoneForge.SaveMods.Running : System.Collections.Generic.IReadOnlyList<StoneForge.SaveMods.Entry> { get; }
+static StoneForge.SaveSlot.op_Equality(StoneForge.SaveSlot left, StoneForge.SaveSlot right) -> System.Boolean
+static StoneForge.SaveSlot.op_Inequality(StoneForge.SaveSlot left, StoneForge.SaveSlot right) -> System.Boolean
+static StoneForge.SaveSlots.All : System.Collections.Generic.IReadOnlyList<StoneForge.SaveSlot> { get; }
+static StoneForge.SaveSlots.Current : StoneForge.SaveSlot { get; }
+static StoneForge.SaveSlots.CurrentSave : StoneForge.SaveFile { get; }
+static StoneForge.SaveSlots.Get(System.String name) -> StoneForge.SaveSlot
+static StoneForge.SaveSlots.OnInfoSaving(StoneForge.ModContext context, System.Action<StoneForge.SaveInfoEvent> handler) -> System.IDisposable
+static StoneForge.SaveSlots.SetTitle(StoneForge.ModContext context, System.Func<StoneForge.SaveSlot, System.String> title) -> System.IDisposable
+static StoneForge.Skills.Add<T : StoneForge.ModSkillBase>(StoneForge.ModContext context, T skill) -> T
+static StoneForge.Skills.OnUsed(StoneForge.ModContext context, System.Action<StoneForge.SkillCast> handler) -> System.IDisposable
+static StoneForge.SlotInfo.op_Equality(StoneForge.SlotInfo left, StoneForge.SlotInfo right) -> System.Boolean
+static StoneForge.SlotInfo.op_Inequality(StoneForge.SlotInfo left, StoneForge.SlotInfo right) -> System.Boolean
+static StoneForge.Steam.AccountId : System.UInt32 { get; }
+static StoneForge.Steam.PersonaName : System.String { get; }
+static StoneForge.Time.Advance(System.Int32 minutes) -> System.Void
+static StoneForge.Time.Available : System.Boolean { get; }
+static StoneForge.Time.IsFrozen : System.Boolean { get; }
+static StoneForge.Time.Now : StoneForge.GameTime { get; }
+static StoneForge.Time.OfDay : StoneForge.TimeOfDay { get; }
+static StoneForge.Time.Set(StoneForge.GameTime time) -> System.Void
+static StoneForge.Time.Timestamp : System.Int64 { get; }
+static StoneForge.Time.Turns : System.Int32 { get; }
+static StoneForge.Traders.Buys(StoneForge.ModContext context, System.Func<StoneForge.TradeOffer, System.Boolean?> decide) -> System.IDisposable
+static StoneForge.Traders.CloseTrade() -> System.Boolean
+static StoneForge.Traders.Of(StoneForge.Instance npc) -> StoneForge.Trader?
+static StoneForge.Traders.OnBought(StoneForge.ModContext context, System.Action<StoneForge.TradeEvent> handler) -> System.IDisposable
+static StoneForge.Traders.OnPrices(StoneForge.ModContext context, System.Action<StoneForge.Trader> adjust) -> System.IDisposable
+static StoneForge.Traders.OnSold(StoneForge.ModContext context, System.Action<StoneForge.TradeEvent> handler) -> System.IDisposable
+static StoneForge.Traders.Open : StoneForge.Trader? { get; }
+static StoneForge.Traders.OpenTrade(StoneForge.Instance npc) -> System.Boolean
+static StoneForge.Traders.Sell(StoneForge.ModContext context, StoneForge.Consumable consumable, System.Int32 count = 1, System.Func<StoneForge.Trader, System.Boolean> at = null) -> System.IDisposable
+static StoneForge.Traders.Sell(StoneForge.ModContext context, StoneForge.ModItem item, System.Int32 count = 1, System.Func<StoneForge.Trader, System.Boolean> at = null, StoneForge.ItemQuality quality = Rolled) -> System.IDisposable
+static StoneForge.Traders.Sell(StoneForge.ModContext context, System.String item, System.Int32 count = 1, System.Func<StoneForge.Trader, System.Boolean> at = null, StoneForge.ItemQuality quality = Rolled) -> System.IDisposable
+static StoneForge.Turns.OnTurn(StoneForge.ModContext context, System.Action handler) -> System.IDisposable
+static StoneForge.Turns.PassWorld() -> System.Void
+static StoneForge.Turns.RunUnits() -> System.Void
+static StoneForge.UIInsets.op_Equality(StoneForge.UIInsets left, StoneForge.UIInsets right) -> System.Boolean
+static StoneForge.UIInsets.op_Inequality(StoneForge.UIInsets left, StoneForge.UIInsets right) -> System.Boolean
+static StoneForge.UnitEffects.Create(System.String effect, StoneForge.Instance target, System.Double turns, StoneForge.Instance? owner = null, System.Double stage = 1) -> StoneForge.Instance
+static StoneForge.UnitEffects.Has(StoneForge.Instance unit, System.String effect) -> System.Boolean
+static StoneForge.UnitEffects.IconOf(System.String effect) -> System.Int32
+static StoneForge.UnitEffects.IsShown(System.Int32 obj) -> System.Boolean
+static StoneForge.UnitEffects.On(StoneForge.Instance unit) -> System.Collections.Generic.List<StoneForge.GameEffect>
+static StoneForge.UnitEffects.Refresh(System.String effect, StoneForge.Instance target, System.Double turns, System.Int32 stacks = 1) -> StoneForge.Instance
+static StoneForge.UnitEffects.RemoveAll(StoneForge.Instance unit) -> System.Void
+static StoneForge.UnitTypes.Add<T : StoneForge.ModUnit>(StoneForge.ModContext context, T type) -> T
+static StoneForge.UnitTypes.All : System.Collections.Generic.IReadOnlyList<StoneForge.ModUnit> { get; }
+static StoneForge.UnitTypes.Get<T : StoneForge.ModUnit>() -> T
+static StoneForge.UnitTypes.Spawn(StoneForge.ModUnit type, StoneForge.Cell cell) -> StoneForge.Instance
+static StoneForge.UnitTypes.TypeOf(StoneForge.Instance unit) -> StoneForge.ModUnit
+static StoneForge.Units.At(StoneForge.Cell cell) -> StoneForge.Instance
+static StoneForge.Units.CellOf(StoneForge.Instance unit) -> StoneForge.Cell
+static StoneForge.Units.Create(StoneForge.GameObjectId obj, StoneForge.Cell cell) -> StoneForge.Instance
+static StoneForge.Units.Create(System.Int32 obj, StoneForge.Cell cell) -> StoneForge.Instance
+static StoneForge.Units.Current() -> StoneForge.Units.Grids?
+static StoneForge.Units.Grids.op_Equality(StoneForge.Units.Grids left, StoneForge.Units.Grids right) -> System.Boolean
+static StoneForge.Units.Grids.op_Inequality(StoneForge.Units.Grids left, StoneForge.Units.Grids right) -> System.Boolean
+static StoneForge.Units.IsPlayer(StoneForge.GmValue unit) -> System.Boolean
+static StoneForge.Units.OnDied(StoneForge.ModContext context, System.Action<StoneForge.DeathEvent> handler) -> System.IDisposable
+static StoneForge.Units.OnSpawned(StoneForge.ModContext context, System.Action<StoneForge.Instance> handler) -> System.IDisposable
+static StoneForge.Units.Remove(StoneForge.Instance unit) -> System.Void
+static StoneForge.WebResponse.op_Equality(StoneForge.WebResponse left, StoneForge.WebResponse right) -> System.Boolean
+static StoneForge.WebResponse.op_Inequality(StoneForge.WebResponse left, StoneForge.WebResponse right) -> System.Boolean
+static StoneForge.WorldMap.Available : System.Boolean { get; }
+static StoneForge.WorldMap.DungeonFloor : System.Int32 { get; }
+static StoneForge.WorldMap.Floor : System.Int32 { get; }
+static StoneForge.WorldMap.Height : System.Int32 { get; }
+static StoneForge.WorldMap.Here : StoneForge.WorldTile? { get; }
+static StoneForge.WorldMap.InPrologue : System.Boolean { get; }
+static StoneForge.WorldMap.Place : System.String { get; }
+static StoneForge.WorldMap.PlayerCell : StoneForge.WorldTile? { get; }
+static StoneForge.WorldMap.Save() -> System.Void
+static StoneForge.WorldMap.Tile(System.Int32 x, System.Int32 y) -> StoneForge.WorldTile
+static StoneForge.WorldMap.Width : System.Int32 { get; }
+static StoneForge.WorldTile.op_Equality(StoneForge.WorldTile left, StoneForge.WorldTile right) -> System.Boolean
+static StoneForge.WorldTile.op_Inequality(StoneForge.WorldTile left, StoneForge.WorldTile right) -> System.Boolean
+static class StoneForge.ActionsLog
+static class StoneForge.Buffs
+static class StoneForge.Combat
+static class StoneForge.Containers
+static class StoneForge.Contracts
+static class StoneForge.Doors
+static class StoneForge.Draw
+static class StoneForge.EscMenu
+static class StoneForge.Events
+static class StoneForge.Events.o_inv_slot
+static class StoneForge.Events.o_loot
+static class StoneForge.Events.o_mainMenuButton
+static class StoneForge.Events.o_mainMenuNavContainer
+static class StoneForge.Events.o_player
+static class StoneForge.Events.o_textLoader
+static class StoneForge.Events.o_weapon_loot
+static class StoneForge.Exits
+static class StoneForge.Factions
+static class StoneForge.Game
+static class StoneForge.Gm
+static class StoneForge.GroundItems
+static class StoneForge.HookOrder
+static class StoneForge.Instances
+static class StoneForge.Inventory
+static class StoneForge.Items
+static class StoneForge.Journal
+static class StoneForge.Keyboard
+static class StoneForge.Localization
+static class StoneForge.Locations
+static class StoneForge.LootTables
+static class StoneForge.MainMenu
+static class StoneForge.MapMarkers
+static class StoneForge.Mouse
+static class StoneForge.Player
+static class StoneForge.Quests
+static class StoneForge.Rooms
+static class StoneForge.SaveBackups
+static class StoneForge.SaveData
+static class StoneForge.SaveMods
+static class StoneForge.SaveSlots
+static class StoneForge.Scripts
+static class StoneForge.SkillGroup
+static class StoneForge.Skills
+static class StoneForge.Time
+static class StoneForge.Turns
+static class StoneForge.Units
+static class StoneForge.WorldMap
+static readonly StoneForge.DamageType.Arcane : StoneForge.GameDamageTypes.Arcane
+static readonly StoneForge.DamageType.Blunt : StoneForge.GameDamageTypes.Blunt
+static readonly StoneForge.DamageType.Caustic : StoneForge.GameDamageTypes.Caustic
+static readonly StoneForge.DamageType.Fire : StoneForge.GameDamageTypes.Fire
+static readonly StoneForge.DamageType.Frost : StoneForge.GameDamageTypes.Frost
+static readonly StoneForge.DamageType.Piercing : StoneForge.GameDamageTypes.Piercing
+static readonly StoneForge.DamageType.Poison : StoneForge.GameDamageTypes.Poison
+static readonly StoneForge.DamageType.Psionic : StoneForge.GameDamageTypes.Psionic
+static readonly StoneForge.DamageType.Pure : StoneForge.GameDamageTypes.Pure
+static readonly StoneForge.DamageType.Rending : StoneForge.GameDamageTypes.Rending
+static readonly StoneForge.DamageType.Sacred : StoneForge.GameDamageTypes.Sacred
+static readonly StoneForge.DamageType.Shock : StoneForge.GameDamageTypes.Shock
+static readonly StoneForge.DamageType.Slashing : StoneForge.GameDamageTypes.Slashing
+static readonly StoneForge.DamageType.Unholy : StoneForge.GameDamageTypes.Unholy
+static readonly StoneForge.Draw.Black : System.Int32
+static readonly StoneForge.Draw.Muted : System.Int32
+static readonly StoneForge.Draw.PanelColour : System.Int32
+static readonly StoneForge.Draw.White : System.Int32
+static readonly StoneForge.Events.o_inv_slot.CleanUp_0 : StoneForge.CodeEvent<StoneForge.Objects.o_inv_slot>
+static readonly StoneForge.Events.o_inv_slot.Other_10 : StoneForge.CodeEvent<StoneForge.Objects.o_inv_slot>
+static readonly StoneForge.Events.o_inv_slot.Other_12 : StoneForge.CodeEvent<StoneForge.Objects.o_inv_slot>
+static readonly StoneForge.Events.o_inv_slot.Other_16 : StoneForge.CodeEvent<StoneForge.Objects.o_inv_slot>
+static readonly StoneForge.Events.o_inv_slot.Other_21 : StoneForge.CodeEvent<StoneForge.Objects.o_inv_slot>
+static readonly StoneForge.Events.o_loot.CleanUp_0 : StoneForge.CodeEvent<StoneForge.Objects.o_loot>
+static readonly StoneForge.Events.o_mainMenuButton.Other_20 : StoneForge.CodeEvent<StoneForge.Objects.o_mainMenuButton>
+static readonly StoneForge.Events.o_mainMenuButton.Other_25 : StoneForge.CodeEvent<StoneForge.Objects.o_mainMenuButton>
+static readonly StoneForge.Events.o_mainMenuNavContainer.Other_10 : StoneForge.CodeEvent<StoneForge.Objects.o_mainMenuNavContainer>
+static readonly StoneForge.Events.o_mainMenuNavContainer.Other_24 : StoneForge.CodeEvent<StoneForge.Objects.o_mainMenuNavContainer>
+static readonly StoneForge.Events.o_player.Step_0 : StoneForge.CodeEvent<StoneForge.Objects.o_player>
+static readonly StoneForge.Events.o_textLoader.Other_25 : StoneForge.CodeEvent<StoneForge.Objects.o_textLoader>
+static readonly StoneForge.Events.o_weapon_loot.Other_11 : StoneForge.CodeEvent<StoneForge.Objects.o_weapon_loot>
+static readonly StoneForge.GmValue.Undefined : StoneForge.GmValue
+static readonly StoneForge.SaveData.CharacterSections : System.Collections.Generic.IReadOnlyList<System.String>
+static readonly StoneForge.Scripts.scr_atr : StoneForge.Script
+static readonly StoneForge.Scripts.scr_attack_result_block : StoneForge.Script
+static readonly StoneForge.Scripts.scr_attack_result_dodge : StoneForge.Script
+static readonly StoneForge.Scripts.scr_attack_result_fumble : StoneForge.Script
+static readonly StoneForge.Scripts.scr_attack_result_hit : StoneForge.Script
+static readonly StoneForge.Scripts.scr_audio_play_hover_pitch : StoneForge.Script
+static readonly StoneForge.Scripts.scr_drawBG : StoneForge.Script
+static readonly StoneForge.Scripts.scr_drawText : StoneForge.Script
+static readonly StoneForge.Scripts.scr_guiCreateInteractive : StoneForge.Script
+static readonly StoneForge.Scripts.scr_guiLayoutOffsetUpdate : StoneForge.Script
+static readonly StoneForge.Scripts.scr_hoversDrawBoard : StoneForge.Script
+static readonly StoneForge.Scripts.scr_stringInsertLineBreaks : StoneForge.Script
+static readonly StoneForge.TileSeeds.Names : System.Collections.Generic.IReadOnlyList<System.String>
+virtual StoneForge.IStoneMod.Load(StoneForge.ModContext context) -> System.Void
+virtual StoneForge.IStoneMod.Unload() -> System.Void
+virtual StoneForge.ITickable.Tick(System.Double deltaTime) -> System.Void
