@@ -327,18 +327,7 @@ public static class UnitTypes
         {
             if (_known != null)
                 return _known;
-            try
-            {
-                _known = File.Exists(KnownPath)
-                    ? System.Text.Json.JsonSerializer.Deserialize<List<Known>>(File.ReadAllText(KnownPath)) ?? new()
-                    : new();
-            }
-            catch (Exception e)
-            {
-                Game.Log("mod_units.json unreadable, starting a new one: " + e.Message);
-                _known = new();
-            }
-            return _known;
+            return _known = RecordFile.Read<List<Known>>(KnownPath);
         }
     }
 
@@ -354,11 +343,7 @@ public static class UnitTypes
         }
         if (!changed)
             return;
-        try
-        {
-            File.WriteAllText(KnownPath, System.Text.Json.JsonSerializer.Serialize(KnownTypes, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
-        }
-        catch (Exception e) { Game.Log("couldn't write mod_units.json: " + e.Message); }
+        RecordFile.Write(KnownPath, KnownTypes);
     }
 
     // The records, into the game's mob table: each known type's row - the mods' running now from their base and their

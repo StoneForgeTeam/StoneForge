@@ -285,24 +285,13 @@ public static class Buffs
     {
         if (_numbers == null)
         {
-            try
-            {
-                _numbers = File.Exists(NumbersPath)
-                    ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, int>>(File.ReadAllText(NumbersPath)) ?? new()
-                    : new();
-            }
-            catch (Exception e)
-            {
-                Game.Log("mod_buffs.json unreadable, starting a new one: " + e.Message);
-                _numbers = new();
-            }
+            _numbers = RecordFile.Read<Dictionary<string, int>>(NumbersPath);
         }
         if (_numbers.TryGetValue(id, out int number))
             return number;
         number = _numbers.Count == 0 ? 1 : _numbers.Values.Max() + 1;
         _numbers[id] = number;
-        try { File.WriteAllText(NumbersPath, System.Text.Json.JsonSerializer.Serialize(_numbers, new System.Text.Json.JsonSerializerOptions { WriteIndented = true })); }
-        catch (Exception e) { Game.Log("couldn't write mod_buffs.json: " + e.Message); }
+        RecordFile.Write(NumbersPath, _numbers);
         return number;
     }
 }

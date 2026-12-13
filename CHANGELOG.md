@@ -66,6 +66,9 @@ change in a minor release. See *Compatibility and versions* in the docs for what
 
 ### Security and safety
 
+- **The records of mods' items, units and buffs can't be lost to a bad write.** `mod_items.json`, `mod_units.json` and
+  `mod_buffs.json` are written whole, with the last good copy kept as `.bak`. An unreadable one is set aside and its
+  backup used, instead of being replaced by an empty one, which lost those mods' things in saves.
 - **Sandboxed mods can't use `ds_map_secure_save` / `ds_map_secure_load`.** They read and write files, which mods
   only do through `context.Files`.
 - **A mod can no longer give itself permissions or full access.** A sandboxed mod could rewrite its own `mod.json`

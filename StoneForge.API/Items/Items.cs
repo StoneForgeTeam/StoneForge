@@ -151,18 +151,7 @@ public static class Items
         {
             if (_known != null)
                 return _known;
-            try
-            {
-                _known = File.Exists(KnownPath)
-                    ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Known>>(File.ReadAllText(KnownPath)) ?? new()
-                    : new();
-            }
-            catch (Exception e)
-            {
-                Game.Log("mod_items.json unreadable, starting a new one: " + e.Message);
-                _known = new();
-            }
-            return _known;
+            return _known = RecordFile.Read<Dictionary<string, Known>>(KnownPath);
         }
     }
 
@@ -181,12 +170,7 @@ public static class Items
         }
         if (!changed)
             return;
-        try
-        {
-            var options = new System.Text.Json.JsonSerializerOptions { WriteIndented = true };
-            File.WriteAllText(KnownPath, System.Text.Json.JsonSerializer.Serialize(KnownItems, options));
-        }
-        catch (Exception e) { Game.Log("couldn't write mod_items.json: " + e.Message); }
+        RecordFile.Write(KnownPath, KnownItems);
     }
 
     // Stand-ins for the items of mods that aren't loaded: the game can load a save holding them, and the loader
