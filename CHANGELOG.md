@@ -66,6 +66,8 @@ change in a minor release. See *Compatibility and versions* in the docs for what
 
 ### Security and safety
 
+- **Sandboxed mods can't use `ds_map_secure_save` / `ds_map_secure_load`.** They read and write files, which mods
+  only do through `context.Files`.
 - **A mod can no longer give itself permissions or full access.** A sandboxed mod could rewrite its own `mod.json`
   (to `"trusted": true`, say) and get that on its next load without being asked. Now mods can't write or delete their
   own `mod.json`, code or libraries, and `mods.json` records what each mod was allowed with (`Granted`): a mod asking

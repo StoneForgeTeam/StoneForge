@@ -14,6 +14,8 @@ internal static class BuiltinPolicy
         "game_load", "game_change", "environment_", "execute_", "shell_", "os_request_permission", "gc_",
         "script_execute", "method", "callv", "debug_", "show_error", "exception_unhandled_handler",
         "dll_", "texture_global_scale", "window_handle", "window_device", "parameter_",
+        // (A ds_map saved to or loaded from a file, encrypted: file access by another name.)
+        "ds_map_secure_",
     };
 
     private static readonly HashSet<string> DeniedNames = new(StringComparer.Ordinal)
