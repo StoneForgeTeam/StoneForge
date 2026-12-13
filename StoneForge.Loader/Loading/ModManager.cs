@@ -40,8 +40,9 @@ internal static class ModManager
     internal static void QueueFault(string id) => Faults.Enqueue(id);
     // Unloaded contexts, checked a few seconds on: really gone, or still held by something.
     private static readonly List<(string Name, WeakReference Context, int Frames)> Unloading = new();
-    // Hot reload: changed mods being compiled in the background (their ID, folder, and the compile).
-    private static readonly List<(string Id, string Folder, Task<Compiled> Compile)> Reloading = new();
+    // Hot reload: changed mods being compiled in the background (their ID, folder, the compile, and whether the mod was
+    // running - or, enabled, hadn't loaded: it didn't compile at the start).
+    private static readonly List<(string Id, string Folder, Task<Compiled> Compile, bool Running)> Reloading = new();
     // Start-up: the folders, and their compiles (each after the one before).
     private static List<string> _folders = new();
     private static List<ModManifest?> _manifests = new();
@@ -337,20 +338,25 @@ internal static class ModManager
     {
         foreach (string folder in HotReload.Quiet())
         {
-            if (Mods.FirstOrDefault(m => string.Equals(m.Folder, folder, StringComparison.OrdinalIgnoreCase)) is not { } running
-                || Reloading.Any(r => r.Id == running.Id))
+            var running = Mods.FirstOrDefault(m => string.Equals(m.Folder, folder, StringComparison.OrdinalIgnoreCase));
+            // (Or one switched on that didn't load: its compile failed at the start - fixed, it's loaded now.)
+            var failed = running == null
+                ? ModRegistry.All.FirstOrDefault(m => !m.IsSml && m.Enabled && m.Error != null && string.Equals(m.Folder, folder, StringComparison.OrdinalIgnoreCase))
+                : null;
+            string? id = running?.Id ?? failed?.Id;
+            if (id == null || Reloading.Any(r => r.Id == id))
                 continue;
             // (The mods it requires, as they run now - compiled against off the game's thread.)
             var images = Mods.ToDictionary(m => m.Id, m => (m.Manifest, m.Image));
             var others = ModRegistry.All.Where(m => !images.ContainsKey(m.Id)).GroupBy(m => m.Id).ToDictionary(g => g.Key, g => g.First().Folder);
-            Game.Log($"Hot reload: {running.Name} changed - compiling");
-            Reloading.Add((running.Id, folder, Task.Run(() => CompileSource(folder, required =>
+            Game.Log($"Hot reload: {running?.Name ?? failed!.Name} changed - compiling");
+            Reloading.Add((id, folder, Task.Run(() => CompileSource(folder, required =>
                 images.TryGetValue(required, out var image) ? (image.Manifest, image.Image)
-                : (others.TryGetValue(required, out var other) ? TryManifest(other) : null, null), "isn't loaded"))));
+                : (others.TryGetValue(required, out var other) ? TryManifest(other) : null, null), "isn't loaded")), running != null));
         }
         for (int i = 0; i < Reloading.Count; i++)
         {
-            var (id, folder, compile) = Reloading[i];
+            var (id, folder, compile, wasRunning) = Reloading[i];
             if (!compile.IsCompleted)
                 continue;
             Reloading.RemoveAt(i--);
@@ -359,8 +365,9 @@ internal static class ModManager
             string name = NameOf(id);
             if (compiled.Manifest == null || compiled.Result.Assembly == null)
             {
-                Game.Log($"Hot reload: {name} doesn't compile - the running one is kept" + string.Concat(compiled.Result.Errors.Select(e => "\n    " + e)));
-                Tell($"{name}: doesn't compile - kept as it was (see the log)");
+                Game.Log($"Hot reload: {name} doesn't compile - " + (wasRunning ? "the running one is kept" : "still not loaded")
+                    + string.Concat(compiled.Result.Errors.Select(e => "\n    " + e)));
+                Tell(wasRunning ? $"{name}: doesn't compile - kept as it was (see the log)" : $"{name}: still doesn't compile (see the log)");
                 continue;
             }
             if (compiled.Manifest.Id != id)
@@ -368,7 +375,10 @@ internal static class ModManager
                 Game.Log($"Hot reload: {name}'s mod.json id is now \"{compiled.Manifest.Id}\" - restart the game to load it");
                 continue;
             }
-            if (!Mods.Any(m => m.Id == id))
+            // (Switched off, or loaded some other way, meanwhile: left as it is.)
+            if (wasRunning != Mods.Any(m => m.Id == id))
+                continue;
+            if (!wasRunning && !ModRegistry.ClearLoadError(id))
                 continue;
             var timer = Stopwatch.StartNew();
             SwitchOff(id);

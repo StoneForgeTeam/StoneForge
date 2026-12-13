@@ -99,6 +99,17 @@ internal static class ModRegistry
         if (index >= 0) All[index] = All[index] with { RuntimeError = reason };
     }
 
+    /// <summary>Clears why a mod didn't load at the start (hot reload: it compiles now), if it's still switched on. Whether it was.</summary>
+    internal static bool ClearLoadError(string id)
+    {
+        int index = All.FindIndex(m => m.Id == id && !m.IsSml);
+        if (index < 0 || !All[index].Enabled || All[index].Error == null)
+            return false;
+        Changes++;
+        All[index] = All[index] with { Error = null };
+        return true;
+    }
+
     /// <summary>Switches a mod on or off for the next start.</summary>
     internal static void SetEnabled(string id, bool enabled)
     {
