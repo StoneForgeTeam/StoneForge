@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Uninstall can't lose the game's own data.win.** It used to delete the game's copy (`dotnet\data_base.win`) whenever
+  data.win's size or time had changed since StoneForge wrote it, even if data.win was still StoneForge's. Now it reads
+  data.win to tell, puts the copy back whole (copy beside, then rename), and deletes it only after that. data.win goes
+  back before StoneShard.exe, so a failure leaves StoneForge working.
 - **A stopped update can't leave StoneForge half installed.** The installer backs up every file it replaces or
   removes (`dotnet\stoneforge-backup\`), replaces each one whole (copy beside, then rename), and puts the backup back if
   anything fails. If the install is killed or the power goes, the next start puts it back. During an auto-update there's

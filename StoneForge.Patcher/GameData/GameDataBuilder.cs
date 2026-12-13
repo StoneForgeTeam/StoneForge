@@ -159,16 +159,24 @@ internal static class GameDataBuilder
     {
         using var audio = new SmlAudioFiles(game);
         audio.Commit();
-        string[] state = File.Exists(game.DataKey) ? File.ReadAllLines(game.DataKey) : Array.Empty<string>();
-        if (File.Exists(game.BaseData) && state.Length > 0 && Stamp(game.Data) == state[0])
+        if (DataIsOurs(game))
         {
-            File.Copy(game.BaseData, game.Data, overwrite: true);
+            if (!File.Exists(game.BaseData))
+                throw new InvalidOperationException("data.win is still StoneForge's, and the game's own copy of it (dotnet\\data_base.win) is missing."
+                    + " Verify the game's files (Steam: Properties > Installed Files > Verify) to get it back, then uninstall again.");
+            // (Whole or not at all: copied beside it, then renamed over it. The base goes only once it's back.)
+            string written = game.Data + ".restore";
+            File.Copy(game.BaseData, written, overwrite: true);
+            File.Move(written, game.Data, overwrite: true);
             PatcherConsole.Log("Restored the game's own data.win.");
         }
         else
             PatcherConsole.Log("data.win isn't ours - left as it is.");
         if (File.Exists(game.BaseData))
             File.Delete(game.BaseData);
+        foreach (string temp in new[] { game.Data + ".tmp", game.Data + ".restore" })
+            if (File.Exists(temp))
+                File.Delete(temp);
         if (File.Exists(game.DataKey))
             File.Delete(game.DataKey);
         string gmlState = Path.Combine(game.Dotnet, "stoneforge-gml.txt");
@@ -179,6 +187,22 @@ internal static class GameDataBuilder
             if (File.Exists(known))
                 File.Delete(known);
         SmlPatches.ForgetCache(game);
+    }
+
+    /// <summary>Whether data.win is one StoneForge built: as we last wrote it (its size and time), or - touched since
+    /// (copied, its time changed) - with the loader in it.</summary>
+    internal static bool DataIsOurs(GameFolder game)
+    {
+        if (!File.Exists(game.Data))
+            return false;
+        string[] state = File.Exists(game.DataKey) ? File.ReadAllLines(game.DataKey) : Array.Empty<string>();
+        if (state.Length > 0 && Stamp(game.Data) == state[0])
+            return true;
+        try { return IsOurs(Read(game.Data)); }
+        catch (Exception e)
+        {
+            throw new InvalidOperationException("Couldn't read data.win to tell whether it's StoneForge's: " + e.Message, e);
+        }
     }
 
     private static UndertaleData Read(string file)
@@ -196,7 +220,7 @@ internal static class GameDataBuilder
         => Hash($"{Stamp(baseData)}|{string.Join(",", hooks)}|{string.Join(",", consumables)}|{string.Join(",", skills)}|{string.Join(",", objects)}|{Hash(typeof(GameDataBuilder).Assembly.ManifestModule.ModuleVersionId + LoaderGml.Contents())}");
 
     // A file as it stands: its size and time.
-    private static string Stamp(string file)
+    internal static string Stamp(string file)
     {
         var info = new FileInfo(file);
         return info.Exists ? $"{info.Length}|{info.LastWriteTimeUtc.Ticks}" : "";
