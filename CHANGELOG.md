@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Mods' consumables, skills and objects stay known.** The patcher keeps an object for every one it has ever made, so
+  saves holding them load once their mod is gone. One whose game base was missing for a build (after a game update)
+  dropped out of that list for good, and uninstalling deleted the list. Both keep it now.
+
 - **A game folder with non-English characters in its path no longer stops StoneForge at start.** The bridge's log lines
   converted paths to the system code page, which throws on characters it can't show; they're UTF-8 now.
 

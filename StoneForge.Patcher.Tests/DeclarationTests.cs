@@ -92,6 +92,19 @@ public class DeclarationTests
     [InlineData("UIWindow", null)]
     public void Kinds(string baseType, string? kind) => Assert.Equal(kind, ModClassDeclaration.KindOf(baseType));
 
+    [Fact]
+    public void Remembered_ones_not_made_this_time_stay_known()
+    {
+        string known = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllLines(known, new[] { "a__gone_base|Consumable|removed_in_update", "a__tonic|Consumable|wine" });
+            ModClassDeclaration.Remember(known, new List<ModClassDeclaration> { new("a__tonic", "Consumable", "beer"), new("b__new", "Wine", null) });
+            Assert.Equal(new[] { "a__gone_base|Consumable|removed_in_update", "a__tonic|Consumable|beer", "b__new|Wine|" }, File.ReadAllLines(known));
+        }
+        finally { File.Delete(known); }
+    }
+
     private static void Mod(string mods, string folder, string? manifest, string source)
     {
         string dir = Path.Combine(mods, folder);

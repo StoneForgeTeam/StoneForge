@@ -70,9 +70,22 @@ internal sealed record ModClassDeclaration(string Key, string BaseType, string? 
         _ => "class",
     };
 
-    /// <summary>The ones of a kind the game data now has objects for, kept for every build after.</summary>
+    /// <summary>The ones of a kind the game data now has objects for, kept for every build after - with those known
+    /// before that weren't made this time (their game base missing for now, after a game update say), so they're
+    /// made again once it's back. By key, this build's winning.</summary>
     public static void Remember(string knownFile, List<ModClassDeclaration> added)
-        => File.WriteAllLines(knownFile, added.Select(d => d.ToString()));
+    {
+        var byKey = new SortedDictionary<string, ModClassDeclaration>(StringComparer.Ordinal);
+        if (File.Exists(knownFile))
+            foreach (string line in File.ReadAllLines(knownFile))
+                if (Parse(line) is { } known)
+                    byKey[known.Key] = known;
+        foreach (var declaration in added)
+            byKey[declaration.Key] = declaration;
+        string written = knownFile + ".new";
+        File.WriteAllLines(written, byKey.Values.Select(d => d.ToString()));
+        File.Move(written, knownFile, overwrite: true);
+    }
 
     /// <summary>Every class in the mods' source with a base(...) constructor call whose first argument is a string
     /// literal: the key (with its mod's ID) - and for StoneForge's Consumable or ModSkill itself, the second (or

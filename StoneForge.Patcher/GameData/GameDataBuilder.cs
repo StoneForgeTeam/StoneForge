@@ -183,9 +183,10 @@ internal static class GameDataBuilder
         if (File.Exists(gmlState)) File.Delete(gmlState);
         string smlState = Path.Combine(game.Dotnet, SmlCatalog.StateFile);
         if (File.Exists(smlState)) File.Delete(smlState);
-        foreach (string known in new[] { game.KnownConsumables, game.KnownSkills, game.KnownObjects, game.HookedScripts })
-            if (File.Exists(known))
-                File.Delete(known);
+        // (The mods' consumables, skills and objects ever made stay known, as the mods' records do: StoneForge installed
+        // again makes them again, so saves holding them still load.)
+        if (File.Exists(game.HookedScripts))
+            File.Delete(game.HookedScripts);
         SmlPatches.ForgetCache(game);
     }
 
