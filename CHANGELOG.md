@@ -10,6 +10,8 @@
 - **Every MSL mod's settings are in Settings > MODS.** With MSL Enhanced and standard MSL packages together, StoneForge
   runs them in two passes, and only the first pass's mods got settings there: the others' were dropped. The last pass
   now builds the tab from both.
+- **MSL mods' sliders in Settings > MODS are readable.** A long label ran under the slider's value. Each slider's label
+  now has its own line, with the slider under it.
 
 ## 1.0.0 — A settled API, new enemies and traders, safer installs
 
