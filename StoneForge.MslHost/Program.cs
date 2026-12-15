@@ -106,10 +106,15 @@ namespace StoneForge.MslHost
                 if (enhanced && failures.Count > 0)
                     throw new InvalidOperationException("MSL Enhanced reported patch/resource errors. See the preceding log; game files were not replaced.");
                 Console.WriteLine("MSL: Finalizing loot and script ordering...");
-                if (continuation && DataLoader.data.Code.ByName("gml_GlobalScript_scr_msl_resolve_items") != null)
+                // (MSL names an added function's code by the bare name.)
+                if (continuation && StoneForge.MslHost.LootCarry.HasFunction("scr_msl_resolve_items"))
                     Console.WriteLine("MSL: Loot scripts already added by the earlier pass - this pass's loot tables aren't added again.");
                 else
-                    LootUtils.InjectLootScripts();
+                    StoneForge.MslHost.LootCarry.InjectScripts();
+                // (The tables themselves: files the game reads, written here with the earlier pass's - see LootCarry.)
+                StoneForge.MslHost.LootCarry.Finish(
+                    root.TryGetProperty("EarlierLoot", out var earlierLoot) && earlierLoot.ValueKind == JsonValueKind.String ? earlierLoot.GetString() : null,
+                    Path.GetDirectoryName(Path.GetFullPath(output))!);
                 StoneForge.MslHost.CodeOrdering.Normalize(DataLoader.data.Code);
                 Console.WriteLine("MSL: Saving patched game data...");
                 using (var stream = File.Create(output)) UndertaleIO.Write(stream, DataLoader.data);

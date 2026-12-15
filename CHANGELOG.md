@@ -12,6 +12,13 @@
   now builds the tab from both.
 - **MSL mods' sliders in Settings > MODS are readable.** A long label ran under the slider's value. Each slider's label
   now has its own line, with the slider under it.
+- **MSL mods' loot tables work.** MSL hooks its loot into `o_chest_p`, which the game no longer has, so a package
+  using `Msl.AddLootTable` failed to patch (in MSL's own launcher too). StoneForge now hooks chests (`o_chest`),
+  containers and units where the game rolls their loot, and writes the tables MSL's scripts read
+  (`loot_table.json`, `reference_table.json` beside data.win), with both passes' tables when MSL Enhanced and standard
+  packages are mixed. Uninstalling removes them.
+- **Mixed MSL Enhanced and standard packages that both add loot no longer stop patching.** The second pass added MSL's
+  loot scripts again, because StoneForge looked for them under the wrong name.
 
 ## 1.0.0 — A settled API, new enemies and traders, safer installs
 

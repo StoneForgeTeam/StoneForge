@@ -92,7 +92,10 @@ internal static class GameDataBuilder
         bool native = gameData.IsYYC();
         if (native && sml.Any(p => p.Enabled))
             PatcherConsole.Log($"  {sml.Count(p => p.Enabled)} MSL package(s) skipped: MSL mods need the VM modbranch");
-        else if (sml.Any(p => p.Enabled))
+        // (No MSL mods applied: no MSL loot tables either.)
+        if (native || !sml.Any(p => p.Enabled))
+            LootFiles.Install(game, null);
+        else
         {
             // Never layer MSL over its previous output: always start at the preserved input.
             if (gameData.GameObjects.ByName("o_msl_log") != null || gameData.GameObjects.ByName("o_msl_mod_disclaimer") != null)

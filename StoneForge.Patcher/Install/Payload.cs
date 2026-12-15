@@ -12,7 +12,7 @@ internal static class Payload
     // Made by StoneForge as it runs (not shipped): removed on uninstall too.
     // (bridge-2.log... are the logs of more games running at once.)
     private static readonly string[] Generated = new[] { @"dotnet\bridge.log", "aurie.log", "YYToolkit.log", @"dotnet\msl-patch.log",
-            @"dotnet\stoneforge-update-check.txt" }
+            @"dotnet\stoneforge-update-check.txt", "loot_table.json", "reference_table.json" }
         .Concat(Enumerable.Range(2, 7).Select(n => $@"dotnet\bridge-{n}.log")).ToArray();
 
     /// <summary>The release's files\ folder, when this patcher is a release's copy (not installed in a game).</summary>

@@ -45,7 +45,7 @@ internal static class StandardSupport
             credits.Select(c => c.Item1).ToArray(), credits.SelectMany(c => c.Item2).Distinct().ToArray()));
         EnhancedSupport.Once(continuation, "disclaimer chain", () => EnhancedSupport.InvokeMsl("ChainDisclaimerRooms", typeof(ModLoader).GetField("Disclaimers", flags)!.GetValue(null)!));
         MenuCarry.Finish(continuation, menus.Last, menus.Earlier, menus.SaveTo);
-        if (continuation && DataLoader.data.Code.ByName("gml_GlobalScript_msl_always_true") != null)
+        if (continuation && LootCarry.HasFunction("msl_always_true"))
             Console.WriteLine("MSL: msl_always_true was already added by the earlier pass.");
         else
             EnhancedSupport.InvokeMsl("AddFunction", "function msl_always_true() {\n    return true;\n}", "msl_always_true");
