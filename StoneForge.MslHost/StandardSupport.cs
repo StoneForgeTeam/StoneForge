@@ -15,7 +15,7 @@ namespace StoneForge.MslHost;
 // instead of stopping on them. The mods themselves patch as MSL patches them.
 internal static class StandardSupport
 {
-    internal static void PatchMods(ModInfos mods, bool continuation)
+    internal static void PatchMods(ModInfos mods, bool continuation, MenuPass menus)
     {
         const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic;
         foreach (string name in new[] { "Credits", "Disclaimers", "Menus" })
@@ -44,7 +44,7 @@ internal static class StandardSupport
         EnhancedSupport.Once(continuation, "disclaimer room", () => EnhancedSupport.InvokeMsl("AddDisclaimerRoom",
             credits.Select(c => c.Item1).ToArray(), credits.SelectMany(c => c.Item2).Distinct().ToArray()));
         EnhancedSupport.Once(continuation, "disclaimer chain", () => EnhancedSupport.InvokeMsl("ChainDisclaimerRooms", typeof(ModLoader).GetField("Disclaimers", flags)!.GetValue(null)!));
-        EnhancedSupport.Once(continuation, "mods menu", () => EnhancedSupport.InvokeMsl("CreateMenu", typeof(ModLoader).GetField("Menus", flags)!.GetValue(null)!));
+        MenuCarry.Finish(continuation, menus.Last, menus.Earlier, menus.SaveTo);
         if (continuation && DataLoader.data.Code.ByName("gml_GlobalScript_msl_always_true") != null)
             Console.WriteLine("MSL: msl_always_true was already added by the earlier pass.");
         else

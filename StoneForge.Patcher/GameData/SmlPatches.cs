@@ -73,13 +73,15 @@ internal static class SmlPatches
             metadata = new();
             string input = game.BaseData;
             using var log = new StreamWriter(Path.Combine(game.Dotnet, "msl-patch.log"), false) { AutoFlush = true };
+            int lastPass = passes.FindLastIndex(p => p.Packages.Count > 0);
+            string? menus = null;
             for (int i = 0; i < passes.Count; i++)
             {
                 if (passes[i].Packages.Count == 0)
                     continue;
                 string passWork = Path.Combine(work, "pass" + i);
                 Directory.CreateDirectory(passWork);
-                input = RunPass(game, passes[i], input, passWork, audio, log, metadata, continuation: i > 0);
+                input = RunPass(game, passes[i], input, passWork, audio, log, metadata, continuation: i > 0, last: i == lastPass, ref menus);
             }
             PatcherConsole.Log("MSL: Checking patched game data...");
             UndertaleModLib.UndertaleData patched;
@@ -162,7 +164,7 @@ internal static class SmlPatches
     // One run of the MSL helper: its packages, on its runtime, applied to input - the patched data's path.
     // continuation: input was patched by MSL already (an earlier pass) - its one-time additions are there.
     private static string RunPass(GameFolder game, SmlPass pass, string input, string work, SmlAudioFiles audio,
-        StreamWriter log, Dictionary<string, SmlMetadata> metadata, bool continuation)
+        StreamWriter log, Dictionary<string, SmlMetadata> metadata, bool continuation, bool last, ref string? menus)
     {
         var runtime = pass.Runtime;
         var sandbox = runtime.Sandbox;
@@ -190,7 +192,15 @@ internal static class SmlPatches
         string output = Path.Combine(work, "patched.win");
         string request = Path.Combine(work, "request.json");
         string details = Path.Combine(work, "metadata.json");
-        File.WriteAllText(request, JsonSerializer.Serialize(new { Input = input, Output = output, Packages = copies, Metadata = details, Enhanced = runtime.Enhanced, Continuation = continuation }));
+        // (The mods' settings menus: the earlier passes' given to this one - in its own folder, which it can read - and
+        // this one's saved for the next, unless it's the last, which builds the settings tab from all of them.)
+        string? earlierMenus = null;
+        if (menus != null && File.Exists(menus))
+            File.Copy(menus, earlierMenus = Path.Combine(work, "earlier-menus.json"));
+        string savedMenus = Path.Combine(work, "menus.json");
+        File.WriteAllText(request, JsonSerializer.Serialize(new { Input = input, Output = output, Packages = copies, Metadata = details, Enhanced = runtime.Enhanced, Continuation = continuation,
+            LastPass = last, EarlierMenus = earlierMenus, Menus = last ? null : savedMenus }));
+        menus = last ? null : savedMenus;
         PatcherConsole.Log($"MSL: Using {(runtime.Enhanced ? "MSL Enhanced" : "standard MSL")}. Preparing {copies.Count} package(s). Detailed log: dotnet/msl-patch.log");
         PatcherConsole.Log("MSL: Large packages can take a long time (up to an hour); the game starts once it's done.");
         log.WriteLine($"==== {(runtime.Enhanced ? "MSL Enhanced" : "standard MSL")}: {string.Join(", ", pass.Packages.Select(p => p.Name))}");

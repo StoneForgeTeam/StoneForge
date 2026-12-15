@@ -38,6 +38,11 @@ namespace StoneForge.MslHost
                 // disclaimer room and mods menu - are there already; added again, MSL stops: "Cannot add the event Create_0 in
                 // o_msl_timer since it already exists".)
                 bool continuation = root.TryGetProperty("Continuation", out var continued) && continued.GetBoolean();
+                // (The mods' settings tab is built by the last pass, from every pass's menus: see MenuCarry.)
+                var menuPass = new StoneForge.MslHost.MenuPass(
+                    !root.TryGetProperty("LastPass", out var last) || last.GetBoolean(),
+                    root.TryGetProperty("EarlierMenus", out var earlier) && earlier.ValueKind == JsonValueKind.String ? earlier.GetString() : null,
+                    root.TryGetProperty("Menus", out var menus) && menus.ValueKind == JsonValueKind.String ? menus.GetString() : null);
                 StoneForge.MslHost.EnhancedSupport.ResolveDependencies();
                 if (Path.GetFullPath(input).Equals(Path.GetFullPath(output), StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("MSL output must be separate from the preserved base.");
@@ -96,8 +101,8 @@ namespace StoneForge.MslHost
                 Console.WriteLine("MSL: Applying mod patches...");
                 if (enhanced) StoneForge.MslHost.EnhancedSupport.CheckConflicts(modList);
                 if (enhanced && failures.Count > 0) throw new InvalidOperationException("MSL Enhanced dependency/resource checks reported errors. See the preceding log.");
-                if (enhanced) StoneForge.MslHost.EnhancedSupport.PatchMods(modList, output, failures, continuation);
-                else StoneForge.MslHost.StandardSupport.PatchMods(modList, continuation);
+                if (enhanced) StoneForge.MslHost.EnhancedSupport.PatchMods(modList, output, failures, continuation, menuPass);
+                else StoneForge.MslHost.StandardSupport.PatchMods(modList, continuation, menuPass);
                 if (enhanced && failures.Count > 0)
                     throw new InvalidOperationException("MSL Enhanced reported patch/resource errors. See the preceding log; game files were not replaced.");
                 Console.WriteLine("MSL: Finalizing loot and script ordering...");

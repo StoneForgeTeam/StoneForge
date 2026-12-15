@@ -7,6 +7,9 @@
 - **StoneForge installs on the native branch with MSL packages in `mods`.** Any `.sml` there stopped the game data
   build, so StoneForge couldn't be installed or started. MSL packages are now skipped on the native branch, and the
   Mods window shows each one with why (they need the VM modbranch).
+- **Every MSL mod's settings are in Settings > MODS.** With MSL Enhanced and standard MSL packages together, StoneForge
+  runs them in two passes, and only the first pass's mods got settings there: the others' were dropped. The last pass
+  now builds the tab from both.
 
 ## 1.0.0 — A settled API, new enemies and traders, safer installs
 
