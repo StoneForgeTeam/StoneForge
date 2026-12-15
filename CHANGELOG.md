@@ -1,5 +1,13 @@
 # StoneForge changes
 
+## Unreleased
+
+### Fixes
+
+- **StoneForge installs on the native branch with MSL packages in `mods`.** Any `.sml` there stopped the game data
+  build, so StoneForge couldn't be installed or started. MSL packages are now skipped on the native branch, and the
+  Mods window shows each one with why (they need the VM modbranch).
+
 ## 1.0.0 — A settled API, new enemies and traders, safer installs
 
 StoneForge 1.0 follows semantic versioning: a mod written for 1.0 keeps compiling and working on every 1.x. Minor

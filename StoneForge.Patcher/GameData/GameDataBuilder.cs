@@ -88,9 +88,12 @@ internal static class GameDataBuilder
                 throw new InvalidOperationException("dotnet\\data_base.win has StoneForge's changes, so it can't be the base. Restore the game's own data.win (Steam: Verify integrity of game files), delete dotnet\\data_base.win and start again.");
         }
 
-        if (sml.Any(p => p.Enabled))
+        // (The native build can't take MSL packages: they're skipped, and the Mods window shows each with why.)
+        bool native = gameData.IsYYC();
+        if (native && sml.Any(p => p.Enabled))
+            PatcherConsole.Log($"  {sml.Count(p => p.Enabled)} MSL package(s) skipped: MSL mods need the VM modbranch");
+        else if (sml.Any(p => p.Enabled))
         {
-            if (gameData.IsYYC()) throw new InvalidOperationException("MSL mods require the VM modbranch. Disable them or switch to modbranch.");
             // Never layer MSL over its previous output: always start at the preserved input.
             if (gameData.GameObjects.ByName("o_msl_log") != null || gameData.GameObjects.ByName("o_msl_mod_disclaimer") != null)
                 throw new InvalidOperationException("The preserved game data already contains MSL patches. Restore clean modbranch data before enabling .sml packages.");
@@ -151,8 +154,9 @@ internal static class GameDataBuilder
         File.WriteAllLines(Path.Combine(game.Dotnet, "stoneforge-gml.txt"),
             new[] { Stamp(game.Data) }.Concat(gml.Projects.Values.Select(p => p.Name + "|" + p.Fingerprint)));
         File.WriteAllLines(game.DataKey, new[] { Stamp(game.Data), key });
+        // (On the native build none was applied, so none is recorded as applied.)
         File.WriteAllText(Path.Combine(game.Dotnet, SmlCatalog.StateFile), JsonSerializer.Serialize(
-            new SmlPrepared(Stamp(game.Data), sml.Where(p => p.Enabled).ToDictionary(p => p.Id, p => p.Hash), metadata)));
+            new SmlPrepared(Stamp(game.Data), sml.Where(p => p.Enabled && !native).ToDictionary(p => p.Id, p => p.Hash), metadata)));
         ModClassDeclaration.Remember(game.KnownConsumables, added);
         ModClassDeclaration.Remember(game.KnownSkills, addedSkills);
         ModClassDeclaration.Remember(game.KnownObjects, addedObjects);
