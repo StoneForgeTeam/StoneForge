@@ -1,6 +1,6 @@
 # StoneForge changes
 
-## Unreleased
+## 1.0.1 — MSL fixes: native installs, settings and loot tables
 
 ### Fixes
 
